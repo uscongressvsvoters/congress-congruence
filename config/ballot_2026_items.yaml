@@ -62,7 +62,7 @@ items:
     results:
       - {state: AK, measure: "Alaska Ballot Measure 3 (a state law, not a constitutional amendment)", pending: true,
          url: "https://ballotpedia.org/Alaska_Citizenship_Voting_Requirement_Initiative_%282026%29"}
-      - {state: AR, measure: "Arkansas Issue 1", pending: true,
+      - {state: AR, measure: "Arkansas Issue 1", yes_votes: 598428, no_votes: 268196,
          url: "https://ballotpedia.org/Arkansas_Issue_1,_Citizenship_Voting_Requirement_Amendment_%282026%29"}
       - {state: KS, measure: "Kansas Citizenship Voting Requirement Amendment", pending: true,
          url: "https://ballotpedia.org/Kansas_Citizenship_Voting_Requirement_Amendment_%282026%29"}
