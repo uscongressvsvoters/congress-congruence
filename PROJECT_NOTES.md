@@ -70,8 +70,8 @@ See `docs/SITE_PLAN.md`: header, footer and reference pages, leading with the vo
   www/.com/.online redirect to it; dev site unchanged.
 - Still open: DMARC on .org from `p=none` to `p=quarantine` once reports are clean; renew
   security.txt Expires yearly (now 2027-11-01); Senate webmaster access request sent Nov 10, 2026,
-  awaiting a reply; optional: host the Public Sans font on the server instead of Google Fonts;
-  consider a separate production server.
+  awaiting a reply; consider a separate production server. (Done since: Public Sans is
+  self-hosted, Nov 17.)
 - Later, if wanted: automated AI review of pull requests (Claude Code GitHub Action), triggered
   only by a maintainer comment, with the site's rules as its checklist; needs Actions back on and
   an API key secret.
@@ -80,9 +80,33 @@ See `docs/SITE_PLAN.md`: header, footer and reference pages, leading with the vo
 1. Done: state ballot-measure results, 2024 (docs/DATA_SOURCES.md 5a). Add 2026 once states certify.
 2. Done: Nationscape 2019-2021 loaded Nov 10 (18 items, 20 votes; docs/DATA_SOURCES.md 5b). AP VoteCast: permission requested Nov 10, 2026; on hold until AP-NORC replies
    (its terms bar AI tools from processing the data).
-Also open: healthchecks.io and NOTIFY_URL;
+Also open: NOTIFY_URL;
 an "About this data" page; separate production server; stock-trading overlay.
 Earlier Congresses: built (ingest/backfill.py, seat history on the panel); load with the deploy steps.
+
+## Where things stand (Dec 1, 2026)
+A summary for a new session picking up the work. Dated follow-ups are in `config/reminders.yaml` (they
+email the maintainer); everything below is either waiting on him or done and worth knowing.
+
+- **Installable app.** Level 1 (installs from the browser; `site/pages/install.md`) is done. Level 2,
+  store listings, is the maintainer's decision and nothing is built: Google Play needs a wrapper app
+  (Trusted Web Activity) and, on a personal developer account, 12 testers for 14 days before release;
+  an Apple App Store listing was not recommended. No tracking either way.
+- **Monitoring.** healthchecks.io (maintainer's account) checks every scheduled job, the live site
+  every 30 minutes and that the live site matches GitHub (`published`); table in deploy/README.md.
+  The `zip-districts` check (Mondays 08:15 UTC) may still need adding there, with
+  `HEALTHCHECK_ZIP_DISTRICTS` in `.env`.
+- **Off-server backups.** Daily download to the maintainer's OneDrive from his laptop's Task
+  Scheduler, working since Nov 20 (deploy/README.md, "Backups").
+- **Scope.** Congress only (Decisions that stand). State legislatures: a separate site, planned, not
+  started (`docs/STATE_SITE_GUIDE.md`, SYS-31). Campaign money: links to FEC records only (DECISIONS 21).
+- **Scheduled task.** "Weekly check: 2026 ballot measure certifications" (Mondays 1:23 pm Central)
+  adds certified 2026 results; recreated Dec 1, 2026 so new runs use the organization's address.
+- **Claude sessions.** Attach `uscongressvsvoters/congress-congruence`. A session that already has the
+  old `leducjjr/...` attached can't attach the new one (same name); it can still push through the old
+  address's redirect, but can't use GitHub's API for the repository (rulesets, pull requests).
+- **Nov 19 outage.** Bluehost case #E-643455; their support treats the VPS as self-managed and offered
+  no analysis (see Incidents).
 
 ## Working conventions
 - Tests: `pytest` (database tests need TEST_DATABASE_URL). Commit only when all tests pass.
