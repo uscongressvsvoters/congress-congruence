@@ -10,7 +10,9 @@
 # STATUS (Nov 10, 2026): outcomes known, no counts certified yet. Each result is `pending: true` until
 # its state certifies; then replace `pending: true` with yes_votes and no_votes from the state's
 # certified canvass (or Ballotpedia's page once it shows certified figures) and re-run load. Load
-# skips pending results, so states can be added one at a time.
+# skips pending results, so states can be added one at a time. Where a state publishes its certified
+# measure results as an official proclamation (Arkansas: the Governor's, from the Secretary of State's
+# certified tabulation), `url` points to that proclamation, so readers find the exact figures there.
 #
 # Left out: 2026 measures with no matching floor vote in the 119th Congress (abortion in Idaho,
 # Missouri, Nevada and Virginia; marijuana; redistricting; ranked-choice voting; others). Outcomes as
@@ -62,8 +64,9 @@ items:
     results:
       - {state: AK, measure: "Alaska Ballot Measure 3 (a state law, not a constitutional amendment)", pending: true,
          url: "https://ballotpedia.org/Alaska_Citizenship_Voting_Requirement_Initiative_%282026%29"}
+      # AR: the Governor's proclamation of Nov 24, 2026, from the Secretary of State's certified tabulation.
       - {state: AR, measure: "Arkansas Issue 1", yes_votes: 598428, no_votes: 268196,
-         url: "https://ballotpedia.org/Arkansas_Issue_1,_Citizenship_Voting_Requirement_Amendment_%282026%29"}
+         url: "https://governor.arkansas.gov/news_post/governor-sanders-declares-results-of-the-november-3rd-ballot-measures/"}
       - {state: KS, measure: "Kansas Citizenship Voting Requirement Amendment", pending: true,
          url: "https://ballotpedia.org/Kansas_Citizenship_Voting_Requirement_Amendment_%282026%29"}
       - {state: SD, measure: "South Dakota Constitutional Amendment J", pending: true,

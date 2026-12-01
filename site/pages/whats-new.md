@@ -8,11 +8,19 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated November 24, 2026.*
+*Last updated December 1, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
+
+**December 1, 2026**
+
+- **2026 ballot measures: Arkansas.** The first certified 2026 result: Arkansas Issue 1, which says
+  only U.S. citizens may vote, beside how Arkansas's senators voted on taking up the SAVE America Act
+  (a related vote, shown and not counted). The figures link to the Governor's proclamation of the
+  certified results. The other states follow as they certify
+  ([Upcoming changes](upcoming.html#ballot-2026)).
 
 **November 24, 2026**
 

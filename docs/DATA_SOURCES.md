@@ -401,6 +401,10 @@ Special handling:
   authorities (senators on the Laken Riley Act). Each result stays `pending: true` until its state
   certifies; load skips pending results, so states are added as they certify. Left out: abortion
   (ID, MO, NV, VA), marijuana, redistricting, ranked-choice and other measures with no matching vote.
+- **Official proclamations as the source.** Arkansas publishes its certified measure results as the
+  Governor's proclamation, based on the Secretary of State's certified tabulation (Ark. Code Ann.
+  § 7-9-119(d)(1)(A)). For Arkansas Issue 1 (2026) the counts come from that proclamation (signed
+  Nov 24, 2026) and its `url` points there, not to Ballotpedia, so the link shows the exact figures.
 
 ## 5b. Constituent opinion: Democracy Fund + UCLA Nationscape
 
