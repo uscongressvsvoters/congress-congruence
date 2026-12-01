@@ -36,7 +36,7 @@ Full details of every source and its special handling: `docs/DATA_SOURCES.md`
 - Opinion: CES 2024 and 2025 (respondent data, partial pooling, `opinion.py`);
   PPC 2026 Battlegrounds (published per-area results from PDFs, `ingest/ppc.py`).
 - Population: Census ACS 1-year (2023 = 118th lines, 2024 = 119th lines).
-- Who answered (built Nov 23, 2026; loaded and published Dec 1, 2026): CES and Nationscape respondents
+- Who answered (built Nov 23, 2026; already in the database by Nov 30, reloaded and published Dec 1, 2026): CES and Nationscape respondents
   by sex, age, race and education beside Census adults (ACS 2012-2025; 2020 has no release), per state
   and nationwide (docs/DATA_SOURCES.md 6b). Tables show for CES 2012-2025 and Nationscape; CES 2006-2011
   number their columns and show none until `demographics:` is set in their item files. Sources says
@@ -99,7 +99,8 @@ email the maintainer); everything below is either waiting on him or done and wor
   The `zip-districts` check (Mondays 08:15 UTC) may still need adding there, with
   `HEALTHCHECK_ZIP_DISTRICTS` in `.env`.
 - **Off-server backups.** Daily download to the maintainer's OneDrive from his laptop's Task
-  Scheduler, working since Nov 20 (deploy/README.md, "Backups").
+  Scheduler, working since Nov 20 (deploy/README.md, "Backups"). First quarterly restore test passed
+  Dec 1, 2026; next March 1, 2027, with one command: `scripts/restore_test.sh`.
 - **Scope.** Congress only (Decisions that stand). State legislatures: a separate site, planned, not
   started (`docs/STATE_SITE_GUIDE.md`, SYS-31). Campaign money: links to FEC records only (DECISIONS 21).
 - **Scheduled task.** "Weekly check: 2026 ballot measure certifications" (Mondays 1:23 pm Central)

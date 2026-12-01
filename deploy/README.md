@@ -134,14 +134,20 @@ sudo tail -20 /var/log/nginx/error.log    # web server errors
 `scripts/run_job.sh backup` (scheduled daily at 05:40 UTC) writes
 `~/backups/congress-YYYY-MM-DD.dump`, checks it's readable, and keeps 14 days.
 
-Test a restore now and then, into a scratch database:
+Test a restore every quarter (the `restore-test` reminder), into a scratch database:
 
 ```bash
-sudo -u postgres createdb -O john congress_restore_test   # your login can't create databases
-pg_restore --no-owner -d congress_restore_test ~/backups/congress-YYYY-MM-DD.dump
-psql congress_restore_test -c "select count(*) from core.roll_call;"
-sudo -u postgres dropdb congress_restore_test
+cd ~/congress-congruence && scripts/restore_test.sh   # or name a file: scripts/restore_test.sh ~/backups/congress-YYYY-MM-DD.dump
 ```
+
+It restores the newest backup into `congress_restore_test` (creating it needs your sudo password:
+your login can't create databases), compares the main tables' row counts with the live database,
+removes the scratch copy and ends with **PASS** or **FAIL**. Live is normally a little ahead (votes
+every 2 hours, and any load since the 05:40 UTC backup). A table that is empty in the backup, or
+below 95% of live, fails. The live database is never touched. If an earlier test was interrupted,
+remove its copy first: `sudo -u postgres dropdb congress_restore_test`.
+
+First run, Dec 1, 2026: PASS; roll_call 52,244, member_vote 15,696,598, member 12,772, survey 54.
 
 These copies are on the same server, so they don't protect against losing the server. A PC
 downloads the newest one every day into OneDrive (`deploy/windows/download_backup.bat`, keeps 7 days),

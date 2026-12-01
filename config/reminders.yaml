@@ -143,12 +143,12 @@ items:
     repeat: quarterly
     lead_days: [7, 0]
     details: |
-      A backup is only proven by restoring it. On the server, restore the newest backup into a
-      scratch database, check it has the votes, then remove it (deploy/README.md, Backups):
-        sudo -u postgres createdb -O john congress_restore_test
-        pg_restore --no-owner -d congress_restore_test ~/backups/congress-$(date -u +%F).dump
-        psql congress_restore_test -c "select count(*) from core.roll_call;"
-        sudo -u postgres dropdb congress_restore_test
-      The count should be in the tens of thousands. If today's file isn't there yet (the backup runs
-      at 05:40 UTC), use yesterday's: ls ~/backups. While you're there, copy a recent backup to your
-      PC if it's been a few weeks.
+      A backup is only proven by restoring it. On the server, one command restores the newest backup
+      into a scratch database, compares its row counts with the live database, and removes it again
+      (deploy/README.md, Backups):
+        cd ~/congress-congruence && git pull && scripts/restore_test.sh
+      It asks for your sudo password and ends with PASS or FAIL. Live is normally a little ahead (votes
+      load every 2 hours; any load since 05:40 UTC adds rows). Dec 1, 2026 for comparison: roll_call
+      52,244, member_vote 15.7 million, member 12,772. On FAIL, or "pg_restore reported errors", ask
+      Claude with the output. Then check the PC copy: OneDrive\congress-backups should hold 7 daily
+      .dump files of about 105 MB, and download.log should end with today's date and OK.

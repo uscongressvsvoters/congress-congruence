@@ -2,11 +2,7 @@
 # Back up the database to ~/backups/congress-YYYY-MM-DD.dump and keep the last 14 days.
 # Run by the scheduler (scripts/run_job.sh backup) or by hand.
 #
-# Restore test (into a scratch database, never over the real one):
-#     sudo -u postgres createdb -O john congress_restore_test
-#     pg_restore --no-owner -d congress_restore_test ~/backups/congress-YYYY-MM-DD.dump
-#     psql congress_restore_test -c "select count(*) from core.roll_call;"
-#     sudo -u postgres dropdb congress_restore_test
+# Restore test (into a scratch database, never over the real one): scripts/restore_test.sh
 #
 # These copies live on the same server, so they protect against mistakes and bad
 # loads, not against losing the server. Copy one off the server now and then
