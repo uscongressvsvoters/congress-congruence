@@ -16,6 +16,8 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 2, 2026**
 
+- **Features: "In brief".** The [Features page](features.html) now opens with a short summary of what
+  the site does and where its figures come from, also used when the page is shared.
 - **Yale Climate Opinion Maps.** A new source: the Yale Program on Climate Change Communication's 2025
   estimates of support in every state and district for four policies (funding renewable-energy
   research, tax rebates for efficient vehicles or solar panels, drilling and mining for fossil fuels on

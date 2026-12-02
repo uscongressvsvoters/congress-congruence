@@ -1,6 +1,6 @@
 ---
 title: Features
-description: What you can do on US Congress vs Voters - see how your members voted, compare them with the people they represent, compare two members, browse every vote, and hide party labels.
+description: A free, nonpartisan site that sets every recorded House and Senate vote beside what independent surveys found people in each state and district want. Every figure sourced; no ads, no tracking.
 head: |
   <style>
     .hero { text-align: center; padding: 28px 0 8px; }
@@ -61,9 +61,27 @@ head: |
     .trust li strong { display: block; }
     .trust li span { color: var(--ink-soft); font-size: 0.93rem; }
     .closing { text-align: center; margin: 0 0 24px; }
+    .brief { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--mark);
+      border-radius: 12px; padding: 16px 20px; margin: 20px 0 4px; }
+    .brief h2 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--mark); margin: 0 0 6px; }
+    .brief p { margin: 0 0 8px; }
+    .brief p:last-child { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
   </style>
 main_class: features-page
 ---
+<section class="brief" aria-labelledby="brief-h">
+  <h2 id="brief-h">In brief</h2>
+  <p><strong>US Congress vs Voters</strong> is a free, independent, nonpartisan site that sets every
+    recorded House and Senate vote beside what independent surveys found people in each state and
+    district want. Find your members by ZIP code, see where they voted with or against a clear majority
+    back home, compare any two members, and search every floor vote since 1973, with party labels hidden
+    if you like.</p>
+  <p>Survey sources include the Cooperative Election Study, the Program for Public Consultation, Yale
+    Climate Opinion Maps and state ballot results, each shown separately and never blended. Every vote
+    links to the official record and every figure to its source. No ads, no accounts, no tracking.</p>
+</section>
+
 <section class="hero">
   <h1>See how your members of Congress vote, and how it compares with the people they represent.</h1>
   <p>Every recorded House and Senate vote, set beside what independent surveys found people in each
