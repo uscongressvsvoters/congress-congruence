@@ -621,7 +621,17 @@ the Census. For the others, Sources says how they found people and links to thei
   citation and the legend "The YPCCC bears no responsibility for the analyses or interpretations of the
   data presented here" required. Permission requested Nov 15, 2026 (climatechange@yale.edu), proposing:
   policy-support items only, only beside a closely related floor vote, always `related`, no dataset
-  download, credit line + citation + legend. Don't download until they reply.
+  download, credit line + citation + legend.
+  - **Permission given Dec 1, 2026.** Reply from YPCCC (climatechange@yale.edu, signed Emily): "You are
+    welcome to include our data using the credit and citations you outlined." The permission covers
+    the use proposed on Nov 15, so keep to it exactly: policy-support items only, each beside a
+    closely related floor vote and always `related` (never counted in a score), no download or
+    republished table of their estimates, and on every page that shows a figure the credit line, the
+    Howe et al. (2015) citation and the legend above. Anything beyond that (other items, a download,
+    scored matches) needs a new request. The maintainer keeps both emails; paste the Nov 15 email's
+    exact credit line and citation here before the first figure goes live.
+  - **Next:** download the newest state and district file, list the policy-support items with candidate
+    votes for the maintainer's approval (every match approved before it goes live), then load.
 - **Being looked into** (reviewed Nov 15, 2026; the public list is on sources.html#not-used):
   - Statewide university polls (Marist, Quinnipiac, Siena, Marquette, ...): case by case, only where a
     question clearly matches a floor vote. Reviewed Nov 15, 2026: Quinnipiac PA (Sept 2025, Feb and Jul

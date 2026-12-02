@@ -16,6 +16,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 1, 2026**
 
+- **Yale Climate Opinion Maps: permission given.** The Yale Program on Climate Change Communication
+  agreed to let this site show its state and district estimates on climate and energy policies, with
+  their credit and citation. They'll appear as related votes, not counted in any score, once each
+  match has been checked ([Upcoming changes](upcoming.html#yale-climate)).
 - **2026 ballot measures: Arkansas.** The first certified 2026 result: Arkansas Issue 1, which says
   only U.S. citizens may vote, beside how Arkansas's senators voted on taking up the SAVE America Act
   (a related vote, shown and not counted). The figures link to the Governor's proclamation of the

@@ -27,6 +27,15 @@ Colorado, Nevada, North Carolina, Ohio and Oklahoma; and Colorado's measure on p
 immigration authorities. Each state's result is added once that state certifies it, usually within a
 few weeks of the election.
 
+### Yale Climate Opinion Maps {#yale-climate}
+
+Estimates from the Yale Program on Climate Change Communication of how many adults in each state and
+House district support specific climate and energy policies, shown beside closely related votes in
+Congress. They're statistical estimates from a national survey and general policies rather than
+particular bills, so they'll appear as related votes, not counted in any score. Yale gave permission on
+December 1, 2026; each question is added once its match to a vote has been checked
+([sources](sources.html#not-used)).
+
 ## Coming in 2027 {#2027}
 
 ### The new Congress {#new-congress}

@@ -385,13 +385,17 @@ can check it. This list is updated as things change; last reviewed November 16, 
   proposals.
   Its terms allow non-commercial use but need clarifying for a site like this one, so we asked AP-NORC
   for written permission on November 10, 2026, and won't use the data until they reply.
+
+### Permission given, being added
+
 - **Yale Climate Opinion Maps** (Yale Program on Climate Change Communication): estimates for every
   state and House district on climate and energy proposals, such as regulating carbon dioxide as a
   pollutant or funding renewable-energy research. The figures are statistical estimates from a
   national survey, not direct answers from each area, and the questions are general policies, so they
-  would be shown as "related" votes, not counted in any score. Their terms don't allow the data to be
-  republished, so we asked for written permission on November 15, 2026, and won't use the data until
-  they reply.
+  will be shown as "related" votes, not counted in any score. Their terms don't allow the data to be
+  republished without permission; we asked on November 15, 2026, and on December 1, 2026 the Yale
+  Program on Climate Change Communication gave written permission to show the estimates with their
+  credit and citation. Each question is added once its match to a vote has been checked.
 
 ### Being looked into
 

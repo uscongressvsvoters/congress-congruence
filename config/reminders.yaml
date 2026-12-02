@@ -33,6 +33,8 @@ items:
       a short follow-up to the same address is reasonable. When they answer, ask Claude to record their
       terms in docs/DATA_SOURCES.md and update the Sources page before any data is downloaded.
       Set done: true here once you have an answer.
+      Answered Dec 1, 2026: permission given (docs/DATA_SOURCES.md, section 8).
+    done: true
 
   - id: senate-access-email
     title: Send the Senate webmaster access request
