@@ -102,7 +102,8 @@ email the maintainer); everything below is either waiting on him or done and wor
   Scheduler, working since Nov 20 (deploy/README.md, "Backups"). First quarterly restore test passed
   Dec 1, 2026; next March 1, 2027, with one command: `scripts/restore_test.sh`.
 - **Scope.** Congress only (Decisions that stand). State legislatures: a separate site, planned, not
-  started (`docs/STATE_SITE_GUIDE.md`, SYS-31). Campaign money: links to FEC records only (DECISIONS 21).
+  started (`docs/STATE_SITE_GUIDE.md`, SYS-31). Campaign money: links to FEC records only (DECISIONS 21). Yale climate figures: beside each member only, never
+  listed for every area on a question's page (DECISIONS 22).
 - **Scheduled task.** "Weekly check: 2026 ballot measure certifications" (Mondays 1:23 pm Central)
   adds certified 2026 results; recreated Dec 1, 2026 so new runs use the organization's address.
 - **Claude sessions.** Attach `uscongressvsvoters/congress-congruence`. A session that already has the
