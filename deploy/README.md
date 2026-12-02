@@ -291,7 +291,7 @@ python -m congress_congruence.ingest.ppc load 2026
 
 YPCCC's workbook isn't in the repository (their terms don't allow redistributing it). Copy it from the
 PC to the server first (Command Prompt on the PC; adjust the path to where it was saved):
-`scp "%USERPROFILE%\Downloads\YCOM_2025_publicdata.xlsx" john@<server>:~/congress-congruence/data/raw/yale/`
+`scp "%USERPROFILE%\Downloads\YCOM_2025_publicdata.xlsx" john@162.214.171.209:~/congress-congruence/data/raw/yale/`
 
 ```bash
 git pull && pip install -r requirements.txt      # adds openpyxl, for reading the workbook
