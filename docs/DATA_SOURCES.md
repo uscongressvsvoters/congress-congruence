@@ -628,8 +628,26 @@ the Census. For the others, Sources says how they found people and links to thei
     closely related floor vote and always `related` (never counted in a score), no download or
     republished table of their estimates, and on every page that shows a figure the credit line, the
     Howe et al. (2015) citation and the legend above. Anything beyond that (other items, a download,
-    scored matches) needs a new request. The maintainer keeps both emails; paste the Nov 15 email's
-    exact credit line and citation here before the first figure goes live.
+    scored matches) needs a new request. The maintainer keeps both emails.
+  - **Terms agreed (from the Nov 15, 2026 request, sent from contact@uscongressvsvoters.org):**
+    1. *Which figures:* only the policy-support estimates for states and 119th-Congress districts, and
+       only where Congress held a recorded floor vote on a closely related question (example given:
+       "Provide tax rebates for people who purchase energy-efficient vehicles or solar panels" beside a
+       vote that changed those credits). Questions with no matching vote (such as the carbon tax) are
+       not used. The dataset is not republished or offered for download.
+    2. *How shown:* on a member's page, the estimated share supporting the policy in their state or
+       district, beside how the member voted; every comparison labelled `related` and never counted in
+       a score; always shown separately, never blended with other surveys.
+    3. *Credit:*
+       - Sources page: a section describing the maps as model-based estimates from YPCCC's national
+         surveys, linking to https://climatecommunication.yale.edu/visualizations-data/ycom-us
+       - Beside each figure, linked to the maps: "Source: Yale Climate Opinion Maps 2025, Yale Program
+         on Climate Change Communication" (if a newer edition is used, change the year to match).
+       - Citation: Howe, P. D., Mildenberger, M., Marlon, J. R., & Leiserowitz, A. (2015). Geographic
+         variation in opinions on climate change at state and local scales in the USA. Nature Climate
+         Change. doi:10.1038/nclimate2583
+       - Legend wherever the figures appear: "The YPCCC bears no responsibility for the analyses or
+         interpretations of the data presented here."
   - **Next:** download the newest state and district file, list the policy-support items with candidate
     votes for the maintainer's approval (every match approved before it goes live), then load.
 - **Being looked into** (reviewed Nov 15, 2026; the public list is on sources.html#not-used):

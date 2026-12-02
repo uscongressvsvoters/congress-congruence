@@ -388,10 +388,11 @@ can check it. This list is updated as things change; last reviewed November 16, 
 
 ### Permission given, being added
 
-- **Yale Climate Opinion Maps** (Yale Program on Climate Change Communication): estimates for every
-  state and House district on climate and energy proposals, such as regulating carbon dioxide as a
-  pollutant or funding renewable-energy research. The figures are statistical estimates from a
-  national survey, not direct answers from each area, and the questions are general policies, so they
+- **[Yale Climate Opinion Maps](https://climatecommunication.yale.edu/visualizations-data/ycom-us)**
+  (Yale Program on Climate Change Communication): estimates for every state and House district on
+  climate and energy proposals, such as regulating carbon dioxide as a pollutant or funding
+  renewable-energy research. The figures are model-based estimates from the program's national
+  surveys, not direct answers from each area, and the questions are general policies, so they
   will be shown as "related" votes, not counted in any score. Their terms don't allow the data to be
   republished without permission; we asked on November 15, 2026, and on December 1, 2026 the Yale
   Program on Climate Change Communication gave written permission to show the estimates with their
