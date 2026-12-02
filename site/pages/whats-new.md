@@ -16,10 +16,13 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 1, 2026**
 
-- **Yale Climate Opinion Maps: permission given.** The Yale Program on Climate Change Communication
-  agreed to let this site show its state and district estimates on climate and energy policies, with
-  their credit and citation. They'll appear as related votes, not counted in any score, once each
-  match has been checked ([Upcoming changes](upcoming.html#yale-climate)).
+- **Yale Climate Opinion Maps.** A new source: the Yale Program on Climate Change Communication's 2025
+  estimates of support in every state and district for four policies (funding renewable-energy
+  research, tax rebates for efficient vehicles or solar panels, drilling and mining for fossil fuels on
+  public land, and drilling in the Arctic National Wildlife Refuge), each beside a related vote in
+  Congress. They're model-based estimates, not separate surveys in each area, so they're related votes,
+  shown and never counted in any score. Shown with Yale's permission, credit and citations
+  ([Sources](sources.html#yale-program-on-climate-change-communication)).
 - **2026 ballot measures: Arkansas.** The first certified 2026 result: Arkansas Issue 1, which says
   only U.S. citizens may vote, beside how Arkansas's senators voted on taking up the SAVE America Act
   (a related vote, shown and not counted). The figures link to the Governor's proclamation of the

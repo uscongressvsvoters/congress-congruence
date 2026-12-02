@@ -308,6 +308,45 @@ results by group.
 
 <div data-surveys="UNH Survey Center"><p class="note">Loading the list…</p></div>
 
+### Yale Climate Opinion Maps {#yale-program-on-climate-change-communication}
+
+**Who runs it:** the Yale Program on Climate Change Communication (YPCCC) at Yale University.
+[Yale Climate Opinion Maps](https://climatecommunication.yale.edu/visualizations-data/ycom-us/)
+
+**What it is:** model-based estimates of the share of adults in every state and congressional district
+who support climate and energy policies. They aren't separate surveys in each area: YPCCC combines its
+large national surveys with Census, election and other data in a statistical model to estimate each
+area's opinion. YPCCC gives the margin of error as plus or minus seven to nine percentage points,
+depending on the size of the area.
+
+**Who was asked:** adults (18 and over), in YPCCC's national surveys.
+
+**What we use:** the 2025 estimates for four policies, each shown only beside a closely related vote in
+Congress, as a **related** vote: shown, but never counted in any score, because the policy asked about
+and the bill voted on aren't the same. The figures appear on each member's page beside how they voted,
+never combined with other sources, and we don't offer YPCCC's data for download. We show them with
+YPCCC's written permission of December 1, 2026. Questions with no closely related vote, such as a
+carbon tax, aren't used.
+
+**How we range the estimates:** we use YPCCC's stated margin of error, seven points for states and nine
+for districts, and show the likely range at the same 90% level as every other source here. When that
+range crosses 50%, the area is "too close to call".
+
+**Who answered:** YPCCC publishes estimates for each area, not who answered, so there is no table of
+respondents here.
+
+**Please cite:** Howe, P. D., Mildenberger, M., Marlon, J. R., & Leiserowitz, A. (2015). Geographic
+variation in opinions on climate change at state and local scales in the USA. *Nature Climate Change*.
+doi:10.1038/nclimate2583. And: Marlon, J. R., Wang, X., Bergquist, P., Howe, P., Leiserowitz, A.,
+Maibach, E., Mildenberger, M., and Rosenthal, S. (2022). Change in US state-level public opinion about
+climate change: 2008–2020. *Environmental Research Letters* 17(12), 124046.
+
+*The YPCCC bears no responsibility for the analyses or interpretations of the data presented here.*
+
+**Loaded on this site:**
+
+<div data-surveys="Yale Program on Climate Change Communication"><p class="note">Loading the list…</p></div>
+
 ## State ballot measures {#state-ballot-measures}
 
 **What they are:** questions a state's voters decided themselves on the ballot, such as a
@@ -385,18 +424,6 @@ can check it. This list is updated as things change; last reviewed November 16, 
   proposals.
   Its terms allow non-commercial use but need clarifying for a site like this one, so we asked AP-NORC
   for written permission on November 10, 2026, and won't use the data until they reply.
-
-### Permission given, being added
-
-- **[Yale Climate Opinion Maps](https://climatecommunication.yale.edu/visualizations-data/ycom-us)**
-  (Yale Program on Climate Change Communication): estimates for every state and House district on
-  climate and energy proposals, such as regulating carbon dioxide as a pollutant or funding
-  renewable-energy research. The figures are model-based estimates from the program's national
-  surveys, not direct answers from each area, and the questions are general policies, so they
-  will be shown as "related" votes, not counted in any score. Their terms don't allow the data to be
-  republished without permission; we asked on November 15, 2026, and on December 1, 2026 the Yale
-  Program on Climate Change Communication gave written permission to show the estimates with their
-  credit and citation. Each question is added once its match to a vote has been checked.
 
 ### Being looked into
 

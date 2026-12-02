@@ -33,7 +33,7 @@ main_class: state-page
 
 <script>
 addEventListener("DOMContentLoaded", () => {
-  const { API, el, date, pct, plural, POS, memberHref, partiesHidden, detailHref } = window.CC;
+  const { API, el, date, pct, plural, POS, memberHref, partiesHidden, detailHref, creditLink, creditNote } = window.CC;
   const view = document.getElementById("view");
   const STATES = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",
     DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",
@@ -114,13 +114,15 @@ addEventListener("DOMContentLoaded", () => {
             el("td", {}, el("a", { href: detailHref(o) }, o.question), o.area_note ? el("div", { class: "meta" }, o.area_note) : null),
             el("td", {}, el("strong", {}, pct(o.support_pct)),
               o.kind === "ballot" ? "" : el("div", { class: "meta" }, `likely ${pct(o.range_pct[0])}–${pct(o.range_pct[1])}`),
-              el("div", { class: "meta" }, MAJ[o.majority] || "")),
+              el("div", { class: "meta" }, MAJ[o.majority] || ""),
+              o.source.credit ? el("div", { class: "meta" }, creditLink(o.source.credit)) : null),
             el("td", {}, o.senate_votes.length ? el("ul", { class: "scores" }, o.senate_votes.map(s => el("li", {},
                 el("a", { href: memberHref({ state: d.state, bioguide_id: s.bioguide_id }) }, s.name),
                 el("span", { class: "party" }, s.party ? ` (${s.party[0]})` : ""), `: ${POS[s.position] || s.position}`,
                 s.match === "related" ? el("span", { class: "meta" }, " · related vote, not counted")
                   : [" · ", el("span", { class: `verdict ${s.agreement}` }, VERDICT[s.agreement] || s.agreement)])))
               : el("span", { class: "meta" }, "No Senate vote compared"))))))),
+        creditNote(qs[0].source.credit),
         // Who answered this survey in the state, beside the Census (site.js).
         who.has(qs[0].survey) && window.CCWho ? window.CCWho.render(who.get(qs[0].survey), d.state) : null));
     }

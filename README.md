@@ -212,6 +212,23 @@ and question each comes from, and the vote. Differences from CES:
 
 The panel shows one with/against line per survey organization (`by_source` in the API).
 
+## Constituent opinion (Yale Climate Opinion Maps)
+
+Model-based estimates of support for climate and energy policies in every state and district, from
+the Yale Program on Climate Change Communication, used under their written permission of Dec 1, 2026
+(docs/DATA_SOURCES.md, section 8). `config/yale_2025_items.yaml` lists the four policies, each with a
+related vote; the workbook YPCCC sends after signup goes in `data/raw/yale/` and is never committed.
+
+```bash
+python -m congress_congruence.ingest.yale link 2025
+python -m congress_congruence.ingest.yale load 2025
+```
+
+Support = Support ÷ (Support + Oppose), with YPCCC's stated margin of error (7 points for states,
+9 for districts) converted to the 90% level. Every comparison is related (never scored), the figures
+appear beside each member only (`area_table: false`), and the source's credit line, legend and
+citations (`credit`, sql/018) show wherever its figures do.
+
 ## Who answered each survey (Census adults)
 
 ```bash

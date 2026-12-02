@@ -398,18 +398,24 @@ def save_items(cur, survey: str, src: dict, respondents: int | None,
     asked = "voters" if src.get("kind") == "ballot" else src.get("asked")
     if asked not in ASKED:
         raise ValueError(f"{survey}: source needs asked: one of {sorted(ASKED)} (who was asked)")
+    credit = src.get("credit")
+    if credit is not None and not (credit.get("line") and credit.get("url")):
+        raise ValueError(f"{survey}: credit needs at least line and url (sql/018_survey_credit.sql)")
+    from psycopg.types.json import Jsonb
     cur.execute(
         """insert into core.survey (survey, title, fielded, respondents, dataset_url, guide_url, about_url,
-                                    organization, description, kind, asked)
-           values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                                    organization, description, kind, asked, credit, area_table)
+           values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
            on conflict (survey) do update set title = excluded.title, fielded = excluded.fielded,
                respondents = excluded.respondents, dataset_url = excluded.dataset_url,
                guide_url = excluded.guide_url, about_url = excluded.about_url,
                organization = excluded.organization, description = excluded.description,
-               kind = excluded.kind, asked = excluded.asked""",
+               kind = excluded.kind, asked = excluded.asked, credit = excluded.credit,
+               area_table = excluded.area_table""",
         (survey, src.get("title", survey), src.get("fielded"), respondents, src.get("dataset_url"),
          src.get("guide_url"), src.get("about_url"), src.get("organization"), src.get("description"),
-         src.get("kind", "survey"), asked))
+         src.get("kind", "survey"), asked, Jsonb(credit) if credit is not None else None,
+         bool(src.get("area_table", True))))
     cur.execute("delete from core.survey_item where survey = %s", (survey,))   # cascades
     for var, item, label in items:
         cur.execute("insert into core.survey_item (survey, variable, question, survey_label, note) "

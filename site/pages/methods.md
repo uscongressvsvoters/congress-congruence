@@ -76,6 +76,16 @@ range comes from the published margin of error, converted to the same 90% level 
 Where one margin is given as a range for several districts, we use the larger figure, so our ranges are
 never narrower than the survey supports.
 
+### Yale Climate Opinion Maps {#estimates-yale}
+
+The Yale Program on Climate Change Communication publishes its own estimates for every state and
+congressional district, made with a statistical model from its national surveys plus Census, election
+and other data. They aren't separate surveys in each area, so no number of people surveyed is shown.
+We use the published estimates directly: support is the share in favor among adults who took a side,
+and the range comes from Yale's stated margin of error, seven points for states and nine for districts,
+converted to the same 90% level. Every comparison with these estimates is a related vote: shown, never
+counted in any score.
+
 ### Statewide polls (Texas Politics Project, UNH Survey Center) {#estimates-tpp}
 
 The Texas Politics Project publishes statewide results for each of its polls of about 1,200 registered

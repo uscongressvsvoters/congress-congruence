@@ -13,3 +13,4 @@ pyreadstat>=1.2
 pypdf>=4.0
 markdown>=3.5
 Pillow>=10.0
+openpyxl>=3.1

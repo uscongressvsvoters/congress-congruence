@@ -145,7 +145,7 @@ def surveys(response: Response):
     """Every survey loaded, newest first within each organization (for the Sources page)."""
     response.headers["Cache-Control"] = CACHE
     keys = ("survey", "title", "fielded", "respondents", "dataset_url", "guide_url", "about_url",
-            "organization", "description", "kind", "asked", "items")
+            "organization", "description", "kind", "asked", "credit", "items")
     return {"surveys": [{k: r[k] for k in keys} for r in fetch(q.SURVEY_LIST)]}
 
 
@@ -264,7 +264,9 @@ def question_cards(qrows: list[dict], members: list[str]) -> list[dict]:
         "survey": r["survey"], "item": r["variable"], "question": r["question"], "note": r["note"],
         "source": {"title": r["title"], "organization": r["organization"], "fielded": r["fielded"],
                    "guide_url": r["guide_url"], "about_url": r.get("about_url"), "kind": r.get("kind", "survey"),
-                   "asked": r.get("asked")},
+                   "asked": r.get("asked"), "credit": r.get("credit"),
+                   # False: the source's per-area figures appear only beside each member, not all together.
+                   "area_table": r.get("area_table", True)},
         # A ballot measure's result is statewide; its copies for at-large House seats aren't districts.
         "spread": {k: v for k, v in spreads.get((r["survey"], r["variable"]), {}).items()
                    if r.get("kind") != "ballot" or k == "states"},
@@ -346,6 +348,9 @@ def surveyed_detail(response: Response,
     if not rows:
         raise HTTPException(404, "No survey question with that name")
     card = question_cards(rows, [])[0]
+    # A source whose figures may be shown only beside each member (core.survey.area_table false):
+    # listing every area's figure here would republish its table, so the figures stay on the members' pages.
+    figures = card["source"]["area_table"] is not False
     by_vote = {}
     for r in fetch(q.QUESTION_MEMBERS, {"survey": survey, "item": item}):
         surveyed_area = r["support"] is not None
@@ -356,7 +361,8 @@ def surveyed_detail(response: Response,
             "area": {"support_pct": round(100 * r["support"], 1), "low_pct": round(100 * r["support_low"], 1),
                      "high_pct": round(100 * r["support_high"], 1), "majority": r["majority"],
                      "respondents": r["respondents"], "area_note": r["area_note"],
-                     "source_url": r["source_url"]} if surveyed_area else None,
+                     "source_url": r["source_url"]} if surveyed_area and figures
+                    else {"on_member_page": True, "majority": r["majority"]} if surveyed_area else None,
             "agreement": agreement(r["position"], r["majority"], r["support_side"]) if surveyed_area
                          else ("not_surveyed" if r["position"] in ("yea", "nay") else "did_not_vote"),
         })
@@ -664,11 +670,12 @@ def member_opinion(bioguide_id: str, response: Response):
             "area_note": r["area_note"],                 # for a ballot measure: the state's measure name
         },
         "agreement": agreement(r["position"], r["majority"], r["support_side"]),
+        "credit": surveys.get(r["survey"], {}).get("credit"),   # a source's own credit line, if it asks for one
     } for r in rows]
     samples, res = {}, {}
     for i in items:
-        if i["kind"] == "ballot":
-            continue                                     # votes cast, not people surveyed
+        if i["kind"] == "ballot" or not i["constituents"]["respondents"]:
+            continue                                     # votes cast, or modelled estimates: nobody counted here
         key = (i["survey"], i["constituents"]["area_label"])
         samples[key] = max(samples.get(key, 0), i["constituents"]["respondents"])
         res[key] = i["constituents"]["residents"]
@@ -687,7 +694,7 @@ def member_opinion(bioguide_id: str, response: Response):
             "name": s["survey"], "title": s["title"], "fielded": s["fielded"], "respondents": s["respondents"],
             "dataset_url": s["dataset_url"], "guide_url": s["guide_url"], "about_url": s["about_url"],
             "organization": s["organization"], "description": s["description"], "kind": s["kind"],
-            "asked": s["asked"],
+            "asked": s["asked"], "credit": s["credit"],
         } for s in surveys.values() if any(i["survey"] == s["survey"] for i in items)],
         "items": items,
     }
@@ -975,7 +982,7 @@ def state(code: str, response: Response):
     opinion = [{
         "survey": r["survey"], "item": r["variable"], "question": r["question"], "kind": r["kind"],
         "source": {"organization": r["organization"], "title": r["title"], "fielded": r["fielded"],
-                   "asked": r["asked"]},
+                   "asked": r["asked"], "credit": r["credit"]},
         "support_pct": round(100 * r["support"], 1),
         "range_pct": [round(100 * r["support_low"], 1), round(100 * r["support_high"], 1)],
         "majority": r["majority"], "respondents": r["respondents"], "area_note": r["area_note"],

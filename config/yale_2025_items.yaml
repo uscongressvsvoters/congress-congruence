@@ -1,0 +1,101 @@
+# Yale Climate Opinion Maps 2025 (Yale Program on Climate Change Communication): model-based estimates
+# of the share of adults in each state and 119th-Congress district who support a policy. Used under
+# YPCCC's written permission of Dec 1, 2026 (docs/DATA_SOURCES.md, section 8), which covers exactly:
+# policy-support items only, each beside a closely related floor vote, always `related` (never scored),
+# shown separately from every other source, no download or table of their estimates, and the credit
+# line, citations and legend below wherever a figure appears. Anything more needs a new request.
+#
+# The data file is NOT in this repository (their terms don't allow redistributing it). Put the
+# workbook YPCCC emails after signing up on their download page at
+#   RAW_DATA_DIR/yale/YCOM_2025_publicdata.xlsx
+# then: python -m congress_congruence.ingest.yale link 2025   (check the votes)
+#       python -m congress_congruence.ingest.yale load 2025
+#
+# Per item: column: the support column in the workbook's YCOM*_2025 sheet (its "<column>Oppose" column
+# is the other side); question: shown on the site, in YPCCC's wording; votes: as in ces_2025_items.yaml.
+# Every match was approved by the maintainer on Dec 1, 2026.
+#
+# Considered and left out (no closely related floor vote in the 119th Congress): 100% clean energy by
+# 2050 (prioritycleanenergy), solar and wind on public land (generaterenewable), solar and wind farms
+# locally (suppsolar, suppwind), regulating CO2 as a pollutant (regulate: the only Senate votes were on
+# mercury and methane rules), the carbon tax (reducetax: excluded in the permission request), offshore
+# drilling (drilloffshore: only inside H.R. 1 as a whole), teaching about global warming (teachgw).
+
+survey: YCOM 2025
+congress: 119
+
+source:
+  title: Yale Climate Opinion Maps 2025
+  organization: Yale Program on Climate Change Communication
+  asked: adults
+  fielded: "2025"
+  description: >-
+    model-based estimates of the share of adults in each state and congressional district who support
+    climate and energy policies, from the program's large national surveys combined with Census,
+    political and other data (not separate surveys in each area)
+  about_url: https://climatecommunication.yale.edu/visualizations-data/ycom-us/
+  guide_url: https://climatecommunication.yale.edu/visualizations-data/ycom-us/
+  dataset_url: https://climatecommunication.yale.edu/visualizations-data/ycom-us/
+  area_table: false
+  credit:
+    line: "Source: Yale Climate Opinion Maps 2025, Yale Program on Climate Change Communication"
+    url: https://climatecommunication.yale.edu/visualizations-data/ycom-us/
+    legend: "The YPCCC bears no responsibility for the analyses or interpretations of the data presented here."
+    citations:
+      - >-
+        Howe, P. D., Mildenberger, M., Marlon, J. R., & Leiserowitz, A. (2015). Geographic variation in
+        opinions on climate change at state and local scales in the USA. Nature Climate Change.
+        doi:10.1038/nclimate2583
+      - >-
+        Marlon, J. R., Wang, X., Bergquist, P., Howe, P., Leiserowitz, A., Maibach, E., Mildenberger, M.,
+        and Rosenthal, S. (2022). Change in US state-level public opinion about climate change: 2008-2020.
+        Environmental Research Letters 17(12), 124046. doi:10.1088/1748-9326/aca702
+
+# Yale's stated margin of error: "plus or minus seven to nine percentage points depending on the
+# geographic layer" (README sheet). States get 7, districts 9 (smaller areas are less certain).
+margin_of_error:
+  state: 7
+  district: 9
+
+items:
+  fundrenewables:
+    column: fundrenewables
+    question: Fund research into renewable energy sources
+    match: related
+    note: >-
+      Compared with a House vote to cut all funding for the Energy Department's Office of Energy
+      Efficiency and Renewable Energy, which funds renewable-energy research among other work.
+    votes:
+      house: {roll_call: h-119-1-236, date: "2025-09-04", expect: "127-297", support_side: nay}
+
+  rebates:
+    column: rebates
+    question: Provide tax rebates for people who purchase energy-efficient vehicles or solar panels
+    match: related
+    note: >-
+      Compared with a Senate vote on an amendment to the 2025 tax bill (H.R. 1) to keep the tax credit
+      for home solar panels; it covered the solar panels in the question, not vehicles.
+    votes:
+      senate: {roll_call: s-119-1-365, date: "2025-07-01", expect: "48-52", support_side: yea}
+
+  drillfossilfuel:
+    column: drillfossilfuel
+    question: Drilling and mining for fossil fuels on public land
+    match: related
+    note: >-
+      Compared with votes to overturn the Bureau of Land Management's North Dakota land-use plan, which
+      closed most federal land in the state to new coal leasing and much of it to oil and gas leasing.
+    votes:
+      house: {roll_call: h-119-1-226, date: "2025-09-03", expect: "215-211", support_side: yea}
+      senate: {roll_call: s-119-1-556, date: "2025-10-08", expect: "50-45", support_side: yea}
+
+  drillanwr:
+    column: drillanwr
+    question: Drilling for oil in the Arctic National Wildlife Refuge
+    match: related
+    note: >-
+      Compared with votes to overturn the 2024 limits on oil and gas leasing in the refuge's coastal
+      plain.
+    votes:
+      house: {roll_call: h-119-1-295, date: "2025-11-18", expect: "217-209", support_side: yea}
+      senate: {roll_call: s-119-1-632, date: "2025-12-04", expect: "49-45", support_side: yea}

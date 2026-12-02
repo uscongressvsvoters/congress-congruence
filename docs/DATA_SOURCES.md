@@ -655,8 +655,21 @@ the Census. For the others, Sources says how they found people and links to thei
     Environmental Research Letters 17(12), 124046; and Howe et al. (2015) above. Show both citations
     wherever the figures are credited. The email repeats the standard non-commercial terms; the
     written permission of Dec 1, 2026 is what allows the agreed figures to be shown.
-  - **Next:** download the newest state and district file, list the policy-support items with candidate
-    votes for the maintainer's approval (every match approved before it goes live), then load.
+  - **Loaded (Dec 1, 2026).** `ingest/yale.py`, `config/yale_2025_items.yaml`. Four items, matches
+    approved by the maintainer on Dec 1: fundrenewables (House h-119-1-236, cut all EERE funding, Nay
+    supports), rebates (Senate s-119-1-365, Hickenlooper amendment to keep the home solar credit, Yea
+    supports), drillfossilfuel (H.J.Res. 105, North Dakota land-use plan: House h-119-1-226, Senate
+    s-119-1-556, Yea supports drilling and mining), drillanwr (H.J.Res. 131: House h-119-1-295, Senate
+    s-119-1-632, Yea supports). The maintainer approved the drilling item as "oppose drilling and mining,
+    Nay supports"; it's loaded from YPCCC's support column (drillfossilfuel, "drilling and mining for
+    fossil fuels on public land"), so Yea supports. Same comparison, seen from the other side.
+  - **Display.** sql/018_survey_credit.sql: `credit` (line, url, legend, citations) shows beside each
+    figure and wherever figures appear (member, state and compare pages, question cards, static pages);
+    `area_table = false` keeps per-area figures off the all-members question page (no table of their
+    estimates). Estimates: support = Support / (Support + Oppose); range = YPCCC's stated margin (7
+    points states, 9 districts, from the workbook's README), as 95%, converted to 90%. Respondents 0.
+  - **The workbook** (YCOM_2025_publicdata.xlsx, last updated May 2026) stays out of the repository:
+    `data/raw/yale/` on the server. Tests use an invented workbook.
 - **Being looked into** (reviewed Nov 15, 2026; the public list is on sources.html#not-used):
   - Statewide university polls (Marist, Quinnipiac, Siena, Marquette, ...): case by case, only where a
     question clearly matches a floor vote. Reviewed Nov 15, 2026: Quinnipiac PA (Sept 2025, Feb and Jul

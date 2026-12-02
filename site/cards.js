@@ -57,6 +57,17 @@
 
   const detailHref = q => `surveyed.html?${new URLSearchParams({ survey: q.survey, item: q.item })}`;
 
+  // A source that asks for its own credit (core.survey.credit; e.g. Yale Climate Opinion Maps): its
+  // credit line, linked, beside each of its figures, and its legend and citations wherever they appear.
+  const creditLink = c => c ? el("a", { href: c.url }, c.line) : null;
+  function creditNote(c) {
+    if (!c) return null;
+    return el("p", { class: "meta credit" }, creditLink(c), ". ", c.legend || "",
+      c.citations?.length ? [" Cite: ", c.citations.join(" ")] : "");
+  }
+  // The distinct credits among a list of figures (each source once).
+  const creditsOf = list => [...new Map(list.filter(Boolean).map(c => [c.url + c.line, c])).values()];
+
   // One vote's line in a question card: what happened, and how members lined up with their areas.
   function voteSummary(v) {
     const m = v.members;
@@ -91,6 +102,7 @@
             el("a", { href: q.source.guide_url || `sources.html#${slug(q.source.organization)}` },
                q.source.guide_url ? "Survey questions" : "About this survey")),
       q.note ? el("p", { class: "meta" }, q.note) : null,
+      creditNote(q.source.credit),
       q.source.kind === "ballot" ? ballotLine(q.spread.states) : [
         spreadLine({ one: "state", many: "states" }, q.spread.states),
         spreadLine({ one: "district", many: "districts" }, q.spread.districts)],
@@ -142,6 +154,7 @@
         ASKED[q.source.asked] ? ` · asked of ${ASKED[q.source.asked]}` : "", " · ",
         el("a", { href: `sources.html#${slug(q.source.organization)}` }, "About this source")),
       q.note ? el("p", { class: "meta" }, q.note) : null,
+      creditNote(q.source.credit),
       el("p", {}, `Asked in ${qs.length} separate state polls, each shown on its own:`),
       el("ul", { class: "state-polls" }, qs.map(x => {
         const s = x.spread.states, d = x.spread.districts;
@@ -216,5 +229,5 @@
 
   window.CC = { API: "/api", el, date, pct, plural, chamberName, POS, slug, myMembers, forgetMembers,
                 yourMembersLine, recentNote, spreadLine, voteSummary, questionCard, groupQuestions, questionGroupCard, detailHref,
-                partiesHidden, ordinal, memberHref, partySplit, whoVoted, voteCard, KIND };
+                partiesHidden, ordinal, memberHref, partySplit, whoVoted, voteCard, KIND, creditLink, creditNote, creditsOf };
 })();

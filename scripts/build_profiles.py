@@ -238,6 +238,24 @@ def score_line(s: dict, where: str) -> str:
     return f"{org}only related votes, which aren't counted."
 
 
+def credit_link(c: dict | None) -> str:
+    """A source's own credit line, linked (core.survey.credit; e.g. Yale Climate Opinion Maps)."""
+    return f'<a href="{e(c["url"])}">{e(c["line"])}</a>' if c else ""
+
+
+def credit_notes(credits) -> str:
+    """Each distinct source credit once: its line, legend and citations, wherever its figures appear."""
+    seen, out = set(), []
+    for c in credits:
+        if not c or (c["url"], c["line"]) in seen:
+            continue
+        seen.add((c["url"], c["line"]))
+        cites = " ".join(c.get("citations") or [])
+        out.append(f'<p class="meta credit">{credit_link(c)}. {e(c.get("legend") or "")}'
+                   + (f" Cite: {e(cites)}" if cites else "") + "</p>")
+    return "".join(out)
+
+
 def plain_score(s: dict) -> str:
     if s.get("clear_majority"):
         return f"voted with the majority of constituents on {s['with_majority']} of {s['clear_majority']} surveyed votes ({s['organization']})"
@@ -390,13 +408,15 @@ def member_page(m: dict, opinion: dict | None, votes: list[dict], slugs: dict, t
             if i.get("kind") == "ballot" and c.get("area_note"):
                 opinion_txt += f" · {e(c['area_note'])}"
             rows.append(
-                f"<tr><td class=\"lead\">{e(i['question'])}<br><span class=\"meta\">{e(i['survey'])}</span></td>"
+                f"<tr><td class=\"lead\">{e(i['question'])}<br><span class=\"meta\">"
+                f"{credit_link(i.get('credit')) or e(i['survey'])}</span></td>"
                 f"<td data-label=\"Vote\">{fmt_date(i['vote']['date'])} · <a class=\"meta\" href=\"{e(i['vote']['official_url'])}\">official record</a></td>"
                 f"<td data-label=\"How they voted\">{e(voted)}</td><td data-label=\"{e(c['area_label'])}\">{opinion_txt}</td>"
                 f"<td class=\"verdict {cls}\">{verdict}</td></tr>")
         p.append('<div class="table-scroll"><table class="data-table stack"><thead><tr><th scope="col">Survey question</th>'
                  '<th scope="col">Vote</th><th scope="col">How they voted</th><th scope="col">What constituents said</th>'
                  '<th scope="col">Compared</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+        p.append(credit_notes(i.get("credit") for i in items))
 
     # ---- attendance
     st = m.get("stats") or {}
@@ -491,12 +511,14 @@ def state_page(st: dict, slugs: dict, today: date) -> tuple[dict, str]:
             asked = ASKED.get(src.get("asked") or "")
             rows.append(f"<tr><td class=\"lead\">{e(o['question'])}<br><span class=\"meta\">{e(src.get('organization') or o['survey'])}"
                         f"{' · ' + e(str(src['fielded'])) if src.get('fielded') else ''}"
-                        f"{' · asked of ' + asked if asked and o.get('kind') != 'ballot' else ''}</span></td>"
+                        f"{' · asked of ' + asked if asked and o.get('kind') != 'ballot' else ''}"
+                        f"{'<br>' + credit_link(src.get('credit')) if src.get('credit') else ''}</span></td>"
                         f"<td data-label=\"Residents\">{MAJORITY[o['majority']]}: {support}</td>"
                         f"<td data-label=\"Senators\">{sen}</td></tr>")
         p.append('<div class="table-scroll"><table class="data-table stack"><thead><tr><th scope="col">Question</th>'
                  '<th scope="col">Residents</th><th scope="col">How senators voted</th></tr></thead><tbody>'
                  + "".join(rows) + "</tbody></table></div>")
+        p.append(credit_notes((o.get("source") or {}).get("credit") for o in st["opinion"]))
     p.append(f'<p class="meta asof">Figures as of {fmt_date(today.isoformat())}. The '
              f'<a href="state.html?s={e(code)}">interactive state page</a> always shows the latest.</p>')
     return meta, "\n".join(p)

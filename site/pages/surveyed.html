@@ -274,7 +274,8 @@ addEventListener("DOMContentLoaded", () => {
       tbody.replaceChildren(...shown.map(m => el("tr", {},
         el("td", {}, el("a", { href: window.CC.memberHref(m) }, m.name)),
         el("td", {}, m.seat), el("td", { class: "party" }, m.party || ""), el("td", {}, POS[m.position] || m.position),
-        el("td", {}, m.area ? (ballot ? `${pct(m.area.support_pct)} yes (${m.area.area_note || "state measure"})`
+        el("td", {}, m.area?.on_member_page ? el("a", { href: window.CC.memberHref(m) }, "on their page")
+                   : m.area ? (ballot ? `${pct(m.area.support_pct)} yes (${m.area.area_note || "state measure"})`
                                       : `${pct(m.area.support_pct)} (likely ${pct(m.area.low_pct)}–${pct(m.area.high_pct)})`)
                             : ballot ? "no measure" : "not surveyed"),
         el("td", { class: `verdict ${v.match === "related" ? "" : m.agreement}` },
@@ -303,15 +304,19 @@ addEventListener("DOMContentLoaded", () => {
         v.match === "related" ? el("p", { class: "meta" },
           `Related vote: close to, but not the same as, what ${ballot ? "the ballot measures asked" : "the survey asked"}, so it's shown in grey and nobody is scored on it.`) : null,
         ballot ? el("p", { class: "meta" }, "Only members who represent a whole state that voted on a measure are shown: senators, and the representative of a one-district state.") : null,
-        el("details", { class: "more how" }, el("summary", {}, "How to read this chart"),
+        q.source.area_table === false ? null : el("details", { class: "more how" }, el("summary", {}, "How to read this chart"),
           el("p", {}, "Each dot is a member of Congress. Left to right is ",
             ballot ? "the share of their state's voters who voted yes on its ballot measure;" : "the estimated share of people where they live who support the proposal;",
             " the line in the middle is an even split, and the scale covers just the range the areas fall in. ",
             "Members in the top row voted for the proposal, those in the bottom row against it. So a dot in the top right or bottom left voted the way most people where they live wanted; ",
             "top left or bottom right, the other way. Grey dots are in areas where the survey can't tell which side most people are on. ",
             "Hover or tap a dot for the member's name, or use the table below.")),
-        ...(() => { const c = chart(v, view.clientWidth - 50);
-                    return [el("div", { class: "chart-wrap" }, c), legend(v, c.dataset.range)]; })(),
+        // A source whose figures appear only beside each member (its permission's terms): no chart of every area.
+        ...(q.source.area_table === false
+          ? [el("p", { class: "meta" }, "This source's estimates are shown on each member's own page, beside how they voted, ",
+               "rather than for every state and district together here.")]
+          : (() => { const c = chart(v, view.clientWidth - 50);
+                     return [el("div", { class: "chart-wrap" }, c), legend(v, c.dataset.range)]; })()),
         membersTable(v))));
   }
 

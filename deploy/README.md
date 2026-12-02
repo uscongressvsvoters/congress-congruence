@@ -287,6 +287,24 @@ python -m congress_congruence.ingest.ppc load 2026
 
 `fetch` reads only public PDFs; nothing reaches the panel until `load`.
 
+## Loading the Yale Climate Opinion Maps
+
+YPCCC's workbook isn't in the repository (their terms don't allow redistributing it). Copy it from the
+PC to the server first (Command Prompt on the PC; adjust the path to where it was saved):
+`scp "%USERPROFILE%\Downloads\YCOM_2025_publicdata.xlsx" john@<server>:~/congress-congruence/data/raw/yale/`
+
+```bash
+git pull && pip install -r requirements.txt      # adds openpyxl, for reading the workbook
+python -m congress_congruence.db migrate          # 018: source credit lines
+python -m congress_congruence.ingest.yale link 2025   # check each vote: 4 items, 6 votes, no NO MATCH
+python -m congress_congruence.ingest.yale load 2025
+sudo systemctl restart congress-api && scripts/publish_web.sh both
+```
+
+Every comparison is `related`; the loader refuses anything else. The figures are shown beside each
+member only, never listed for every area on a question's page (`area_table: false`), with YPCCC's
+credit line, legend and citations (docs/DATA_SOURCES.md, section 8).
+
 ## Loading earlier Congresses
 
 Votes for earlier Congresses come from the same sources as today's (House Clerk files, Voteview

@@ -63,7 +63,7 @@ main_class: compare-page
 
 <script>
 addEventListener("DOMContentLoaded", () => {
-  const { API, el, date, pct, plural, chamberName, POS, ordinal, memberHref, partiesHidden, whoVoted } = window.CC;
+  const { API, el, date, pct, plural, chamberName, POS, ordinal, memberHref, partiesHidden, whoVoted, creditLink, creditNote, creditsOf } = window.CC;
   const $ = id => document.getElementById(id);
   const out = $("out");
   const params = new URLSearchParams(location.search);
@@ -237,6 +237,7 @@ addEventListener("DOMContentLoaded", () => {
     const c = i.constituents;
     return el("td", {}, el("strong", {}, POS[i.position] || i.position), ` (${c.area === "state" ? "Senate" : "House"}, ${date(i.vote.date)})`,
       el("br"), el("span", { class: "meta" }, i.kind === "ballot" ? `${pct(c.support_pct)} voted yes in ${c.area_label}` : `${pct(c.support_pct)} support in ${c.area_label}`),
+      i.credit ? [el("br"), el("span", { class: "meta" }, creditLink(i.credit))] : null,
       el("br"), i.match === "related" ? el("span", { class: "meta" }, "related vote, not counted")
         : el("span", { class: `verdict ${i.agreement}` }, VERDICT[i.agreement] || i.agreement));
   }
@@ -268,7 +269,8 @@ addEventListener("DOMContentLoaded", () => {
           el("tbody", {}, rs.map(r => el("tr", { "data-rel": rel(r) },
             el("td", {}, el("a", { href: window.CC.detailHref({ survey: r.i.survey, item: r.i.item }) }, r.i.question),
               el("br"), el("span", { class: "meta" }, r.i.survey)),
-            cell(r.a), cell(r.b))))))];
+            cell(r.a), cell(r.b)))))),
+        ...creditsOf(rs.flatMap(r => [r.a?.credit, r.b?.credit])).map(creditNote)];
       blocks.push(block);
     }
     const all = [...rows.values()];
