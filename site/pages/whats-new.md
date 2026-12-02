@@ -8,13 +8,13 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated December 1, 2026.*
+*Last updated December 2, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
 
-**December 1, 2026**
+**December 2, 2026**
 
 - **Yale Climate Opinion Maps.** A new source: the Yale Program on Climate Change Communication's 2025
   estimates of support in every state and district for four policies (funding renewable-energy
@@ -23,6 +23,9 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   Congress. They're model-based estimates, not separate surveys in each area, so they're related votes,
   shown and never counted in any score. Shown with Yale's permission, credit and citations
   ([Sources](sources.html#yale-program-on-climate-change-communication)).
+
+**December 1, 2026**
+
 - **2026 ballot measures: Arkansas.** The first certified 2026 result: Arkansas Issue 1, which says
   only U.S. citizens may vote, beside how Arkansas's senators voted on taking up the SAVE America Act
   (a related vote, shown and not counted). The figures link to the Governor's proclamation of the

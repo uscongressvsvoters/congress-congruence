@@ -655,7 +655,8 @@ the Census. For the others, Sources says how they found people and links to thei
     Environmental Research Letters 17(12), 124046; and Howe et al. (2015) above. Show both citations
     wherever the figures are credited. The email repeats the standard non-commercial terms; the
     written permission of Dec 1, 2026 is what allows the agreed figures to be shown.
-  - **Loaded (Dec 1, 2026).** `ingest/yale.py`, `config/yale_2025_items.yaml`. Four items, matches
+  - **Loaded on the server Dec 2, 2026** (1,932 area rows: TX-18 and TN-7 were vacant in Nov 2025 and
+    are skipped; no House vote used was cast in them). `ingest/yale.py`, `config/yale_2025_items.yaml`. Four items, matches
     approved by the maintainer on Dec 1: fundrenewables (House h-119-1-236, cut all EERE funding, Nay
     supports), rebates (Senate s-119-1-365, Hickenlooper amendment to keep the home solar credit, Yea
     supports), drillfossilfuel (H.J.Res. 105, North Dakota land-use plan: House h-119-1-226, Senate
