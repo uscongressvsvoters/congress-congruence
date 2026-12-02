@@ -648,6 +648,13 @@ the Census. For the others, Sources says how they found people and links to thei
          Change. doi:10.1038/nclimate2583
        - Legend wherever the figures appear: "The YPCCC bears no responsibility for the analyses or
          interpretations of the data presented here."
+  - **Data email (Dec 1, 2026, after signing up on the download page).** It names the file "Yale Climate
+    Opinion Map & Climate Opinion Over Time data (2010-2025)" and asks any work using it to cite both:
+    Marlon, J. R., Wang, X., Bergquist, P., Howe, P., Leiserowitz, A., Maibach, E., Mildenberger, M.,
+    and Rosenthal, S. (2022). "Change in US state-level public opinion about climate change: 2008-2020."
+    Environmental Research Letters 17(12), 124046; and Howe et al. (2015) above. Show both citations
+    wherever the figures are credited. The email repeats the standard non-commercial terms; the
+    written permission of Dec 1, 2026 is what allows the agreed figures to be shown.
   - **Next:** download the newest state and district file, list the policy-support items with candidate
     votes for the maintainer's approval (every match approved before it goes live), then load.
 - **Being looked into** (reviewed Nov 15, 2026; the public list is on sources.html#not-used):
