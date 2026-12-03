@@ -1,10 +1,10 @@
 ---
-title: Start here
+title: How representation works
 head: |
   <script src="zip-finder.js" defer></script>
 description: What US Congress vs Voters is and why it exists, why Americans elect members of Congress to vote on bills instead of voting on them directly, and why members' votes and what people tell surveys can differ.
 ---
-# Start here
+# How representation works
 
 <p class="lede">Americans don't vote on the bills Congress decides. They elect members of the House
 and Senate, and those members cast the votes. So what Congress decides can differ from what the people

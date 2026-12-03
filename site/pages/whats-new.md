@@ -16,6 +16,9 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 3, 2026**
 
+- **"Start here" is now "How representation works".** The page explains how Congress represents
+  voters, not how to use this site, so the button at the top of every page and the page's title now
+  say so. Its address is unchanged ([How representation works](start.html)).
 - **Features: searching back to 1789.** The [Features page](features.html) now says you can search
   votes all the way back to the 1st Congress in 1789: since 1973 with every filter, and before that
   Congress by Congress, by words in each vote's description.

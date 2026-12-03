@@ -67,7 +67,7 @@ copied across.
 
 | File here | What it is | Change for the state site |
 | --- | --- | --- |
-| `site/frame.html` | Every page's header, footer, link previews, the "Hide party labels" switch | Brand name; the header buttons (keep **Start here** as the one filled button); the footer's source list; add the cross-site link (section 4) |
+| `site/frame.html` | Every page's header, footer, link previews, the "Hide party labels" switch | Brand name; the header buttons (keep **How representation works** as the one filled button); the footer's source list; add the cross-site link (section 4) |
 | `site/site.css` | The whole design | Nothing at first. Keep the color tokens (below) identical so the sites match |
 | `site/site.js` | The party switch, the installed app's Back button and install prompt, email links | Nothing, except the storage key prefix (below) |
 | `site/cards.js` | Survey-question cards, vote shapes, poll grouping | Replace Congress terms ("Representative", "Senator") with the legislature's chamber names per state |
@@ -114,7 +114,7 @@ the other in one plain sentence, so nobody mistakes one for the other.
 
 - **Footer of both sites:** "A sister site, <Name>, does the same for state legislatures" (and the
   reverse).
-- **Start here on this site:** the "Is it a federal issue?" paragraph in the `#contact` section points
+- **How representation works (start.html) on this site:** the "Is it a federal issue?" paragraph in the `#contact` section points
   to USA.gov today. Once the state site covers a reader's state, link to it there too. Keep USA.gov for
   the states it doesn't cover.
 - **ZIP finder:** after showing a reader's members of Congress, add "Your state legislators: <link>",
@@ -226,6 +226,6 @@ What not to copy: the Congress loaders (`ingest/votes.py`, `voteview.py`, `membe
    official journals.
 4. ZIP finder for state districts.
 5. Survey matches for the first state, each approved by the maintainer.
-6. Reference pages: Start here, Methods, Sources, Privacy, FAQ, Glossary.
+6. Reference pages: How representation works, Methods, Sources, Privacy, FAQ, Glossary.
 7. Cross-site links (section 4), on both sites, in the same week.
 8. Go live, with a What's new entry on both sites.

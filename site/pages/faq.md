@@ -32,14 +32,14 @@ More on the [About](about.html#how-built) page, and the full story on
 
 The Constitution gives the power to make federal laws to Congress: voters elect members, and members
 vote on bills. There's no national ballot for bills, though about half the states let voters decide
-some state laws directly. [Start here](start.html) explains how representation works, why this site
+some state laws directly. [How representation works](start.html) explains how Congress represents voters, why this site
 exists, and the debate over how closely members should follow the people they represent.
 
 ## Does "voted against the majority" mean a member did something wrong? {#wrong}
 
 No. Members weigh many things: their own judgment, the details of a bill, what they promised voters,
 and their party. A vote against a majority can be a principled one. The site shows the comparison and
-leaves the judgment to you. [Start here](start.html#follow) covers the two classic views of what
+leaves the judgment to you. [How representation works](start.html#follow) covers the two classic views of what
 representatives owe the people they represent.
 
 ## Why doesn't this site show campaign money or PACs? {#money}
