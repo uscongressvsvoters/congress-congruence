@@ -183,7 +183,16 @@ a.tag { white-space: normal; max-width: 100%; margin: 2px 4px 2px 0; border-radi
 .site-footer .wrap { padding-top: 20px; padding-bottom: 28px; }
 .site-footer p { margin: 0 0 10px; }
 .site-footer .coverage:empty { display: none; }
-.footer-links a { white-space: nowrap; }
+.footer-min p { margin: 0 0 10px; }
+.footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.site-footer .coverage { font-size: 0.8rem; margin: 0; }
+.guide-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 20px 28px;
+  margin: 8px 0 28px; }
+.guide-col { display: flex; flex-direction: column; gap: 4px; }
+.guide-col h2 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); margin: 0 0 4px; }
+.guide-col a { padding: 2px 0; }
+@media (max-width: 560px) { .guide-cols { grid-template-columns: 1fr 1fr; } }
 .prose-body td a { overflow-wrap: anywhere; }
 
 /* Interactive | Summary switch, on member and state pages (the panel has its own copy). */

@@ -33,13 +33,18 @@
     const firstYear = Number(first.first_vote.slice(0, 4));
     return { before: `Voting records go back to the 1st Congress in 1789. Every vote from ${span} is here in full; ` +
                      `votes from 1789 to ${firstYear - 1} are in `,
-             after: `. ${through.join("; ")}.` };
+             after: `. ${through.join("; ")}.`,
+             latest: `Votes through ${longDate(data.map(d => d.latest_vote).sort().at(-1))}, with records back to 1789.` };
   }
 
   getJSON("/v1/health").then(({ data }) => {
     const parts = coverageParts(data);
     if (!parts) return;
     for (const el of document.querySelectorAll("#site-coverage, [data-coverage]")) {
+      if (el.hasAttribute("data-short")) {        // the footer: just how fresh the votes are
+        el.textContent = parts.latest;
+        continue;
+      }
       const link = document.createElement("a");
       link.href = "/history/";
       link.textContent = "the historical record";

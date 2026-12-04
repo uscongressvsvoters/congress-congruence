@@ -67,7 +67,7 @@ copied across.
 
 | File here | What it is | Change for the state site |
 | --- | --- | --- |
-| `site/frame.html` | Every page's header, footer, link previews, the "Hide party labels" switch | Brand name; the header buttons (keep **How representation works** as the one filled button); the footer's source list; add the cross-site link (section 4) |
+| `site/frame.html` | Every page's header, footer, link previews, the "Hide party labels" switch | Brand name; the header buttons (keep **How representation works** as the one filled button); the Site guide page (`site/pages/site-guide.md`: every page link and the full source list; the footer keeps only a short line and its button); add the cross-site link (section 4) |
 | `site/site.css` | The whole design | Nothing at first. Keep the color tokens (below) identical so the sites match |
 | `site/site.js` | The party switch, the installed app's Back button and install prompt, email links | Nothing, except the storage key prefix (below) |
 | `site/cards.js` | Survey-question cards, vote shapes, poll grouping | Replace Congress terms ("Representative", "Senator") with the legislature's chamber names per state |

@@ -16,6 +16,9 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 4, 2026**
 
+- **A simpler footer, and a Site guide.** The bottom of every page is now three short lines. Every
+  page link, the full list of data sources (now including Yale Climate Opinion Maps), who runs the
+  site and how to report an error have moved to a new [Site guide](site-guide.html), one button away.
 - **Voting records back to 1789.** The line under the heading on the home page, on Sources and at the
   foot of every page now says the records go back to the 1st Congress in 1789: every vote from 1973 on
   in full, and 1789 to 1972 in the [historical record](history/). It used to give 1973 as the start.
