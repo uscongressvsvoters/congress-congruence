@@ -38,6 +38,15 @@ main_class: home
 
 <cc-member-panel id="panel" hidden></cc-member-panel>
 
+<ol class="steps" aria-label="How it works">
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13.2 14-24a14 14 0 1 0-28 0c0 10.8 14 24 14 24z"/><circle cx="24" cy="20" r="5"/></svg>
+    <strong>Find your members</strong><span>By ZIP code, name or state.</span></li>
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M16 16l3 3 5-6M16 27l3 3 5-6"/><path d="M28 17h5M28 28h5M16 37h17"/></svg>
+    <strong>See how they voted</strong><span>Every recorded vote, linked to the official record.</span></li>
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v34M15 41h18M10 13h28"/><path d="M10 13l-6 13h12zM38 13l-6 13h12z"/><path d="M4 26a6 4 0 0 0 12 0M32 26a6 4 0 0 0 12 0"/><circle cx="24" cy="7" r="2.2"/></svg>
+    <strong>Compare with people back home</strong><span>Where independent surveys asked, see whether they voted with a clear majority.</span></li>
+</ol>
+
 <script>
   const API = "/api";
   const STATES = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",

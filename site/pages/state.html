@@ -25,6 +25,20 @@ head: |
     .show-only button small { color: var(--ink-soft); margin-left: 4px; }
     .show-only button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
     .show-only button[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+    /* The map of states (static/us-map.svg, from Census shapes via us-atlas): one color, never party colors. */
+    .map-wrap { margin: 0 0 22px; }
+    .us-map { display: block; width: 100%; height: auto; max-width: 980px; }
+    .us-map path { fill: color-mix(in srgb, var(--mark) 10%, var(--surface)); stroke: var(--ink-soft); stroke-width: 0.8; stroke-linejoin: round; transition: fill 0.12s; }
+    .us-map a:hover path, .us-map a:focus-visible path { fill: var(--mark); }
+    .us-map a:focus-visible { outline: none; }
+    .us-map a:hover text, .us-map a:focus-visible text { fill: var(--surface); }
+    .us-map text { font: 600 11px/1 system-ui, sans-serif; fill: var(--ink-soft); text-anchor: middle; pointer-events: none; }
+    .us-map .tab rect { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 0.8; }
+    .us-map .tab text { fill: var(--ink); font-size: 12px; }
+    .us-map .tab:hover rect, .us-map .tab:focus-visible rect { fill: var(--mark); stroke: var(--mark); }
+    .us-map .tab:hover text, .us-map .tab:focus-visible text { fill: var(--surface); }
+    .us-map .leader { stroke: var(--rule); stroke-width: 0.8; }
+    .map-hint { color: var(--ink-soft); font-size: 0.9rem; margin: 6px 0 0; }
     .jump-state select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
   </style>
 main_class: state-page
@@ -59,8 +73,17 @@ addEventListener("DOMContentLoaded", () => {
     view.replaceChildren(el("div", { class: "page-head" }, el("h1", {}, "States"),
       el("p", { class: "lede" }, "Choose a state to see its members of Congress, how each one's surveyed votes compared with the ",
         "people they represent, and what the state's residents told independent surveys.")),
+      el("div", { class: "map-wrap", id: "state-map" }),
+      el("h2", { class: "org-head" }, "Or choose from the list"),
       el("ul", { class: "state-grid" }, Object.entries(STATES).map(([c, n]) =>
         el("li", {}, el("a", { href: `state.html?s=${c}` }, n, el("small", {}, c))))));
+    // The map is a picture of the list above it: it adds nothing the list doesn't have, so if it can't
+    // load, the list still works.
+    fetch("us-map.svg").then(r => r.ok ? r.text() : Promise.reject()).then(svg => {
+      const wrap = document.getElementById("state-map");
+      wrap.innerHTML = svg;
+      wrap.append(el("p", { class: "map-hint" }, "Click or tap a state. The territories are in the list below."));
+    }).catch(() => {});
     return;
   }
 

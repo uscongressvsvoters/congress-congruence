@@ -16,6 +16,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 4, 2026**
 
+- **A map of states, and "how it works" in three steps.** The [States](state.html) page now opens with a
+  map: click or tap a state to see its members. The home page and [Features](features.html) show the
+  site's three steps (find your members, see how they voted, compare with people back home), and the
+  home page no longer shows an empty box before you choose a member.
 - **A simpler footer, and a Site guide.** The bottom of every page is now three short lines. Every
   page link, the full list of data sources (now including Yale Climate Opinion Maps), who runs the
   site and how to report an error have moved to a new [Site guide](site-guide.html), one button away.

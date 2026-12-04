@@ -44,6 +44,7 @@
   };
 
   const css = `
+    :host([hidden]) { display: none; }   /* the host's own display rule would otherwise override hidden */
     :host {
       --ink: #1d2733;
       --ink-soft: #55616e;

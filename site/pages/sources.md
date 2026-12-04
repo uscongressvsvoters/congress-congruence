@@ -410,6 +410,12 @@ District lines are the current Congress's. They change when a new Congress begin
 each census, and in between where states redraw. The new lines are loaded as soon as the Census Bureau
 publishes them, and used from the day the new Congress begins.
 
+## The map of states {#map}
+
+The map on the [States](state.html) page is drawn from the Census Bureau's cartographic boundary files,
+as packaged by the open-source [us-atlas](https://github.com/topojson/us-atlas) project (ISC license),
+with Alaska and Hawaii shown as insets. It's a picture for choosing a state; it shows no data.
+
 ## Other surveys: their status {#not-used}
 
 Why isn't a particular survey here? A survey can be used only if it asks people
