@@ -295,9 +295,11 @@
       svg.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: "grid" }));
       svg.append(s("text", { x: L - 6, y: y(v) + 4, class: "axis", "text-anchor": "end" }, `${v}%`));
     }
-    const every = Math.ceil(n / 9);              // at most about nine labels along the bottom
+    // At most about nine labels along the bottom, counted back from the newest so it's always labelled
+    // and the labels stay evenly spaced (forcing the last one could crowd it against its neighbor).
+    const every = Math.ceil(n / 9);
     periods.forEach((p, i) => {
-      if (i % every && i !== n - 1) return;
+      if ((n - 1 - i) % every) return;
       svg.append(s("text", { x: x(i), y: H - 16, class: "axis", "text-anchor": "middle" }, ordinal(p.congress)));
       svg.append(s("text", { x: x(i), y: H - 3, class: "axis", "text-anchor": "middle" }, p.chamber === "senate" ? "Senate" : "House"));
     });
