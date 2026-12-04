@@ -51,7 +51,7 @@ accounts). Catch-all: any other @.org address goes to
 contact@. `feedback@` is send-only: the server uses it to email feedback-form messages to contact@
 (its password is in the server's .env; nothing from the form is stored). .com/.online mail should forward to .org, and
 those two domains get SPF `v=spf1 -all` + DMARC `p=reject`.
-.org DMARC (`_dmarc`) set 2026-11-08 to `p=none`; since 2026-11-19 reports go to `dmarc@` (delivered to contact@ by the
+.org DMARC (`_dmarc`) set 2026-11-08 to `p=none`; since 2026-11-19 reports go to `dmarc@` (the live record says `dmark@`, a typo fixed with the Dec 10 change; delivered to contact@ by the
 catch-all), so the private admin mailbox isn't in public DNS; switch to `p=quarantine` once
 a week or two of reports show only Titan sending. Addresses appear on the Contact page via
 `data-email` (no full address in the page source). `site/static/.well-known/security.txt` has an
