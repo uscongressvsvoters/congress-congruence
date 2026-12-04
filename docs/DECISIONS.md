@@ -14,7 +14,8 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
 3. **Members are judged on their own votes, not their party.** The design shows vote shapes rather than
    party colors, and there is a party-blind view.
 4. **No aggregate or trend analysis**, on the site or internally: only tools that help readers view the
-   collected data themselves.
+   collected data themselves. (Read with decision 23: a chart of one member's own per-Congress counts is
+   a view of their record, allowed; chamber-wide or cross-member trends are not.)
 5. **No data about visitors.** No accounts, cookies or analytics; addresses are used only for lookup;
    personal choices stay in the browser; the typeface is self-hosted so pages contact no outside
    company. Feedback-form messages are emailed and never stored.
@@ -85,3 +86,13 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
     which the permission request of Nov 15, 2026 said the site wouldn't publish. Set by
     `area_table: false` in `config/yale_2025_items.yaml` (sql/018). Don't change it without a new
     written permission from YPCCC (docs/DATA_SOURCES.md, section 8).
+
+## 4 December 2026
+
+23. **Member charts across Congresses, nothing chamber-wide.** A member's page may chart their own
+    counts per Congress and chamber (share of votes missed; how often they voted with their party's
+    majority, hidden with party labels), each on its own labelled scale, with the per-Congress lines
+    kept below as the readable version. These are the same counts the page and By the numbers already
+    show, so it's a view of the record, within decision 4. The "Voting trends over time" idea's
+    chamber-wide part (how often each chamber's votes split along party lines) is aggregate analysis and
+    was dropped. Maintainer's choice, Dec 4, 2026.

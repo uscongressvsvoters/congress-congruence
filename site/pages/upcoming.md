@@ -42,12 +42,6 @@ spring. Its questions about bills will be matched to votes and added when it's r
 
 ## Being considered {#considered}
 
-### Voting trends over time {#trends}
-
-Charts of how things have changed from one Congress to the next: a member's attendance and how often
-they voted with their party, and in each chamber, how often votes split along party lines. These would
-be counts from the voting records, like every figure on the site, not estimates or scores.
-
 ### More surveys {#more-surveys}
 
 We're looking at other large surveys that ask about specific bills and are big enough to estimate

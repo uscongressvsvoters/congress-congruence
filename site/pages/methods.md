@@ -133,6 +133,11 @@ comparison names its source. When sources agree, that's worth knowing; when they
 - **Voted with their party's majority:** votes where the member voted the same way (Yea or Nay) as most
   members of their party. Ties are left out, and independents are counted with the party they caucus
   with.
+- **Across Congresses:** for a member who voted in three or more Congresses (or both chambers), two
+  small charts of these same counts, one point per Congress and chamber: the share of votes missed,
+  and how often they voted with their party's majority (hidden when party labels are). Each chart has
+  its own scale, marked on it, because missed votes are usually a few percent. They're the member's
+  own record, listed line by line below the charts, not a score or a comparison with anyone else.
 - **Where their party and their state (or district) disagreed:** surveyed votes where most of the
   member's party in that chamber, on that day, took one side and the clear survey majority where the
   member's constituents live (their state, or their district for a representative) took the other.

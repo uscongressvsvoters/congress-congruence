@@ -16,6 +16,11 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 4, 2026**
 
+- **A member's record across Congresses.** Member pages for anyone who voted in three or more
+  Congresses now chart their own counts over time: the share of votes they missed, and how often they
+  voted with their party's majority (hidden when party labels are). The per-Congress figures are still
+  listed below. Charts of whole chambers aren't planned, so "Voting trends over time" is off
+  [Upcoming changes](upcoming.html) ([how these are counted](methods.html#other)).
 - **A map of states, and "how it works" in three steps.** The [States](state.html) page now opens with a
   map: click or tap a state to see its members. The home page and [Features](features.html) show the
   site's three steps (find your members, see how they voted, compare with people back home), and the

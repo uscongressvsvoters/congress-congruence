@@ -149,6 +149,16 @@
     }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
 
+    .trend-box { margin: 4px 0 14px; }
+    .trend { display: block; width: 100%; height: auto; max-width: 680px; margin: 0 0 12px; }
+    .trend .grid { stroke: var(--rule); stroke-width: 1; }
+    .trend .axis { fill: var(--ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .trend .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+    .trend .line.missed { stroke: var(--mark); }
+    .trend .line.party { stroke: var(--ink-soft); }
+    .trend .title { font-size: 12px; font-weight: 700; fill: var(--ink); }
+    .trend .pt.missed { fill: var(--mark); }
+    .trend .pt.party { fill: var(--ink-soft); }
     .facts { margin: 0 0 18px; padding: 0; list-style: none; }
     .facts li { padding: 8px 0; border-top: 1px solid var(--rule); }
     .facts li:last-child { border-bottom: 1px solid var(--rule); }
@@ -258,6 +268,44 @@
   const ASKED_PEOPLE = { adults: ["adult", "adults"], registered_voters: ["registered voter", "registered voters"],
                          residents: ["resident", "residents"] };
   const POSITION_TEXT = { yea: "Yea", nay: "Nay", present: "Present", not_voting: "Did not vote", other: "Other" };
+
+  // A member's own counts across the Congresses they voted in (oldest first): the share of votes they
+  // missed and, unless party labels are hidden, how often they voted with their party's majority.
+  // A picture of the per-Congress lines listed under it, which stay as the readable version: counts
+  // from the voting records, not a score (DECISIONS 4: member charts only, no chamber-wide trends).
+  function trendChart(periods, key, cls, label) {
+    const ns = "http://www.w3.org/2000/svg";
+    const s = (name, attrs = {}, text) => {
+      const e = document.createElementNS(ns, name);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const vals = periods.map(p => p[key]);
+    // Each measure on its own labelled scale: votes missed are usually a few percent, so a shared 0-100%
+    // scale would flatten them. The scale's top is the first of these that fits every point.
+    const top = [5, 10, 20, 25, 50, 100].find(m => vals.every(v => v === null || v === undefined || v <= m)) || 100;
+    const W = 640, H = 150, L = 44, R = 34, T = 22, B = 34;
+    const n = periods.length;
+    const x = i => n === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (n - 1);
+    const y = v => T + (1 - v / top) * (H - T - B);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "trend", "aria-hidden": "true" });
+    svg.append(s("text", { x: 0, y: 12, class: `title ${cls}` }, label));
+    for (const v of [0, top / 2, top]) {
+      svg.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: "grid" }));
+      svg.append(s("text", { x: L - 6, y: y(v) + 4, class: "axis", "text-anchor": "end" }, `${v}%`));
+    }
+    const every = Math.ceil(n / 9);              // at most about nine labels along the bottom
+    periods.forEach((p, i) => {
+      if (i % every && i !== n - 1) return;
+      svg.append(s("text", { x: x(i), y: H - 16, class: "axis", "text-anchor": "middle" }, ordinal(p.congress)));
+      svg.append(s("text", { x: x(i), y: H - 3, class: "axis", "text-anchor": "middle" }, p.chamber === "senate" ? "Senate" : "House"));
+    });
+    const pts = vals.map((v, i) => [i, v]).filter(([, v]) => v !== null && v !== undefined);
+    if (pts.length > 1) svg.append(s("polyline", { class: `line ${cls}`, points: pts.map(([i, v]) => `${x(i)},${y(v)}`).join(" ") }));
+    for (const [i, v] of pts) svg.append(s("circle", { cx: x(i), cy: y(v), r: 3.5, class: `pt ${cls}` }));
+    return svg;
+  }
 
   // Shape per position: filled dot, ring, square for present, dash for not voting.
   function mark(position, size = 12) {
@@ -595,6 +643,16 @@
             `: missed ${p.missed_pct}% of ${p.votes_total.toLocaleString()} ${p.votes_total === 1 ? "vote" : "votes"}`,
             p.party_votes && !partiesHidden() ? `; voted with their party's majority on ${p.with_party_pct}% of ${p.party_votes.toLocaleString()}` : "",
             p.first_vote && p.last_vote ? ` (${fmtDate(p.first_vote)} to ${fmtDate(p.last_vote)})` : "", ".");
+        if (periods.length >= 3) {
+          const oldestFirst = [...periods].reverse();
+          const withParty = !partiesHidden() && oldestFirst.some(p => p.party_votes);
+          parts.push(h("div", { class: "trend-box" },
+            h("h3", {}, "Across Congresses"),
+            trendChart(oldestFirst, "missed_pct", "missed", "Votes missed"),
+            withParty ? trendChart(oldestFirst, "with_party_pct", "party", "Voted with their party's majority") : "",
+            h("p", { class: "note" }, "Each point is one Congress and chamber, and each chart has its own scale: ",
+              "counts from the voting records, listed below. Not a score.")));
+        }
         const shown = periods.length > 3 ? periods.slice(0, 2) : periods;
         facts.push(...shown.map(line));
         if (shown.length < periods.length) {
