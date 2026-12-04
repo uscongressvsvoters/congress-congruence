@@ -8,11 +8,18 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated December 3, 2026.*
+*Last updated December 4, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
+
+**December 4, 2026**
+
+- **Voting records back to 1789.** The line under the heading on the home page, on Sources and at the
+  foot of every page now says the records go back to the 1st Congress in 1789: every vote from 1973 on
+  in full, and 1789 to 1972 in the [historical record](history/). It used to give 1973 as the start.
+  Features also points to the historical record's tables for Congresses before 1973.
 
 **December 3, 2026**
 

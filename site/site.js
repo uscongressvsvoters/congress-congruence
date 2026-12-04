@@ -15,30 +15,35 @@
     return res.json();
   }
 
-  // "Voting records cover the 119th Congress, starting January 3, 2025. House votes through ..."
-  function coverageText(data) {
-    if (!data.length) return "";
+  // "Voting records go back to the 1st Congress in 1789. Every vote from the 93rd Congress (January 3,
+  // 1973) through the 119th is here in full; earlier votes are in the historical record. House votes
+  // through ..." The 1789-1972 votes live in their own section (/history/), so they get a link.
+  function coverageParts(data) {
+    if (!data.length) return null;
     const first = data.reduce((a, d) => d.first_vote < a.first_vote ? d : a);
     const lo = Math.min(...data.map(d => d.first_congress)), hi = Math.max(...data.map(d => d.latest_congress));
-    const congresses = lo === hi ? `the ${ordinal(lo)} Congress` : `the ${ordinal(lo)} through ${ordinal(hi)} Congresses`;
+    const span = lo === hi ? `the ${ordinal(lo)} Congress (from ${longDate(first.first_vote)})`
+      : `the ${ordinal(lo)} Congress (${longDate(first.first_vote)}) through the ${ordinal(hi)}`;
     const through = ["house", "senate"].map(ch => {
       const rows = data.filter(d => d.chamber === ch);
       if (!rows.length) return null;
       const latest = rows.map(d => d.latest_vote).sort().at(-1);
       return `${ch === "house" ? "House" : "Senate"} votes through ${longDate(latest)} (${CADENCE[ch]})`;
     }).filter(Boolean);
-    return `Voting records cover ${congresses}, starting ${longDate(first.first_vote)}. ${through.join("; ")}.`;
+    const firstYear = Number(first.first_vote.slice(0, 4));
+    return { before: `Voting records go back to the 1st Congress in 1789. Every vote from ${span} is here in full; ` +
+                     `votes from 1789 to ${firstYear - 1} are in `,
+             after: `. ${through.join("; ")}.` };
   }
 
   getJSON("/v1/health").then(({ data }) => {
-    const text = coverageText(data);
-    if (!text) return;
+    const parts = coverageParts(data);
+    if (!parts) return;
     for (const el of document.querySelectorAll("#site-coverage, [data-coverage]")) {
-      // Earlier votes (1789 to 1972) are in their own section.
       const link = document.createElement("a");
       link.href = "/history/";
       link.textContent = "the historical record";
-      el.replaceChildren(`${text} Earlier votes, from the 1st Congress in 1789, are in `, link, ".");
+      el.replaceChildren(parts.before, link, parts.after);
     }
   }).catch(() => {});
 
