@@ -16,11 +16,14 @@ items:
 
   - id: votecast-follow-up
     title: Follow up with AP-NORC if there's no reply about VoteCast
-    due: 2026-11-24
+    due: 2026-12-18
     lead_days: [0]
     details: |
-      The permission request went to info@apnorc.org on November 10, 2026. If there's no reply, a
-      short follow-up can also go to Jennifer Benz, AP-NORC director (benz-jennifer@norc.org).
+      The permission request went to info@apnorc.org on November 10, 2026. A follow-up went on
+      December 4, 2026 from contact@uscongressvsvoters.org to info@apnorc.org, copying Jennifer Benz,
+      AP-NORC director (benz-jennifer@norc.org): new repository address, the Yale credits as an
+      example, and the three questions again. If there's still no reply by this date, consider a short
+      note to Jennifer Benz directly, or leave VoteCast on hold (the site doesn't depend on it).
       When they answer, ask Claude to record their terms in docs/DATA_SOURCES.md before any VoteCast
       file is used. Set done: true here once you have an answer.
 
