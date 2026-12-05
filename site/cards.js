@@ -62,7 +62,7 @@
   const creditLink = c => c ? el("a", { href: c.url }, c.line) : null;
   function creditNote(c) {
     if (!c) return null;
-    return el("p", { class: "meta credit" }, creditLink(c), ". ", c.legend || "",
+    return el("p", { class: "meta credit" }, creditLink(c), /[.!?]$/.test(c.line) ? " " : ". ", c.legend || "",
       c.citations?.length ? [" Cite: ", c.citations.join(" ")] : "");
   }
   // The distinct credits among a list of figures (each source once).

@@ -24,6 +24,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   the University of Chicago. 2024 General Election.
 - **The date of each Senate vote on state pages.** In the survey tables on [state pages](state.html), each
   question now shows the date of the Senate vote it's compared with, as member pages already do.
+- **Source credits on member pages.** Where a source asks to be credited by name (AP VoteCast, Yale
+  Climate Opinion Maps), member pages now show its credit line beside each figure, as state and
+  question pages do. Yale's estimates are now described as model-based estimates on member pages,
+  not as a number of people surveyed.
 
 **December 4, 2026**
 

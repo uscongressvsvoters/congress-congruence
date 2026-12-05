@@ -347,7 +347,9 @@ climate change: 2008–2020. *Environmental Research Letters* 17(12), 124046.
 
 <div data-surveys="Yale Program on Climate Change Communication"><p class="note">Loading the list…</p></div>
 
-### AP VoteCast {#ap-votecast}
+<span id="ap-votecast"></span>
+
+### AP VoteCast {#the-associated-press-and-norc-at-the-university-of-chicago}
 
 **Who runs it:** The Associated Press, with the survey conducted by NORC at the University of Chicago.
 [AP VoteCast 2024](https://apnorc.org/projects/ap-votecast-2024-general-election/)

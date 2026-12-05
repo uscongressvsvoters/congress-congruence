@@ -251,7 +251,8 @@ def credit_notes(credits) -> str:
             continue
         seen.add((c["url"], c["line"]))
         cites = " ".join(c.get("citations") or [])
-        out.append(f'<p class="meta credit">{credit_link(c)}. {e(c.get("legend") or "")}'
+        stop = " " if c["line"].rstrip()[-1:] in ".!?" else ". "
+        out.append(f'<p class="meta credit">{credit_link(c)}{stop}{e(c.get("legend") or "")}'
                    + (f" Cite: {e(cites)}" if cites else "") + "</p>")
     return "".join(out)
 

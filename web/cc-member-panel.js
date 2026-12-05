@@ -862,13 +862,19 @@
               `${c.respondents.toLocaleString()} votes cast (certified result).`)
           : h("p", { class: "op-est" },
             `${here}: ${Math.round(c.support_pct)}% support (likely ${Math.round(lo)}–${Math.round(hi)}%), `,
-            `from ${c.respondents.toLocaleString()} ${(ASKED_PEOPLE[i.asked] || ["person", "people"])[c.respondents === 1 ? 0 : 1]} surveyed in ${here}`,
-            c.respondents < 20 && c.area === "district" ? ", so this leans mostly on statewide answers" : "",
+            // Published model estimates (e.g. Yale's) have no count of people in the area.
+            c.respondents ? `from ${c.respondents.toLocaleString()} ${(ASKED_PEOPLE[i.asked] || ["person", "people"])[c.respondents === 1 ? 0 : 1]} surveyed in ${here}`
+                          : "a published model-based estimate",
+            c.respondents && c.respondents < 20 && c.area === "district" ? ", so this leans mostly on statewide answers" : "",
             several && sv ? ` (${sv.title})` : "",
             ".");
         const wording = !i.wording_url ? null : ballot
           ? h("p", { class: "op-note" }, h("a", { href: i.wording_url, target: "_blank", rel: "noopener" },
               "See the measure and its result"))
+          // A published source's own page (Yale's maps, AP VoteCast's project page), not a results PDF.
+          : i.credit && !i.wording_hint
+          ? h("p", { class: "op-note" }, h("a", { href: i.wording_url, target: "_blank", rel: "noopener" },
+              `About ${sv?.title || "the survey"}`))
           : h("p", { class: "op-note" },
             h("a", { href: i.wording_url, target: "_blank", rel: "noopener",
                      title: i.wording_hint ? `Opens the ${sv?.title || "survey"} guide; search it for ${i.wording_hint}`
@@ -887,7 +893,9 @@
             h("span", {}, h("strong", {}, voted), verdict ? `, ${verdict}` : "", ". "),
             h("a", { href: i.vote.official_url, target: "_blank", rel: "noopener" }, fmtDate(i.vote.date))),
           i.note ? h("p", { class: "op-note" }, i.note) : null,
-          wording);
+          wording,
+          i.credit ? h("p", { class: "op-note op-credit" }, h("a", { href: i.credit.url, target: "_blank", rel: "noopener" },
+            i.credit.line)) : null);
       });
 
       // One line: each survey organization (with the years used), linked to its section of the
@@ -910,6 +918,12 @@
         h("a", { href: page("methods.html") }, "How the comparison works"), " · ",
         h("a", { href: `${base}contact.html?${new URLSearchParams({ member: m.bioguide_id, name: m.name,
           from: location.href })}#feedback` }, "Report an error"), ".")] : [];
+      // A source's required legend and citations (e.g. Yale's), once each.
+      const credits = [...new Map(o.items.filter(i => i.credit && (i.credit.legend || i.credit.citations?.length))
+        .map(i => [i.credit.url + i.credit.line, i.credit])).values()];
+      for (const c of credits) sourceLines.push(h("p", { class: "op-source op-credit" },
+        h("a", { href: c.url, target: "_blank", rel: "noopener" }, c.line), /[.!?]$/.test(c.line) ? " " : ". ",
+        c.legend || "", c.citations?.length ? [" Cite: ", c.citations.join(" ")] : ""));
 
       return h("section", { class: "opinion" },
         h("h3", { id: "compared", tabindex: "-1" }, "Compared with constituents"),
