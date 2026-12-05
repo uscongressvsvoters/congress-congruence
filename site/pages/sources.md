@@ -347,6 +347,45 @@ climate change: 2008–2020. *Environmental Research Letters* 17(12), 124046.
 
 <div data-surveys="Yale Program on Climate Change Communication"><p class="note">Loading the list…</p></div>
 
+### AP VoteCast {#ap-votecast}
+
+**Who runs it:** The Associated Press, with the survey conducted by NORC at the University of Chicago.
+[AP VoteCast 2024](https://apnorc.org/projects/ap-votecast-2024-general-election/)
+
+**What it is:** a survey of 139,938 registered voters in all 50 states, from October 28 to November 5,
+2024, ending as polls closed on Election Day. People were drawn at random from state voter
+registration lists (in 44 states) and from NORC's probability-based AmeriSpeak panel, and about two
+thirds of the interviews came from online opt-in panels, to reach enough people in every state. Most
+answered online; about 4,800 by phone. NORC weights the answers to the registered voters in each
+state; we use the state weights it released after the final vote count.
+
+**Who was asked:** registered voters, including those who didn't vote.
+
+**What we use:** three questions on proposals the Senate voted on, from about 37,600 people who were
+asked them (about a quarter of the sample; at least 150 in every state): canceling student loan debt
+for more people, continuing aid to Israel in its war against Hamas and Hezbollah, and increasing taxes
+on imported goods. VoteCast has no figures for congressional districts, so each state's figure is
+shown beside its two senators' votes on its member pages and state page. Each vote is a **related**
+vote: shown, but never counted in any score, because the question and the vote aren't the same. Two
+of the votes are from 2023 and 2025, not the year of the survey, and are labeled with their Congress.
+Each state's figure is estimated the same way as for the other surveys here
+([how](methods.html#estimates-votecast)). We show them with AP-NORC's written permission of December 5, 2026,
+on their own, never combined with other sources, and we don't offer VoteCast's data for download.
+
+Left out: aid to Ukraine (the Senate only voted on it bundled with aid to Israel and Taiwan), and
+questions on abortion, marijuana, gender-affirming care for minors and asylum, which had no Senate
+vote of their own.
+
+**Who answered:** we don't show a table of respondents for VoteCast; AP-NORC's
+[methodology](https://apnorc.org/projects/ap-votecast-2024-general-election/) describes its sample.
+
+**Credit:** AP VoteCast conducted by NORC at the University of Chicago. 2024 General Election.
+[apnorc.org](https://apnorc.org/projects/ap-votecast-2024-general-election/)
+
+**Loaded on this site:**
+
+<div data-surveys="The Associated Press and NORC at the University of Chicago"><p class="note">Loading the list…</p></div>
+
 ## State ballot measures {#state-ballot-measures}
 
 **What they are:** questions a state's voters decided themselves on the ballot, such as a
@@ -422,15 +461,6 @@ Why isn't a particular survey here? A survey can be used only if it asks people
 about a **specific proposal Congress voted on**, has **enough people in each state or district** to say
 what that area wanted, comes from an **independent** organization, and **publishes its data** so anyone
 can check it. This list is updated as things change; last reviewed November 16, 2026.
-
-### Permission given, being added
-
-- **AP VoteCast** (AP-NORC Center for Public Affairs Research): a survey of about 140,000 voters at the
-  2024 general election, with results for every state and questions on major issues, some about
-  specific proposals Congress has voted on. AP-NORC confirmed on December 5, 2026 that this site's use
-  is covered by their terms. Each question is added once its match to a vote has been checked, with
-  the credit: AP VoteCast conducted by NORC at the University of Chicago. 2024 General Election.
-  [apnorc.org](https://apnorc.org/projects/ap-votecast-2024-general-election/)
 
 ### Being looked into
 

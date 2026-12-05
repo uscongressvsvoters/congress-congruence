@@ -212,6 +212,20 @@ and question each comes from, and the vote. Differences from CES:
 
 The panel shows one with/against line per survey organization (`by_source` in the API).
 
+## Constituent opinion (AP VoteCast)
+
+AP VoteCast 2024 (conducted by NORC at the University of Chicago), registered voters in all 50 states,
+used under AP-NORC's written permission of Dec 5, 2026 (docs/DATA_SOURCES.md, section 8).
+`config/votecast_2024_items.yaml` lists three questions, each with a related Senate vote. The public
+use ZIP is downloaded by hand and goes in `data/raw/votecast/`; it is never committed or fetched by code.
+
+```bash
+python -m congress_congruence.ingest.votecast link 2024
+python -m congress_congruence.ingest.votecast load 2024
+```
+
+States only, pooled toward the nation as for the CES, with `FINALVOTE_STATE_WEIGHT`.
+
 ## Constituent opinion (Yale Climate Opinion Maps)
 
 Model-based estimates of support for climate and energy policies in every state and district, from

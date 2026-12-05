@@ -57,7 +57,9 @@ description: Every page on US Congress vs Voters, where its data comes from, who
   (Democracy Fund + UCLA), the [Texas Politics Project](https://texaspolitics.utexas.edu/polling-data-archive)
   (University of Texas), the [UNH Survey Center](https://cola.unh.edu/unh-survey-center),
   [Yale Climate Opinion Maps](https://climatecommunication.yale.edu/visualizations-data/ycom-us/) (Yale Program on
-  Climate Change Communication), and state ballot results (via [Ballotpedia](https://ballotpedia.org/)).
+  Climate Change Communication),
+  [AP VoteCast](https://apnorc.org/projects/ap-votecast-2024-general-election/) (conducted by NORC at the
+  University of Chicago), and state ballot results (via [Ballotpedia](https://ballotpedia.org/)).
 - **Population:** the [Census Bureau](https://www.census.gov/programs-surveys/acs).
 
 Each source is shown on its own, never blended. The [Sources](sources.html) page describes each one.

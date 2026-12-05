@@ -629,6 +629,18 @@ the Census. For the others, Sources says how they found people and links to thei
     and 2022 files may follow under the same use, each credited with its own year. As proposed: questions about
     specific proposals Congress voted on, state estimates beside each state's senators, shown on their
     own and never combined, the data files not redistributed. Every match approved by the maintainer.
+  - **Loaded (code Dec 5, 2026):** `ingest/votecast.py`, `config/votecast_2024_items.yaml`. Three FAVOP
+    items, matches approved by the maintainer Dec 5, 2026, all `related`, Senate only: STUDDEBT vs
+    s-118-1-135 (H.J.Res. 45, 52-46, Nay supports), ISRAELAID vs s-118-2-292 (motion to discharge
+    S.J.Res. 111, 18-79, Nay supports), TARIFFS vs s-119-1-225 (S.J.Res. 49, 49-49, Nay supports).
+    UKRAINEAID left out (only the bundled H.R. 815 vote). Answers: "(1)/(2) ... favor" = support,
+    "(3)/(4) ... oppose" = oppose, "(99)" and not asked dropped; P_STATE "(TX) Texas"; weight
+    FINALVOTE_STATE_WEIGHT; all registered voters (likely voters and nonvoters). About 37,600 asked;
+    smallest state about 155-185 per item. States pooled toward the nation (opinion.estimate, no
+    districts), method partial-pooling-v1.1. `area_table: false`: figures beside senators and on state
+    pages, no 50-state table on a question's page (keeps clear of the terms' no-competing-database and
+    no-redistribution clauses). No who-answered table yet. The loader reads the ZIP in place and never
+    downloads (terms 4E).
 - **NORC Civic Health & Elections Project (2026 midterm).** Offered in the same reply. 50-state survey
   of registered voters fielded the week before the Nov 3, 2026 election (85,000+ planned; reported as
   110,000+), state-level, public use dataset at https://civichealth.norc.org/ . Attribution she gave:

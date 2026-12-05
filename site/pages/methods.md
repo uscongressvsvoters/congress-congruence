@@ -86,6 +86,15 @@ and the range comes from Yale's stated margin of error, seven points for states 
 converted to the same 90% level. Every comparison with these estimates is a related vote: shown, never
 counted in any score.
 
+### AP VoteCast {#estimates-votecast}
+
+AP VoteCast asked about 37,600 registered voters its questions on proposals the Senate voted on, from
+about 160 in the smallest states to over 1,500 in the largest. We estimate each state the same way
+as the CES: its share in favor, among people who said they favor or oppose, is pulled toward the
+national figure, more strongly where fewer people were asked, using AP-NORC's state weights. VoteCast
+has no congressional districts, so these figures are compared with senators only, and every comparison
+is a related vote: shown, never counted in any score.
+
 ### Statewide polls (Texas Politics Project, UNH Survey Center) {#estimates-tpp}
 
 The Texas Politics Project publishes statewide results for each of its polls of about 1,200 registered
@@ -113,7 +122,7 @@ with members who represent the whole state, and always as a related vote that is
 Sources differ in whom they ask. Most of the surveys here (the Cooperative Election Study, the Program
 for Public Consultation and Nationscape) ask all adults, whether or not they're registered to vote: a
 member of Congress represents everyone in their state or district, and the site compares votes with what
-"people where they live" want. The Texas Politics Project asks registered voters only, and a state ballot
+"people where they live" want. The Texas Politics Project and AP VoteCast ask registered voters only, and a state ballot
 measure is the votes actually cast. Surveys of all adults can include
 some adults who aren't U.S. citizens, unlike surveys of registered voters and ballot measures, where
 only citizens take part. These groups can differ, sometimes by a few points, so every

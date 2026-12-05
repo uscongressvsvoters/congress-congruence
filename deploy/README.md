@@ -305,6 +305,25 @@ Every comparison is `related`; the loader refuses anything else. The figures are
 member only, never listed for every area on a question's page (`area_table: false`), with YPCCC's
 credit line, legend and citations (docs/DATA_SOURCES.md, section 8).
 
+## Loading AP VoteCast
+
+NORC's terms forbid redistributing the file (GitHub included) and downloading it automatically, so
+it's downloaded by hand from https://apnorc.org/projects/ap-votecast-2024-general-election/ and copied
+from the PC (Command Prompt; adjust the path to where it was saved):
+`ssh john@162.214.171.209 "mkdir -p ~/congress-congruence/data/raw/votecast"`
+`scp "%USERPROFILE%\Downloads\AP_VOTECAST_2024_GENERAL.zip" john@162.214.171.209:~/congress-congruence/data/raw/votecast/`
+
+```bash
+git pull
+python -m congress_congruence.ingest.votecast link 2024   # 3 items, 3 Senate votes, no NO MATCH
+python -m congress_congruence.ingest.votecast load 2024   # 150 state rows (3 items x 50 states)
+sudo systemctl restart congress-api && scripts/publish_web.sh both
+```
+
+Senate only (VoteCast has no districts); every comparison is `related`; figures are shown beside
+senators and on state pages, not listed per state on a question's page (`area_table: false`), with
+AP-NORC's credit line (docs/DATA_SOURCES.md, section 8). The ZIP is read as is; no need to unzip.
+
 ## Loading earlier Congresses
 
 Votes for earlier Congresses come from the same sources as today's (House Clerk files, Voteview

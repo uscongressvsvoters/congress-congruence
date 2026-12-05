@@ -16,9 +16,12 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 5, 2026**
 
-- **AP VoteCast: permission given.** AP-NORC confirmed this site may use its 2024 VoteCast survey of
-  about 140,000 voters. Its questions about proposals Congress voted on will be shown beside each
-  state's senators once each match is checked ([Sources](sources.html#not-used)).
+- **AP VoteCast 2024, beside senators.** What registered voters in each state said in AP VoteCast, the
+  2024 election survey of 139,938 voters, now appears beside their senators' votes on three questions:
+  canceling student loan debt, continuing aid to Israel, and tariffs on imported goods. Each is a
+  related vote, shown but never scored ([Sources](sources.html#ap-votecast),
+  [how the figures are estimated](methods.html#estimates-votecast)). AP VoteCast conducted by NORC at
+  the University of Chicago. 2024 General Election.
 
 **December 4, 2026**
 

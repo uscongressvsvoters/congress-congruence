@@ -1,0 +1,79 @@
+# AP VoteCast 2024 (conducted by NORC at the University of Chicago): registered voters in all 50
+# states, October 28 to November 5, 2024. Used under AP-NORC's written permission of Dec 5, 2026
+# (Jennifer Benz; docs/DATA_SOURCES.md, section 8, and DECISIONS 24): state estimates beside each
+# state's senators, shown on their own and never combined with another survey, the credit below
+# wherever a figure appears, and the data file never redistributed.
+#
+# The data file is NOT in this repository and this code never downloads it (NORC's terms forbid
+# redistributing it, GitHub included, and automated downloading). Download the public use ZIP by hand:
+#   https://apnorc.org/projects/ap-votecast-2024-general-election/
+# and copy it to RAW_DATA_DIR/votecast/AP_VOTECAST_2024_GENERAL.zip, then:
+#   python -m congress_congruence.ingest.votecast link 2024   (check the votes)
+#   python -m congress_congruence.ingest.votecast load 2024
+#
+# Questions: the FAVOP grids ("Do you favor or oppose each of the following?"), asked of about 37,600
+# respondents (a quarter of the sample; Rhode Island has the fewest, about 185). Strongly or somewhat
+# favor = support. Per item: column (the CSV column), question (VoteCast's wording), votes (as in
+# ces_2024_items.yaml; each rule names its own Congress). VoteCast has no districts, so Senate only.
+# Every match was approved by the maintainer on Dec 5, 2026, all `related` (shown, never scored).
+#
+# Considered and left out: aid to Ukraine (UKRAINEAID: the only Senate vote was the whole Ukraine,
+# Israel and Taiwan package, H.R. 815, 70-29 on Feb 13, 2024, which bundles separate questions);
+# the 15-week abortion ban and legalizing marijuana (no Senate vote); banning gender-affirming care
+# for minors (only inside the whole defense bill); reducing asylum claims (the 2024 border bill votes
+# were procedural, opposed by senators for opposite reasons).
+
+survey: AP VoteCast 2024
+congress: 118
+state_column: P_STATE
+weight_column: FINALVOTE_STATE_WEIGHT
+
+source:
+  title: AP VoteCast 2024
+  organization: The Associated Press and NORC at the University of Chicago
+  asked: registered_voters
+  fielded: October 28 to November 5, 2024
+  description: >-
+    a survey of 139,938 registered voters in all 50 states, conducted in the eight days before and
+    on Election Day 2024
+  about_url: https://apnorc.org/projects/ap-votecast-2024-general-election/
+  guide_url: https://apnorc.org/projects/ap-votecast-2024-general-election/
+  dataset_url: https://apnorc.org/projects/ap-votecast-2024-general-election/
+  area_table: false
+  credit:
+    line: "AP VoteCast conducted by NORC at the University of Chicago. 2024 General Election."
+    url: https://apnorc.org/projects/ap-votecast-2024-general-election/
+
+items:
+  studdebt:
+    column: STUDDEBT
+    question: The government canceling student loan debt for more people
+    match: related
+    note: >-
+      Compared with the Senate's 2023 vote to overturn the Biden administration's student loan
+      cancellation plan (H.J.Res. 45), which would also have ended the pause on loan payments. A vote
+      against overturning it is counted as the side supporting cancellation.
+    votes:
+      senate: {congress: 118, roll_call: s-118-1-135, date: "2023-06-01", expect: "52-46", support_side: nay}
+
+  israelaid:
+    column: ISRAELAID
+    question: Continuing aid to Israel in the war against Hamas and Hezbollah
+    match: related
+    note: >-
+      Compared with the Senate's November 20, 2024 vote on a motion to bring up a resolution blocking
+      an arms sale to Israel (S.J.Res. 111), the first of three such votes that day. A vote
+      against the motion is counted as the side supporting continued aid.
+    votes:
+      senate: {congress: 118, roll_call: s-118-2-292, date: "2024-11-20", expect: "18-79", support_side: nay}
+
+  tariffs:
+    column: TARIFFS
+    question: Increasing taxes on goods imported to the U.S. from other countries
+    match: related
+    note: >-
+      Compared with the Senate's April 2025 vote on ending the national emergency used to impose
+      tariffs on imports from most countries (S.J.Res. 49), in the next Congress. A vote against
+      ending it is counted as the side supporting the tariffs.
+    votes:
+      senate: {congress: 119, roll_call: s-119-1-225, date: "2025-04-30", expect: "49-49", support_side: nay}
