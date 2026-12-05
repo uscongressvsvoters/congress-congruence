@@ -507,6 +507,9 @@ def state_page(st: dict, slugs: dict, today: date) -> tuple[dict, str]:
                 f'<a href="{e("members/" + slugs[s["bioguide_id"]] + "/") if s["bioguide_id"] in slugs else member_hash({**s, "state": code})}">{e(s["name"])}</a>: '
                 + (SIDE.get(s.get("sided_with") or "", "didn't vote") + (", related vote" if s.get("match") == "related" else ""))
                 for s in o.get("senate_votes", [])) or '<span class="meta">No Senate vote by a senator from here</span>'
+            when = next((s.get("date") for s in o.get("senate_votes", []) if s.get("date")), None)
+            if when:
+                sen += f'<br><span class="meta">Senate vote of {fmt_date(str(when))}</span>'
             src = o.get("source") or {}
             asked = ASKED.get(src.get("asked") or "")
             rows.append(f"<tr><td class=\"lead\">{e(o['question'])}<br><span class=\"meta\">{e(src.get('organization') or o['survey'])}"

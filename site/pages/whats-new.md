@@ -22,6 +22,8 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   related vote, shown but never scored ([Sources](sources.html#ap-votecast),
   [how the figures are estimated](methods.html#estimates-votecast)). AP VoteCast conducted by NORC at
   the University of Chicago. 2024 General Election.
+- **The date of each Senate vote on state pages.** In the survey tables on [state pages](state.html), each
+  question now shows the date of the Senate vote it's compared with, as member pages already do.
 
 **December 4, 2026**
 

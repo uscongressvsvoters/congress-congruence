@@ -144,7 +144,9 @@ addEventListener("DOMContentLoaded", () => {
                 el("span", { class: "party" }, s.party ? ` (${s.party[0]})` : ""), `: ${POS[s.position] || s.position}`,
                 s.match === "related" ? el("span", { class: "meta" }, " · related vote, not counted")
                   : [" · ", el("span", { class: `verdict ${s.agreement}` }, VERDICT[s.agreement] || s.agreement)])))
-              : el("span", { class: "meta" }, "No Senate vote compared"))))))),
+              : el("span", { class: "meta" }, "No Senate vote compared"),
+              o.senate_votes.length && o.senate_votes[0].date
+                ? el("div", { class: "meta" }, `Senate vote of ${date(o.senate_votes[0].date)}`) : null)))))),
         creditNote(qs[0].source.credit),
         // Who answered this survey in the state, beside the Census (site.js).
         who.has(qs[0].survey) && window.CCWho ? window.CCWho.render(who.get(qs[0].survey), d.state) : null));

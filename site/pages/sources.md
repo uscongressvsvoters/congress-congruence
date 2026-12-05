@@ -367,7 +367,8 @@ for more people, continuing aid to Israel in its war against Hamas and Hezbollah
 on imported goods. VoteCast has no figures for congressional districts, so each state's figure is
 shown beside its two senators' votes on its member pages and state page. Each vote is a **related**
 vote: shown, but never counted in any score, because the question and the vote aren't the same. Two
-of the votes are from 2023 and 2025, not the year of the survey, and are labeled with their Congress.
+of the votes were in 2023 and 2025, not the year of the survey, so every comparison shows the date of
+the vote.
 Each state's figure is estimated the same way as for the other surveys here
 ([how](methods.html#estimates-votecast)). We show them with AP-NORC's written permission of December 5, 2026,
 on their own, never combined with other sources, and we don't offer VoteCast's data for download.
