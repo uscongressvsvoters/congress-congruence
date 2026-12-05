@@ -201,7 +201,9 @@ addEventListener("DOMContentLoaded", () => {
     if (!t.splits_total) return sec;
     const list = el("ol", { class: "plain" });
     const more = el("p", { class: "more-row" });
-    const add = splits => list.append(...splits.map(v => el("li", { class: "result" },
+    const shownSplits = [];
+    let csv = null;                                  // the downloads, made below once the first page is in
+    const add = splits => (shownSplits.push(...splits), csv?.update(shownSplits.length, t.splits_total), list.append(...splits.map(v => el("li", { class: "result" },
       el("h3", {}, v.bill ? `${v.bill.label}: ` : "", v.description || v.question || "Vote"),
       el("p", { class: "meta" }, `${chamberName(v.chamber)} · ${date(v.date)} · ${v.question || ""}`,
         v.result ? ` — ${v.result}` : "", v.yea != null ? ` ${v.yea}–${v.nay}` : ""),
@@ -209,7 +211,7 @@ addEventListener("DOMContentLoaded", () => {
         el("span", { class: "pos" }, `${b.name}: `, el("strong", {}, POS[v.position_b]))),
       el("p", { class: "meta" }, el("a", { href: v.official_url }, "Official record"),
         v.bill ? [" · ", el("a", { href: v.bill.url }, `${v.bill.label} on Congress.gov`)] : ""),
-      whoVoted(v.roll_call_id))));
+      whoVoted(v.roll_call_id)))));
     add(t.splits);
     let shown = t.splits.length;
     const button = () => {
@@ -226,11 +228,10 @@ addEventListener("DOMContentLoaded", () => {
       more.append(btn, " ", el("span", { class: "meta" }, `Showing ${shown} of ${t.splits_total.toLocaleString()}`));
     };
     button();
-    const csv = el("div", { class: "csv-row" }, csvButton(async () => ({
-      name: `split-votes-${a.bioguide_id}-${b.bioguide_id}`,
-      cols: [...VOTE_COLS, [a.name, v => csvPos(v.position_a)], [b.name, v => csvPos(v.position_b)]],
-      rows: await fetchAll((offset, limit) => `${API}/v1/compare?a=${a.bioguide_id}&b=${b.bioguide_id}&limit=${limit}&offset=${offset}`, "splits"),
-    })), el("span", { class: "meta" }, `Every vote where they split (up to ${CSV_MAX.toLocaleString()}).`));
+    csv = window.CC.csvPair({ name: `split-votes-${a.bioguide_id}-${b.bioguide_id}`, shown: () => shownSplits,
+      cols: () => [...VOTE_COLS, [a.name, v => csvPos(v.position_a)], [b.name, v => csvPos(v.position_b)]],
+      all: () => fetchAll((offset, limit) => `${API}/v1/compare?a=${a.bioguide_id}&b=${b.bioguide_id}&limit=${limit}&offset=${offset}`, "splits") });
+    csv.update(shownSplits.length, t.splits_total);
     sec.append(el("details", { class: "more" }, el("summary", {}, `Show the ${plural(t.splits_total, "vote", "votes")} where they split, newest first`),
       csv, list, more));
     csv.append(window.CC.pageSizeControl(PAGE, n => { PAGE = n; render(); }));

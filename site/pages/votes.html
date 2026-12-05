@@ -93,7 +93,7 @@ addEventListener("DOMContentLoaded", () => {
     for (const id of ["congress", "topic"]) if (params.get(id)) $(`f-${id}`).value = params.get(id);
   }).catch(() => {});
 
-  let shown = 0, total = 0, list = null, moreRow = null;
+  let shown = 0, total = 0, list = null, moreRow = null, csvBox = null;
 
   async function load(append) {
     const p = query(append ? shown : 0);
@@ -111,14 +111,17 @@ addEventListener("DOMContentLoaded", () => {
       moreRow = el("p", { class: "more-row" });
       out.replaceChildren(el("section", { class: "group", "aria-labelledby": "results-h" },
         el("h2", { id: "results-h" }, "Matching votes"),
-        el("p", { class: "sub", id: "count" }), csvRow(p), list, moreRow));
+        el("p", { class: "sub", id: "count" }), csvBox = csvRow(p), list, moreRow));
+      loaded = [];
       if (!total) {
         out.replaceChildren(el("p", { class: "empty" }, "No votes match these filters. Try removing one."));
         return;
       }
     }
     list.append(...r.votes.map(voteCard));
+    loaded.push(...r.votes);
     shown += r.votes.length;
+    csvBox.update(shown, total);
     $("count").textContent = `${plural(total, "vote", "votes")} match` +
       (total > shown ? `; showing the ${$("f-sort").value === "oldest" ? "oldest" : "newest"} ${shown.toLocaleString()}.` : ".");
     moreRow.replaceChildren();
@@ -132,22 +135,21 @@ addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Download every matching vote (not only those shown), up to CSV_MAX.
+  // Two downloads: the votes shown, and (when more match) every matching vote up to CSV_MAX.
+  let loaded = [];
+  const voteCols = rows => [...VOTE_COLS,
+    ["type", v => v.kind], ["outcome", v => v.outcome], ["bill_title", v => v.bill_title],
+    ["topic", v => v.policy_area], ["subjects", v => v.subjects], ...partyCols(rows),
+    ["survey_questions", v => (v.surveyed || []).map(s => `${s.question} (${s.survey}${s.match === "related" ? ", related" : ""})`)]];
   function csvRow(p) {
     const all = new URLSearchParams(p); all.delete("member");
-    return el("div", { class: "csv-row" },
-      csvButton(async () => {
-        const rows = await fetchAll((offset, limit) => {
-          const q = new URLSearchParams(all); q.set("offset", offset); q.set("limit", limit);
-          return `${API}/v1/votes?${q}`;
-        }, "votes");
-        return { name: "votes", rows, cols: [...VOTE_COLS,
-          ["type", v => v.kind], ["outcome", v => v.outcome], ["bill_title", v => v.bill_title],
-          ["topic", v => v.policy_area], ["subjects", v => v.subjects], ...partyCols(rows),
-          ["survey_questions", v => (v.surveyed || []).map(s => `${s.question} (${s.survey}${s.match === "related" ? ", related" : ""})`)]] };
-      }),
-      el("span", { class: "meta" }, `Every matching vote (up to ${CSV_MAX.toLocaleString()}), not only those shown.`),
-      window.CC.pageSizeControl(PAGE, n => { PAGE = n; run(); }));
+    const row = window.CC.csvPair({ name: "votes", cols: voteCols, shown: () => loaded,
+      all: () => fetchAll((offset, limit) => {
+        const q = new URLSearchParams(all); q.set("offset", offset); q.set("limit", limit);
+        return `${API}/v1/votes?${q}`;
+      }, "votes") });
+    row.append(window.CC.pageSizeControl(PAGE, n => { PAGE = n; run(); }));
+    return row;
   }
 
   function showMine() {

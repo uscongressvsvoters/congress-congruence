@@ -735,7 +735,7 @@
             PAGE_SIZES.map(n => { const o = h("option", { value: n }, String(n)); if (n === this.listSize) o.selected = true; return o; }));
           sel.addEventListener("change", () => {
             try { localStorage.setItem(PAGE_KEY, sel.value); } catch { /* applies now only */ }
-            this.showing = Math.min(votes.length, Math.max(this.showing, this.listSize));
+            this.showing = Math.min(votes.length, this.listSize);      // start the list again at the new size
             this.render();
             this.root.querySelector(".page-size select")?.focus();
           });
@@ -759,23 +759,33 @@
     }
 
     // Every recorded vote of the member (up to VOTES_CSV_MAX), not only those shown.
+    // Two downloads: the votes listed on the page, and (when the member has more) every vote they cast
+    // on this site, up to VOTES_CSV_MAX.
     votesCsv() {
       const m = this.member;
       const POS = { yea: "Yea", nay: "Nay", present: "Present", not_voting: "Not voting" };
-      return h("div", { class: "csv-row" }, csvButton(async () => {
+      const cols = [
+        ["member", () => m.name], ["bioguide_id", () => m.bioguide_id], ["vote_id", v => v.roll_call_id],
+        ["chamber", v => v.chamber === "senate" ? "Senate" : "House"], ["date", v => v.date], ["question", v => v.question],
+        ["description", v => v.description], ["result", v => v.result], ["yea", v => v.yea_total], ["nay", v => v.nay_total],
+        ["position", v => POS[v.position] || v.position], ["position_as_recorded", v => v.position_detail],
+        ["bill", v => v.bill?.label], ["bill_url", v => v.bill?.url], ["official_record", v => v.official_url]];
+      const shown = this.votes.slice(0, this.showing);
+      const total = (m.service || []).reduce((t, p) => t + (p.votes_total || 0), 0) || this.votes.length;
+      const shownBtn = csvButton(async () => ({ name: `${m.name}-votes-shown`, cols, rows: shown }),
+        `Download the ${shown.length.toLocaleString()} shown (CSV)`);
+      const allBtn = csvButton(async () => {
         const rows = [];
         for (let offset = 0; rows.length < VOTES_CSV_MAX; offset += 500) {
           const got = (await this.get(`/v1/members/${encodeURIComponent(m.bioguide_id)}/votes?limit=500&offset=${offset}`)).votes;
           rows.push(...got);
           if (got.length < 500) break;
         }
-        return { name: `${m.name}-votes`, rows: rows.slice(0, VOTES_CSV_MAX), cols: [
-          ["member", () => m.name], ["bioguide_id", () => m.bioguide_id], ["vote_id", v => v.roll_call_id],
-          ["chamber", v => v.chamber === "senate" ? "Senate" : "House"], ["date", v => v.date], ["question", v => v.question],
-          ["description", v => v.description], ["result", v => v.result], ["yea", v => v.yea_total], ["nay", v => v.nay_total],
-          ["position", v => POS[v.position] || v.position], ["position_as_recorded", v => v.position_detail],
-          ["bill", v => v.bill?.label], ["bill_url", v => v.bill?.url], ["official_record", v => v.official_url]] };
-      }), `Every vote on this site (up to ${VOTES_CSV_MAX.toLocaleString()}), not only those shown.`);
+        return { name: `${m.name}-votes-all`, cols, rows: rows.slice(0, VOTES_CSV_MAX) };
+      }, total > VOTES_CSV_MAX ? `Download the newest ${VOTES_CSV_MAX.toLocaleString()} of ${total.toLocaleString()} (CSV)`
+                               : `Download all ${total.toLocaleString()} (CSV)`);
+      allBtn.hidden = total <= shown.length;
+      return h("div", { class: "csv-row" }, shownBtn, allBtn);
     }
 
     goToSection(id) {

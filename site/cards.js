@@ -282,6 +282,23 @@
     });
     return b;
   }
+  // A paged list's two downloads: the rows shown on the page, and (only when the list has more than
+  // that) every matching row up to CSV_MAX. opts: name, cols(rows) -> columns, shown() -> rows on the
+  // page, all() -> Promise of every row. Call .update(shownCount, total) whenever more rows load.
+  function csvPair(opts) {
+    const shownBtn = csvButton(async () => { const rows = opts.shown(); return { name: opts.name, rows, cols: opts.cols(rows) }; });
+    const allBtn = csvButton(async () => { const rows = await opts.all(); return { name: `${opts.name}-all`, rows, cols: opts.cols(rows) }; });
+    const box = el("div", { class: "csv-row" }, shownBtn, allBtn);
+    box.update = (shown, total) => {
+      shownBtn.textContent = `Download the ${shown.toLocaleString()} shown (CSV)`;
+      allBtn.hidden = total <= shown;
+      allBtn.textContent = total > CSV_MAX
+        ? `Download the first ${CSV_MAX.toLocaleString()} of ${total.toLocaleString()} (CSV)`
+        : `Download all ${total.toLocaleString()} (CSV)`;
+    };
+    return box;
+  }
+
   // Every row of a paged API list (up to CSV_MAX), for a download of the whole result.
   const CSV_MAX = 5000;
   async function fetchAll(urlFor, key, pageSize = 100) {
@@ -334,7 +351,7 @@
     ["page", ({ q }) => new URL(detailHref(q), location.href).href]];
 
   window.CC = { API: "/api", el, date, pct, plural, chamberName, POS, slug, myMembers, forgetMembers,
-                csvButton, saveCsv, fetchAll, partyCols, csvPos, pageSize, pageSizeControl, questionRows, QUESTION_COLS, csvFigure, csvFigureNote, csvCredit, VOTE_COLS, CSV_MAX,
+                csvButton, csvPair, saveCsv, fetchAll, partyCols, csvPos, pageSize, pageSizeControl, questionRows, QUESTION_COLS, csvFigure, csvFigureNote, csvCredit, VOTE_COLS, CSV_MAX,
                 yourMembersLine, recentNote, spreadLine, voteSummary, questionCard, groupQuestions, questionGroupCard, detailHref,
                 partiesHidden, ordinal, memberHref, partySplit, whoVoted, voteCard, KIND, creditLink, creditNote, creditsOf };
 })();

@@ -84,11 +84,17 @@ addEventListener("DOMContentLoaded", () => {
     const oldest = $("sort").value === "oldest";
     const current = members.filter(m => !m.former), former = members.filter(m => m.former);
     if (oldest) former.reverse();
+    // How many of each list are on the page (for the "shown" download); "Show all" opens the rest.
+    const open = new Map([[current, Math.min(MEMBERS_SHOWN, current.length)], [former, Math.min(MEMBERS_SHOWN, former.length)]]);
+    const shownMembers = () => [...current.slice(0, open.get(current)), ...former.slice(0, open.get(former))];
     const list = ms => {
       const ul = el("ul", { class: "plain" }, ms.slice(0, MEMBERS_SHOWN).map(memberItem));
       if (ms.length <= MEMBERS_SHOWN) return ul;
       const btn = el("button", { type: "button", class: "show-more" }, `Show all ${ms.length}`);
-      btn.addEventListener("click", () => { ul.append(...ms.slice(MEMBERS_SHOWN).map(memberItem)); btn.remove(); });
+      btn.addEventListener("click", () => {
+        ul.append(...ms.slice(MEMBERS_SHOWN).map(memberItem)); btn.remove();
+        open.set(ms, ms.length); mCsv.update(shownMembers().length, members.length);
+      });
       return [ul, btn];
     };
     const memberItem = m => el("li", { class: "result" },
@@ -100,8 +106,10 @@ addEventListener("DOMContentLoaded", () => {
       ["state", m => m.state], ["seat", m => m.seat], ...(window.CC.partiesHidden() ? [] : [["party", m => m.party]]),
       ["current", m => m.former ? "former" : "current"], ["left_office", m => m.left_office],
       ["page", m => new URL(window.CC.memberHref(m), location.href).href]];
-    return el("section", { class: "group" }, el("h2", {}, "Members"),
-      csvLine(async () => ({ name: `search-${query}-members`, cols, rows: [...current, ...former] }), "Every member found."),
+    const mCsv = window.CC.csvPair({ name: `search-${query}-members`, cols: () => cols, shown: shownMembers,
+      all: async () => [...current, ...former] });
+    mCsv.update(shownMembers().length, members.length);
+    return el("section", { class: "group" }, el("h2", {}, "Members"), mCsv,
       current.length ? list(current) : null,
       former.length ? [el("h3", { class: "sub-head" }, "Former members",
         el("small", {}, oldest ? " · earliest to leave first" : " · most recently in office first")), list(former)] : null);
@@ -109,18 +117,23 @@ addEventListener("DOMContentLoaded", () => {
 
   function questionsGroup(questions, total) {
     if (!questions?.length) return null;
+    // Downloads: the questions shown, and every matching one (one row per question and vote compared).
+    const shownQ = [...questions];
+    const qCsv = window.CC.csvPair({ name: `search-${query}-questions`, cols: () => window.CC.QUESTION_COLS,
+      shown: () => window.CC.questionRows(shownQ), all: async () => window.CC.questionRows(await allOf("questions")) });
+    qCsv.update(shownQ.length, total);
     return el("section", { class: "group" },
       el("h2", {}, "Survey questions"),
       el("p", { class: "sub" }, "Questions independent surveys asked, and how members voted compared with a clear majority where they live."),
-      csvLine(async () => ({ name: `search-${query}-questions`, cols: window.CC.QUESTION_COLS,
-        rows: window.CC.questionRows(await allOf("questions")) }), "Every matching question, one row per vote compared."),
+      qCsv,
       questions.map(q => window.CC.questionCard(q, { link: true })),
-      moreButton("questions", questions.length, total, "survey questions", (box, items) =>
-        box.before(...items.map(q => window.CC.questionCard(q, { link: true })))));
+      moreButton("questions", questions.length, total, "survey questions", (box, items) => {
+        box.before(...items.map(q => window.CC.questionCard(q, { link: true })));
+        shownQ.push(...items); qCsv.update(shownQ.length, total);
+      }));
   }
 
   // CSV downloads (cards.js): a button and a line saying what's in the file; allOf fetches every page.
-  const csvLine = (get, what) => el("div", { class: "csv-row" }, window.CC.csvButton(get), el("span", { class: "meta" }, what));
   const allOf = part => window.CC.fetchAll((offset, limit) => {
     const p = searchParams({ only: part, offset, limit }); p.delete("member");
     return `${API}/v1/search?${p}`;
@@ -209,19 +222,24 @@ addEventListener("DOMContentLoaded", () => {
 
   function votesGroup(votes, total) {
     if (!votes?.length) return null;
+    // Downloads: the votes shown, and every matching vote up to the cap.
+    const shownV = [...votes];
+    const vCsv = window.CC.csvPair({ name: `search-${query}-votes`, shown: () => shownV, all: () => allOf("votes"),
+      cols: rows => [...window.CC.VOTE_COLS, ["bill_title", v => v.bill_title],
+        ["topic", v => v.policy_area], ["subjects", v => v.subjects], ...window.CC.partyCols(rows),
+        ["survey_questions", v => (v.surveyed || []).map(x => `${x.question} (${x.survey}${x.match === "related" ? ", related" : ""})`)]] });
+    vCsv.update(shownV.length, total);
     return el("section", { class: "group" },
       el("h2", {}, "Votes"),
       el("p", { class: "sub" }, plural(total, "matching vote", "matching votes") +
         ({ newest: ", newest first.", oldest: ", oldest first." }[$("sort").value] ||
          ": those with your words in the title or main topic first, then those found only by a subject tag; newest first within each.")),
-      csvLine(async () => {
-        const rows = await allOf("votes");
-        return { name: `search-${query}-votes`, rows, cols: [...window.CC.VOTE_COLS, ["bill_title", v => v.bill_title],
-          ["topic", v => v.policy_area], ["subjects", v => v.subjects], ...window.CC.partyCols(rows),
-          ["survey_questions", v => (v.surveyed || []).map(x => `${x.question} (${x.survey}${x.match === "related" ? ", related" : ""})`)]] };
-      }, `Every matching vote (up to ${window.CC.CSV_MAX.toLocaleString()}), not only those shown.`),
+      vCsv,
       voteArticles(votes),
-      moreButton("votes", votes.length, total, "votes", (box, items) => box.before(...voteArticles(items))));
+      moreButton("votes", votes.length, total, "votes", (box, items) => {
+        box.before(...voteArticles(items));
+        shownV.push(...items); vCsv.update(shownV.length, total);
+      }));
   }
 
   function searchParams(extra = {}) {

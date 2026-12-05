@@ -20,8 +20,9 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   pages now have a "Show 10 / 25 / 50 / 100 at a time" choice. Your browser remembers it for every
   list on the site; nothing is sent to us ([Privacy](privacy.html#browser)).
 
-- **Download any list as a spreadsheet.** Every list now has a **Download CSV** button: all votes and
-  search results (every matching row, not only those shown), how each member voted on a vote, survey
+- **Download any list as a spreadsheet.** Every list now has a download button. Lists shown a page at a
+  time have two: the rows shown, and every matching row (up to 5,000), offered when there are more. They
+  cover all votes and search results, how each member voted on a vote, survey
   questions and how members voted on each, a member's votes and comparisons, state tables, the compare
   page, By the numbers and the historical record. Files are made in your browser; nothing is sent or
   recorded. Yale and AP VoteCast figures stay on the site only, as they asked, so those rows come
