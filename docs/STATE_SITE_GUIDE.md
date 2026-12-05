@@ -185,7 +185,8 @@ The hard part. A vote can only be compared when a survey asked about the same pr
   waits for the maintainer's approval.
 
 Never use AP VoteCast or Yale Climate Opinion Maps data without the written permission those sources
-require. Both requests were pending when this guide was written; see PROJECT_NOTES.md.
+require. Both gave permission to US Congress vs Voters in December 2026 (docs/DATA_SOURCES.md, section 8),
+for the uses described there only: a separate state site needs its own permission from each.
 
 ## 6. Code to reuse
 
