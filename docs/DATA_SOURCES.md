@@ -695,8 +695,10 @@ the Census. For the others, Sources says how they found people and links to thei
     s-119-1-632, Yea supports). The maintainer approved the drilling item as "oppose drilling and mining,
     Nay supports"; it's loaded from YPCCC's support column (drillfossilfuel, "drilling and mining for
     fossil fuels on public land"), so Yea supports. Same comparison, seen from the other side.
-  - **Display.** sql/018_survey_credit.sql: `credit` (line, url, legend, citations) shows beside each
-    figure and wherever figures appear (member, state and compare pages, question cards, static pages);
+  - **Display.** sql/018_survey_credit.sql: `credit` (line, url, legend, citations) appears on every page
+    that shows a figure: beside each figure on member pages (interactive panel and static) and question
+    cards; once below each table on state and compare pages (legend and citations with it). The
+    interactive member panel had no credit until Dec 5, 2026 (gap found while adding AP VoteCast);
     `area_table = false` keeps per-area figures off the all-members question page (no table of their
     estimates). Estimates: support = Support / (Support + Oppose); range = YPCCC's stated margin (7
     points states, 9 districts, from the workbook's README), as 95%, converted to 90%. Respondents 0.

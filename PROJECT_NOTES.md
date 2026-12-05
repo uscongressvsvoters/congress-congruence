@@ -81,7 +81,9 @@ See `docs/SITE_PLAN.md`: header, footer and reference pages, leading with the vo
 ## Next candidates (agreed order)
 1. Done: state ballot-measure results, 2024 (docs/DATA_SOURCES.md 5a). Add 2026 once states certify.
 2. Done: Nationscape 2019-2021 loaded Nov 10 (18 items, 20 votes; docs/DATA_SOURCES.md 5b). AP VoteCast: permission given Dec 5, 2026 (DECISIONS 24);
-   2024 loader built Dec 5 (3 Senate matches approved); load on the server per deploy/README.md.
+   2024 loaded Dec 5 (3 related Senate matches: student loans, Israel aid, tariffs; 150 state rows).
+   Same day: member pages got source credit lines (missing for Yale since Dec 2), state pages show
+   each Senate vote's date and the credit once per table.
 Also open: NOTIFY_URL;
 an "About this data" page; separate production server; stock-trading overlay.
 Earlier Congresses: built (ingest/backfill.py, seat history on the panel); load with the deploy steps.

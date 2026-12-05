@@ -80,7 +80,8 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
 
 22. **Yale Climate Opinion Maps figures appear only beside each member.** On member, state and compare
     pages each Yale estimate sits beside how that member voted, with YPCCC's credit line, legend and
-    citations. On a question's Surveyed votes page, which lists every member, the Yale figures are not
+    citations on the same page (beside each figure on member pages; once below the table on state and
+    compare pages, from Dec 5, 2026). On a question's Surveyed votes page, which lists every member, the Yale figures are not
     listed and there's no chart: each member's row links to their own page instead ("on their page").
     Listing every state's and district's estimate together would amount to a table of YPCCC's data,
     which the permission request of Nov 15, 2026 said the site wouldn't publish. Set by

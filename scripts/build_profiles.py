@@ -516,7 +516,7 @@ def state_page(st: dict, slugs: dict, today: date) -> tuple[dict, str]:
             rows.append(f"<tr><td class=\"lead\">{e(o['question'])}<br><span class=\"meta\">{e(src.get('organization') or o['survey'])}"
                         f"{' · ' + e(str(src['fielded'])) if src.get('fielded') else ''}"
                         f"{' · asked of ' + asked if asked and o.get('kind') != 'ballot' else ''}"
-                        f"{'<br>' + credit_link(src.get('credit')) if src.get('credit') else ''}</span></td>"
+                        f"</span></td>"
                         f"<td data-label=\"Residents\">{MAJORITY[o['majority']]}: {support}</td>"
                         f"<td data-label=\"Senators\">{sen}</td></tr>")
         p.append('<div class="table-scroll"><table class="data-table stack"><thead><tr><th scope="col">Question</th>'
