@@ -51,7 +51,7 @@ head: |
 
 <script>
 addEventListener("DOMContentLoaded", async () => {
-  const { el, API, ordinal } = window.CC;
+  const { el, API, ordinal, csvButton } = window.CC;
   const $ = id => document.getElementById(id);
   const ERAS = [[1, 18, "The early republic, 1789–1825"], [19, 36, "To the Civil War, 1825–1861"],
                 [37, 55, "Civil War to the 1890s, 1861–1899"], [56, 72, "Into the 20th century, 1899–1933"],
@@ -62,6 +62,9 @@ addEventListener("DOMContentLoaded", async () => {
     const { congresses } = await r.json();
     const total = congresses.reduce((n, c) => n + (c.house?.roll_calls || 0) + (c.senate?.roll_calls || 0), 0);
     $("status").textContent = `${congresses.length} Congresses and ${total.toLocaleString()} roll-call votes.`;
+    $("status").after(el("div", { class: "csv-row" }, csvButton(async () => ({ name: "historical-congresses", rows: congresses, cols: [
+      ["congress", c => c.congress], ["years", c => c.years], ["house_roll_calls", c => c.house?.roll_calls ?? ""],
+      ["senate_roll_calls", c => c.senate?.roll_calls ?? ""]] }))));
     const byNum = Object.fromEntries(congresses.map(c => [c.congress, c]));
     for (const [lo, hi, label] of ERAS.slice().reverse()) {
       const items = [];

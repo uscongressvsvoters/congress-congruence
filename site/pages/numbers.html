@@ -220,6 +220,17 @@ addEventListener("DOMContentLoaded", () => {
         find ? ` matching “${$("find").value.trim()}”` : "", sort === "seat" ? ", by state and seat." : `, sorted by “${SORTS[sort][0]}”.`,
         data.as_of && data.as_of < new Date().toISOString().slice(0, 10)
           ? ` Time in office is as of the end of that Congress, ${longDate(data.as_of)}.` : ""),
+      list.length ? el("div", { class: "csv-row" }, window.CC.csvButton(async () => ({
+        name: `numbers-${data.congress}-${$("chamber").value}`, rows: list, cols: [
+          ["congress", () => data.congress], ["chamber", m => chamberWord(m.chamber)], ["member", m => m.name],
+          ["bioguide_id", m => m.bioguide_id], ["state", m => m.state], ["seat", m => m.seat],
+          ...(hidden ? [] : [["party", m => partyText(m)]]), ["serving", m => m.serving ? "yes" : "no"], ["left", m => m.left],
+          ["first_sworn_in", m => m.first_sworn_in], ["months_in_congress", m => m.months_in_congress],
+          ["seat_since", m => m.seat_since], ["months_in_seat", m => m.months_in_seat], ["votes", m => m.votes_total],
+          ["not_voting", m => m.not_voting], ["missed_pct", m => m.missed_pct], ["yea_pct", m => m.yea_pct], ["nay_pct", m => m.nay_pct],
+          ...(hidden ? [] : [["with_party_pct", m => m.with_party_pct]]), ["residents", m => m.residents],
+          ["citizens", m => m.citizens], ["adult_citizens", m => m.adult_citizens]] })),
+        el("span", { class: "meta" }, "The members shown, in this order.")) : null,
       list.length ? el("div", { class: "table-scroll" }, table) : el("p", {}, "No members match.")));
   }
 

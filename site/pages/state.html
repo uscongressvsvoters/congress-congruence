@@ -47,7 +47,8 @@ main_class: state-page
 
 <script>
 addEventListener("DOMContentLoaded", () => {
-  const { API, el, date, pct, plural, POS, memberHref, partiesHidden, detailHref, creditLink, creditNote } = window.CC;
+  const { API, el, date, pct, plural, POS, memberHref, partiesHidden, detailHref, creditLink, creditNote,
+          csvButton, csvFigure, csvFigureNote, csvCredit } = window.CC;
   const view = document.getElementById("view");
   const STATES = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",
     DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",
@@ -99,8 +100,24 @@ addEventListener("DOMContentLoaded", () => {
                        : el("span", { class: "meta" }, `${s.organization}: none with a clear majority`)))));
   }
 
+  // The members in a table, one row per member and survey source (their counts of surveyed votes).
+  function membersCsv(ms, former) {
+    const rows = ms.flatMap(m => (m.scores.length ? m.scores : [null]).map(sc => ({ m, sc })));
+    const cols = [["member", ({ m }) => m.name], ["bioguide_id", ({ m }) => m.bioguide_id],
+      ["chamber", ({ m }) => m.chamber === "senate" ? "Senate" : "House"], ["state", () => code],
+      ["seat", ({ m }) => m.chamber === "senate" ? "Senate" : m.seat],
+      ...(partiesHidden() ? [] : [["party", ({ m }) => m.party], ["caucuses_with", ({ m }) => m.caucus !== m.party ? m.caucus : ""]]),
+      ...(former ? [["left_office", ({ m }) => m.left_office]] : []),
+      ["source", ({ sc }) => sc?.organization], ["surveyed_votes_with_clear_majority", ({ sc }) => sc?.clear_majority],
+      ["went_the_way_majority_wanted", ({ sc }) => sc?.with_majority],
+      ["page", ({ m }) => new URL(memberHref(m), location.href).href]];
+    return el("div", { class: "csv-row" }, csvButton(async () =>
+      ({ name: `${code}-${former ? "former-members" : "members"}`, cols, rows })),
+      el("span", { class: "meta" }, "One row per member and survey source."));
+  }
+
   function membersTable(ms, former) {
-    return el("div", { class: "table-scroll" }, el("table", { class: "data-table" },
+    return el("div", {}, membersCsv(ms, former), el("div", { class: "table-scroll" }, el("table", { class: "data-table" },
       el("thead", {}, el("tr", {},
         el("th", { scope: "col" }, "Member"), el("th", { scope: "col" }, "Seat"), el("th", { scope: "col", class: "party" }, "Party"),
         former ? el("th", { scope: "col" }, "Left office") : null,
@@ -110,7 +127,7 @@ addEventListener("DOMContentLoaded", () => {
         el("td", {}, m.chamber === "senate" ? "Senate" : m.seat),
         el("td", { class: "party" }, m.caucus && m.caucus !== m.party ? `${m.party} (caucuses with ${m.caucus}s)` : m.party),
         former ? el("td", {}, m.left_office ? date(m.left_office) : "") : null,
-        scoresCell(m))))));
+        scoresCell(m)))))));
   }
 
   function opinionSection(d) {
@@ -127,8 +144,22 @@ addEventListener("DOMContentLoaded", () => {
       const bySurvey = new Map();
       for (const o of os) bySurvey.set(o.source.title, [...(bySurvey.get(o.source.title) || []), o]);
       const who = new Map((d.respondent_profiles || []).map(p => [p.survey, p]));
+      // One survey's questions for this state, with how the senators voted. Sources whose figures
+      // can't be downloaded (Yale, AP VoteCast) keep their rows, without the figures.
+      const opinionCsv = qs => {
+        const cols = [["survey", o => o.survey], ["item", o => o.item], ["question", o => o.question], ["state", () => code],
+          ["asked", o => o.source.asked], [qs[0].kind === "ballot" ? "yes_pct" : "support_pct", o => csvFigure(o.source, o.support_pct)],
+          ["low_pct", o => o.kind === "ballot" ? "" : csvFigure(o.source, o.range_pct[0])],
+          ["high_pct", o => o.kind === "ballot" ? "" : csvFigure(o.source, o.range_pct[1])],
+          ["majority", o => csvFigure(o.source, MAJ[o.majority] || o.majority)],
+          ["respondents", o => csvFigure(o.source, o.respondents || "")],
+          ["senate_vote_date", o => o.senate_votes[0]?.date], ["senate_vote_id", o => o.senate_votes[0]?.roll_call_id],
+          ["senators", o => o.senate_votes.map(s => `${s.name}: ${POS[s.position] || s.position}${s.match === "related" ? " (related, not counted)" : ""}`)],
+          ["figures_note", o => csvFigureNote(o.source)], ["credit", o => csvCredit(o.source)]];
+        return el("div", { class: "csv-row" }, csvButton(async () => ({ name: `${code}-${qs[0].survey}`, cols, rows: qs })));
+      };
       for (const [title, qs] of bySurvey) sec.append(el("details", { class: "more survey-fold" },
-        el("summary", {}, `${title} (${qs.length})`),
+        el("summary", {}, `${title} (${qs.length})`), opinionCsv(qs),
         el("div", { class: "table-scroll" }, el("table", { class: "data-table" },
           el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Question"),
             el("th", { scope: "col" }, qs[0].kind === "ballot" ? "Voted yes" : "Support"),

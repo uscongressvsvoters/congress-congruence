@@ -34,6 +34,7 @@ head: |
 <section class="group" aria-labelledby="service-h">
   <h2 id="service-h">Service, Congress by Congress</h2>
   <p id="status" class="count-line">Loading…</p>
+  <div id="rows-csv" class="csv-row"></div>
   <div class="table-scroll"><table class="data-table num-table">
     <caption class="sr">Each Congress they served in, with their votes.</caption>
     <thead><tr><th scope="col">Congress</th><th scope="col">Seat</th><th scope="col" class="party">Party</th>
@@ -48,12 +49,13 @@ head: |
   <p class="count-line">Choose a Congress to list every roll call they were a member for.</p>
   <label>Congress <select id="pick"></select></label>
   <p id="vote-status" class="count-line"></p>
+  <div id="vote-csv" class="csv-row"></div>
   <div id="vote-list"></div>
 </section>
 
 <script>
 addEventListener("DOMContentLoaded", async () => {
-  const { el, API, ordinal } = window.CC;
+  const { el, API, ordinal, csvButton, partiesHidden } = window.CC;
   const $ = id => document.getElementById(id);
   const id = new URLSearchParams(location.search).get("id") || "";
   const longDate = iso => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
@@ -97,11 +99,17 @@ addEventListener("DOMContentLoaded", async () => {
     el("td", { class: "n", "data-label": "Nay" }, pct(c.nay, c.votes_total)),
     el("td", { class: "n party", "data-label": "With their party" }, pctText(c.with_party_pct)))));
 
+  $("rows-csv").replaceChildren(csvButton(async () => ({ name: `${m.name}-congresses`, rows: cs, cols: [
+    ["member", () => m.name], ["voteview_id", () => id], ["congress", c => c.congress], ["years", c => c.years],
+    ["chamber", c => chamberWord(c.chamber)], ["state", c => c.state], ["district", c => c.district],
+    ...(partiesHidden() ? [] : [["party", c => c.party]]), ["votes", c => c.votes_total], ["missed_pct", c => c.missed_pct],
+    ["yea", c => c.yea], ["nay", c => c.nay], ...(partiesHidden() ? [] : [["with_party_pct", c => c.with_party_pct]])] })));
+
   const pick = $("pick");
   pick.append(el("option", { value: "" }, "Choose…"), ...cs.slice().reverse().map(c =>
     el("option", { value: `${c.congress}/${c.chamber}` }, `${ordinal(c.congress)} Congress (${c.years.slice(0, 4)}–${c.years.slice(-2)}), ${chamberWord(c.chamber)}`)));
   pick.addEventListener("change", async () => {
-    $("vote-list").replaceChildren();
+    $("vote-list").replaceChildren(); $("vote-csv").replaceChildren();
     if (!pick.value) { $("vote-status").textContent = ""; return; }
     const [congress, chamber] = pick.value.split("/");
     $("vote-status").textContent = "Loading…";
@@ -109,6 +117,11 @@ addEventListener("DOMContentLoaded", async () => {
       const r = await fetch(`${API}/v1/history/members/${encodeURIComponent(id)}/votes?congress=${congress}&chamber=${chamber}`);
       const d = await r.json();
       $("vote-status").textContent = `${d.votes.length.toLocaleString()} roll calls, oldest first.`;
+      $("vote-csv").replaceChildren(csvButton(async () => ({ name: `${m.name}-congress-${congress}-${chamber}-votes`, rows: d.votes, cols: [
+        ["member", () => m.name], ["congress", () => congress], ["chamber", () => chamberWord(chamber)], ["roll_call", v => v.roll],
+        ["date", v => v.date], ["bill", v => v.bill], ["question", v => v.question], ["description", v => v.description],
+        ["result", v => v.result], ["yea", v => v.yea], ["nay", v => v.nay], ["position", v => LABEL[v.position] || v.position],
+        ["voteview", v => v.voteview_url]] })));
       $("vote-list").append(...d.votes.map(v => el("article", { class: "hvote" },
         el("h3", {}, (v.bill ? `${v.bill}: ` : "") + (v.description || v.question || `Roll call ${v.roll}`)),
         el("p", { class: "meta" }, el("span", { class: `pos pos-${v.position}` }, LABEL[v.position] || v.position),

@@ -105,3 +105,10 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
     their terms, with their attribution. The maintainer takes the reply as settling the AI question and
     earlier years too, and won't ask again. Starting with the 2024 file; 2018-2022 may follow.
     Every survey-to-vote match is approved by the maintainer before it goes live.
+25. **Every list can be downloaded as CSV**, for researchers. A view of the record (decision 4), made in the
+    reader's browser from the site's own API (decision 5: nothing sent or stored); paged lists fetch every
+    matching row up to a cap (5,000; 20,000 for one member's votes). Party columns are left out when party
+    labels are hidden. **Sources with `area_table: false` (Yale, AP VoteCast) keep their rows but not their
+    figures** (support, range, sample size, majority, member tallies and spreads), with a note, because
+    their permissions don't cover downloads (decision 22; docs/DATA_SOURCES.md, section 8). Formula-like
+    cells are prefixed with ' so spreadsheets don't run them. Maintainer's choice, Dec 5, 2026.

@@ -192,6 +192,11 @@
       border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px; cursor: pointer;
     }
     button.more:hover { border-color: var(--mark); }
+    .csv-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 6px 0 10px; font-size: 0.8rem; color: var(--ink-soft); }
+    button.csv { font: inherit; font-size: 0.8rem; color: var(--mark); background: none; border: 1px solid var(--rule);
+      border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+    button.csv:hover { border-color: var(--mark); }
+    button.csv:disabled { opacity: 0.6; cursor: default; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 3px; }
 
     .source { margin: 16px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
@@ -352,6 +357,33 @@
     }
     return el;
   }
+
+  // CSV downloads, made in the browser (nothing is sent or stored). cols: [[header, row => value], ...].
+  // A cell a spreadsheet would read as a formula is prefixed with '. (Same as the site's cards.js.)
+  const csvCell = v => {
+    if (v == null) return "";
+    let s = Array.isArray(v) ? v.join("; ") : String(v);
+    if (/^[=+@\t\r]/.test(s) || /^-[^\d.]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  function csvButton(get, label = "Download CSV") {
+    const b = h("button", { type: "button", class: "csv", title: "A spreadsheet file of this list, made in your browser" }, label);
+    b.addEventListener("click", async () => {
+      b.disabled = true; const was = b.textContent; b.textContent = "Preparing…";
+      try {
+        const { name, cols, rows } = await get();
+        const text = [cols.map(c => csvCell(c[0])).join(","), ...rows.map(r => cols.map(c => csvCell(c[1](r))).join(","))].join("\r\n") + "\r\n";
+        const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+        const a = h("a", { href: url, download: `${name.replace(/[^\w.-]+/g, "-")}-${new Date().toISOString().slice(0, 10)}.csv` });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        b.textContent = was;
+      } catch { b.textContent = "Couldn't prepare the file. Try again"; }
+      finally { b.disabled = false; }
+    });
+    return b;
+  }
+  const VOTES_CSV_MAX = 20000;
 
   // "Sep 15, 2026 · H.Con.Res. 93: Directing the President… · Voted Nay"
   function voteSummary(v) {
@@ -687,6 +719,7 @@
           this.opinion?.items?.length
             ? "Votes marked \u201cSurveyed\u201d also appear in the comparison above; on the rest, constituents weren\u2019t asked."
             : "Constituents\u2019 views aren\u2019t available for these votes."));
+        parts.push(this.votesCsv());
         parts.push(h("ol", { class: "votes" }, votes.slice(0, this.showing).map(v => this.voteRow(v))));
         if (this.showing < votes.length) {
           const btn = h("button", { class: "more", type: "button" }, "Show more votes");
@@ -701,6 +734,26 @@
 
       parts.push(this.sourceNote());
       this.body.replaceChildren(...parts);
+    }
+
+    // Every recorded vote of the member (up to VOTES_CSV_MAX), not only those shown.
+    votesCsv() {
+      const m = this.member;
+      const POS = { yea: "Yea", nay: "Nay", present: "Present", not_voting: "Not voting" };
+      return h("div", { class: "csv-row" }, csvButton(async () => {
+        const rows = [];
+        for (let offset = 0; rows.length < VOTES_CSV_MAX; offset += 500) {
+          const got = (await this.get(`/v1/members/${encodeURIComponent(m.bioguide_id)}/votes?limit=500&offset=${offset}`)).votes;
+          rows.push(...got);
+          if (got.length < 500) break;
+        }
+        return { name: `${m.name}-votes`, rows: rows.slice(0, VOTES_CSV_MAX), cols: [
+          ["member", () => m.name], ["bioguide_id", () => m.bioguide_id], ["vote_id", v => v.roll_call_id],
+          ["chamber", v => v.chamber === "senate" ? "Senate" : "House"], ["date", v => v.date], ["question", v => v.question],
+          ["description", v => v.description], ["result", v => v.result], ["yea", v => v.yea_total], ["nay", v => v.nay_total],
+          ["position", v => POS[v.position] || v.position], ["position_as_recorded", v => v.position_detail],
+          ["bill", v => v.bill?.label], ["bill_url", v => v.bill?.url], ["official_record", v => v.official_url]] };
+      }), `Every vote on this site (up to ${VOTES_CSV_MAX.toLocaleString()}), not only those shown.`);
     }
 
     goToSection(id) {
@@ -925,6 +978,27 @@
         h("a", { href: c.url, target: "_blank", rel: "noopener" }, c.line), /[.!?]$/.test(c.line) ? " " : ". ",
         c.legend || "", c.citations?.length ? [" Cite: ", c.citations.join(" ")] : ""));
 
+      // Every comparison, all sources. Sources whose figures can't be downloaded (Yale, AP VoteCast)
+      // keep their rows, without the figures.
+      const NOTE = "Not in downloads at the source's request; shown on the site";
+      const fig = (i, v) => i.area_table === false ? "" : v;
+      const VERD = { with: "With the majority", against: "Against the majority", too_close: "Too close to call" };
+      const opinionCsv = h("div", { class: "csv-row" }, csvButton(async () => ({ name: `${m.name}-compared-with-constituents`,
+        rows: o.items, cols: [
+          ["member", () => m.name], ["bioguide_id", () => m.bioguide_id], ["source", i => orgOfItem(i)], ["survey", i => i.survey],
+          ["item", i => i.item], ["question", i => i.question], ["asked", i => i.asked], ["vote_id", i => i.vote.roll_call_id],
+          ["vote_date", i => i.vote.date], ["congress", i => i.vote.congress], ["vote_question", i => i.vote.question],
+          ["result", i => i.vote.result], ["position", i => i.position], ["support_side", i => i.support_side], ["match", i => i.match],
+          ["area", i => i.constituents.area_label], [ "support_pct", i => fig(i, i.constituents.support_pct)],
+          ["low_pct", i => i.kind === "ballot" ? "" : fig(i, i.constituents.range_pct[0])],
+          ["high_pct", i => i.kind === "ballot" ? "" : fig(i, i.constituents.range_pct[1])],
+          ["respondents", i => fig(i, i.constituents.respondents || "")],
+          ["compared", i => i.match === "related" ? "Related vote, not counted" : VERD[i.agreement] || i.agreement],
+          ...(partiesHidden() ? [] : [["party", i => i.party?.name], ["party_majority_sided_with", i => i.party?.sided_with || ""]]),
+          ["note", i => i.note],
+          ["figures_note", i => i.area_table === false ? NOTE : ""], ["credit", i => i.credit?.line || ""],
+          ["official_record", i => i.vote.official_url]] })), "Every comparison, from every source.");
+
       return h("section", { class: "opinion" },
         h("h3", { id: "compared", tabindex: "-1" }, "Compared with constituents"),
         h("p", { class: "intro" },
@@ -966,6 +1040,7 @@
           h("span", {}, h("i", { class: "sw unclear" }), "Too close to call")),
         h("div", { class: "op-scale", "aria-hidden": "true" },
           h("span", {}, "All oppose"), h("span", {}, "Even split"), h("span", {}, "All support")),
+        opinionCsv,
         this.sourceFilter(rows),
         sourceLines.length ? h("div", { id: "sources", class: "op-sources", tabindex: "-1" }, sourceLines) : null);
     }

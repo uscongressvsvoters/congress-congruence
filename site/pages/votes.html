@@ -65,7 +65,7 @@ main_class: votes-page
 
 <script>
 addEventListener("DOMContentLoaded", () => {
-  const { API, el, plural, ordinal, voteCard, myMembers } = window.CC;
+  const { API, el, plural, ordinal, voteCard, myMembers, csvButton, fetchAll, VOTE_COLS, CSV_MAX, partyCols } = window.CC;
   const $ = id => document.getElementById(id);
   const form = $("filters"), out = $("out");
   const FIELDS = ["q", "chamber", "congress", "kind", "outcome", "topic", "sort"];
@@ -111,7 +111,7 @@ addEventListener("DOMContentLoaded", () => {
       moreRow = el("p", { class: "more-row" });
       out.replaceChildren(el("section", { class: "group", "aria-labelledby": "results-h" },
         el("h2", { id: "results-h" }, "Matching votes"),
-        el("p", { class: "sub", id: "count" }), list, moreRow));
+        el("p", { class: "sub", id: "count" }), csvRow(p), list, moreRow));
       if (!total) {
         out.replaceChildren(el("p", { class: "empty" }, "No votes match these filters. Try removing one."));
         return;
@@ -130,6 +130,23 @@ addEventListener("DOMContentLoaded", () => {
       });
       moreRow.append(btn);
     }
+  }
+
+  // Download every matching vote (not only those shown), up to CSV_MAX.
+  function csvRow(p) {
+    const all = new URLSearchParams(p); all.delete("member");
+    return el("div", { class: "csv-row" },
+      csvButton(async () => {
+        const rows = await fetchAll((offset, limit) => {
+          const q = new URLSearchParams(all); q.set("offset", offset); q.set("limit", limit);
+          return `${API}/v1/votes?${q}`;
+        }, "votes");
+        return { name: "votes", rows, cols: [...VOTE_COLS,
+          ["type", v => v.kind], ["outcome", v => v.outcome], ["bill_title", v => v.bill_title],
+          ["topic", v => v.policy_area], ["subjects", v => v.subjects], ...partyCols(rows),
+          ["survey_questions", v => (v.surveyed || []).map(s => `${s.question} (${s.survey}${s.match === "related" ? ", related" : ""})`)]] };
+      }),
+      el("span", { class: "meta" }, `Every matching vote (up to ${CSV_MAX.toLocaleString()}), not only those shown.`));
   }
 
   function showMine() {

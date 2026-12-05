@@ -569,9 +569,10 @@ def zip_districts(response: Response):
 
 
 @app.get("/v1/members/{bioguide_id}/votes")
-def member_votes(bioguide_id: str, response: Response, limit: int = Query(20, ge=1, le=500)):
+def member_votes(bioguide_id: str, response: Response, limit: int = Query(20, ge=1, le=500),
+                 offset: int = Query(0, ge=0, le=100000)):
     get_member_row(bioguide_id)
-    rows = fetch(q.RECENT_VOTES, {"id": bioguide_id, "limit": limit})
+    rows = fetch(q.RECENT_VOTES, {"id": bioguide_id, "limit": limit, "offset": offset})
     response.headers["Cache-Control"] = CACHE
     return {"votes": [{
         "roll_call_id": r["roll_call_id"],
@@ -671,6 +672,8 @@ def member_opinion(bioguide_id: str, response: Response):
         },
         "agreement": agreement(r["position"], r["majority"], r["support_side"]),
         "credit": surveys.get(r["survey"], {}).get("credit"),   # a source's own credit line, if it asks for one
+        # False: the source's figures may not be listed together or downloaded (Yale, AP VoteCast).
+        "area_table": surveys.get(r["survey"], {}).get("area_table", True) is not False,
     } for r in rows]
     samples, res = {}, {}
     for i in items:
@@ -694,7 +697,7 @@ def member_opinion(bioguide_id: str, response: Response):
             "name": s["survey"], "title": s["title"], "fielded": s["fielded"], "respondents": s["respondents"],
             "dataset_url": s["dataset_url"], "guide_url": s["guide_url"], "about_url": s["about_url"],
             "organization": s["organization"], "description": s["description"], "kind": s["kind"],
-            "asked": s["asked"], "credit": s["credit"],
+            "asked": s["asked"], "credit": s["credit"], "area_table": s["area_table"] is not False,
         } for s in surveys.values() if any(i["survey"] == s["survey"] for i in items)],
         "items": items,
     }
@@ -982,7 +985,7 @@ def state(code: str, response: Response):
     opinion = [{
         "survey": r["survey"], "item": r["variable"], "question": r["question"], "kind": r["kind"],
         "source": {"organization": r["organization"], "title": r["title"], "fielded": r["fielded"],
-                   "asked": r["asked"], "credit": r["credit"]},
+                   "asked": r["asked"], "credit": r["credit"], "area_table": r["area_table"] is not False},
         "support_pct": round(100 * r["support"], 1),
         "range_pct": [round(100 * r["support_low"], 1), round(100 * r["support_high"], 1)],
         "majority": r["majority"], "respondents": r["respondents"], "area_note": r["area_note"],

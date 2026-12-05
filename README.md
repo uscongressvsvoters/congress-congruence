@@ -133,7 +133,9 @@ edit the text, then run `scripts/publish_web.sh`. A new page needs a short heade
 
 The API (`api/app.py`) serves `/v1/search` (members by name, state or seat; survey questions and
 votes by words, with prefix* and "phrase" matching), `/v1/surveys`, `/v1/members`, `/v1/members/{id}`,
-`/v1/members/{id}/votes` and `/v1/health`. Its database connections are
+`/v1/members/{id}/votes` (newest first; `limit` up to 500 and `offset`, so the CSV download can fetch a
+whole record) and `/v1/health`. Every list page's "Download CSV" button builds its file in the browser
+from these answers (site/cards.js `csvButton`; DECISIONS 25). Its database connections are
 read-only, and in deployment it logs in with a role that only has SELECT.
 Run locally with `uvicorn congress_congruence.api.app:app --port 8000`.
 Server setup: `deploy/README.md`.

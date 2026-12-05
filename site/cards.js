@@ -194,7 +194,13 @@
         const v = await res.json();
         const groups = ["yea", "nay", "present", "not_voting"].map(pos => [pos, v.members.filter(m => m.position === pos)])
           .filter(([, ms]) => ms.length);
-        box.replaceChildren(...groups.map(([pos, ms]) => el("div", { class: "who-group" },
+        const memberCols = [["vote_id", () => v.roll_call_id], ["date", () => v.date], ["member", m => m.name],
+          ["bioguide_id", m => m.bioguide_id], ["state", m => m.state], ["seat", m => m.seat],
+          ...(partiesHidden() ? [] : [["party", m => m.party], ["caucuses_with", m => m.caucus]]),
+          ["position", m => m.position === "not_voting" ? "Not voting" : POS[m.position] || m.position]];
+        box.replaceChildren(el("div", { class: "csv-row" },
+          csvButton(async () => ({ name: `members-${v.roll_call_id}`, cols: memberCols, rows: v.members }))),
+          ...groups.map(([pos, ms]) => el("div", { class: "who-group" },
           el("h4", {}, `${pos === "not_voting" ? "Didn't vote" : POS[pos]} (${ms.length})`),
           el("ul", { class: "who-list" }, ms.map(m => el("li", {},
             el("a", { href: memberHref(m) }, m.name), " ",
@@ -227,7 +233,84 @@
       whoVoted(v.roll_call_id));
   }
 
+  // ---------------------------------------------------------------- CSV downloads
+  // A list as a CSV file, built here in the browser: nothing is sent to the server or stored. cols is
+  // [[header, row => value], ...]. A cell that a spreadsheet would read as a formula is prefixed with '.
+  const csvCell = v => {
+    if (v == null) return "";
+    let s = Array.isArray(v) ? v.join("; ") : String(v);
+    if (/^[=+@\t\r]/.test(s) || /^-[^\d.]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  function saveCsv(name, cols, rows) {
+    const text = [cols.map(c => csvCell(c[0])).join(","), ...rows.map(r => cols.map(c => csvCell(c[1](r))).join(","))]
+      .join("\r\n") + "\r\n";
+    // The byte-order mark lets Excel read accented names correctly.
+    const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+    const a = el("a", { href: url, download: `${name.replace(/[^\w.-]+/g, "-")}-${new Date().toISOString().slice(0, 10)}.csv` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  // A "Download CSV" button. get() returns { name, cols, rows } (it may fetch every page of a list).
+  function csvButton(get, label = "Download CSV") {
+    const b = el("button", { type: "button", class: "csv-button", title: "A spreadsheet file of this list, made in your browser" }, label);
+    b.addEventListener("click", async () => {
+      b.disabled = true; const was = b.textContent; b.textContent = "Preparing…";
+      try { const { name, cols, rows } = await get(); saveCsv(name, cols, rows); b.textContent = was; }
+      catch { b.textContent = "Couldn't prepare the file. Try again"; }
+      finally { b.disabled = false; }
+    });
+    return b;
+  }
+  // Every row of a paged API list (up to CSV_MAX), for a download of the whole result.
+  const CSV_MAX = 5000;
+  async function fetchAll(urlFor, key, pageSize = 100) {
+    const out = [];
+    for (let offset = 0; out.length < CSV_MAX; offset += pageSize) {
+      const r = await fetch(urlFor(offset, pageSize));
+      if (!r.ok) throw new Error(`the server answered ${r.status}`);
+      const page = (await r.json())[key] || [];
+      out.push(...page);
+      if (page.length < pageSize) break;
+    }
+    return out.slice(0, CSV_MAX);
+  }
+  // A source whose figures may not be downloaded or listed together (core.survey.area_table = false:
+  // Yale Climate Opinion Maps and AP VoteCast, by their terms): its figures are left out of CSV files.
+  const NOT_FOR_DOWNLOAD = "Not in downloads at the source's request; shown on the site";
+  const csvFigure = (src, v) => src && src.area_table === false ? "" : v;
+  const csvFigureNote = src => src && src.area_table === false ? NOT_FOR_DOWNLOAD : "";
+  const csvCredit = src => src?.credit?.line || "";
+  // Common vote columns.
+  const VOTE_COLS = [
+    ["vote_id", v => v.roll_call_id], ["chamber", v => chamberName(v.chamber)], ["date", v => v.date],
+    ["question", v => v.question], ["description", v => v.description], ["result", v => v.result],
+    ["yea", v => v.yea], ["nay", v => v.nay], ["present", v => v.present], ["not_voting", v => v.not_voting],
+    ["bill", v => v.bill?.label], ["bill_url", v => v.bill?.url], ["official_record", v => v.official_url]];
+
+  // Yea and Nay counts for each party in a list of votes (by_party), unless party labels are hidden.
+  const partyCols = rows => partiesHidden() ? [] : [...new Set(rows.flatMap(v => Object.keys(v.by_party || {})))].sort()
+    .flatMap(pt => ["yea", "nay"].map(p => [`${pt} ${p}`, v => v.by_party?.[pt]?.[p] ?? 0]));
+
+  // Survey questions (Surveyed votes, Search) as CSV rows: one row per question and vote compared.
+  const questionRows = qs => qs.flatMap(q => (q.votes?.length ? q.votes : [null]).map(v => ({ q, v })));
+  const spreadCols = (key, label) => ["lowest_pct", "highest_pct", "support", "oppose", "too_close"].map(f =>
+    [`${label}_${f}`, ({ q }) => csvFigure(q.source, q.spread?.[key]?.[f])]);
+  const QUESTION_COLS = [
+    ["source", ({ q }) => q.source.organization], ["survey", ({ q }) => q.survey], ["item", ({ q }) => q.item],
+    ["question", ({ q }) => q.question], ["fielded", ({ q }) => q.source.fielded], ["asked", ({ q }) => ASKED[q.source.asked] || q.source.asked],
+    ["note", ({ q }) => q.note], ["chamber", ({ v }) => v && chamberName(v.chamber)], ["match", ({ v }) => v?.match],
+    ["vote_id", ({ v }) => v?.roll_call_id], ["vote_date", ({ v }) => v?.date], ["vote_question", ({ v }) => v?.question],
+    ["vote_result", ({ v }) => v?.result], ["yea", ({ v }) => v?.yea], ["nay", ({ v }) => v?.nay],
+    ["support_side", ({ v }) => v?.support_side], ["official_record", ({ v }) => v?.official_url],
+    ...["with_majority", "against_majority", "too_close", "not_surveyed", "did_not_vote"].map(f =>
+      [`members_${f}`, ({ q, v }) => csvFigure(q.source, v?.members?.[f])]),
+    ...spreadCols("states", "states"), ...spreadCols("districts", "districts"),
+    ["figures_note", ({ q }) => csvFigureNote(q.source)], ["credit", ({ q }) => csvCredit(q.source)],
+    ["page", ({ q }) => new URL(detailHref(q), location.href).href]];
+
   window.CC = { API: "/api", el, date, pct, plural, chamberName, POS, slug, myMembers, forgetMembers,
+                csvButton, saveCsv, fetchAll, partyCols, questionRows, QUESTION_COLS, csvFigure, csvFigureNote, csvCredit, VOTE_COLS, CSV_MAX,
                 yourMembersLine, recentNote, spreadLine, voteSummary, questionCard, groupQuestions, questionGroupCard, detailHref,
                 partiesHidden, ordinal, memberHref, partySplit, whoVoted, voteCard, KIND, creditLink, creditNote, creditsOf };
 })();

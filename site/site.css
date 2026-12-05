@@ -259,3 +259,12 @@ a.tag { white-space: normal; max-width: 100%; margin: 2px 4px 2px 0; border-radi
 .steps strong::before { content: counter(step) ". "; color: var(--mark); }
 .steps span { color: var(--ink-soft); font-size: 0.92rem; }
 #panel:not([hidden]) ~ .steps { display: none; }   /* home: once a member is chosen, their record takes over */
+
+/* "Download CSV" buttons beside lists (cards.js csvButton). */
+.csv-button { font: inherit; font-size: 0.8rem; color: var(--mark); background: none; border: 1px solid var(--rule);
+  border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.csv-button:hover { border-color: var(--mark); }
+.csv-button:disabled { opacity: 0.6; cursor: default; }
+.csv-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 6px 0 10px; }
+.csv-row .meta { font-size: 0.8rem; }
+

@@ -15,6 +15,7 @@ Questions about privacy: <span data-email="privacy">privacy (at) {{email_domain}
 - We don't set cookies or use analytics that identify visitors.
 - We don't sell, share or store information about what you look at.
 - If address lookup is added, the address will be used once to find your members and never stored.
+- "Download CSV" files are made in your browser from what's on the page; nothing about them is sent or recorded.
 
 ## The feedback form {#feedback}
 

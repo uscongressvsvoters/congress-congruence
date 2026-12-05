@@ -58,6 +58,7 @@ head: |
 <section class="group" id="panel-numbers" role="tabpanel" aria-labelledby="tab-numbers">
   <p id="num-status" class="count-line">Loading…</p>
   <p id="parties" class="count-line party"></p>
+  <div id="num-csv" class="csv-row"></div>
   <div class="table-scroll"><table class="data-table num-table">
     <caption class="sr">Each member's votes in this Congress; select a column heading to sort.</caption>
     <thead><tr id="num-head"></tr></thead><tbody id="num-body"></tbody>
@@ -70,13 +71,15 @@ head: |
     <button type="submit" class="show-more">Search</button>
   </form>
   <p id="vote-status" class="count-line">Loading…</p>
+  <div id="vote-csv" class="csv-row"></div>
   <div id="vote-list"></div>
   <button id="more" type="button" class="show-more" hidden>Show more votes</button>
 </section>
 
 <script>
 addEventListener("DOMContentLoaded", () => {
-  const { el, API, ordinal, partiesHidden } = window.CC;
+  const { el, API, ordinal, partiesHidden, csvButton, fetchAll, CSV_MAX } = window.CC;
+  const chamberName = () => chamber === "senate" ? "Senate" : "House";
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const n = parseInt(params.get("n"), 10);
@@ -165,6 +168,12 @@ addEventListener("DOMContentLoaded", () => {
         ` (including any who arrived or left partway through). Select a heading to sort.`;
       $("parties").textContent = "Members by party: " + d.parties.map(p => `${p.party || "Unknown"} ${p.members}`).join(" · ");
       drawNumbers();
+      $("num-csv").replaceChildren(csvButton(async () => ({ name: `congress-${n}-${chamber}-members`, rows: members, cols: [
+        ["congress", () => n], ["chamber", () => chamberName()], ["member", m => m.name], ["voteview_id", m => m.id],
+        ["state", m => m.state], ["district", m => m.district], ...(partiesHidden() ? [] : [["party", m => m.party]]),
+        ["votes", m => m.votes_total], ["not_voting", m => m.not_voting], ["missed_pct", m => m.missed_pct],
+        ["yea_pct", m => m.yea_pct], ["nay_pct", m => m.nay_pct], ...(partiesHidden() ? [] : [["with_party_pct", m => m.with_party_pct]])] })),
+        el("span", { class: "meta" }, "Every member, one row each."));
     } catch (e) {
       $("num-status").textContent = "This Congress couldn't be loaded just now. Please try again in a minute.";
     }
@@ -192,6 +201,10 @@ addEventListener("DOMContentLoaded", () => {
             el("li", {}, el("a", { href: memberHref(m) }, m.name), ` (${seat(m)}${partiesHidden() ? "" : ", " + (m.party || "?")})` +
               (m.position_detail !== label && key === "not_voting" && m.position_detail !== "Not Voting" ? ` – ${m.position_detail.toLowerCase()}` : "")))));
         }
+        kids.unshift(el("div", { class: "csv-row" }, csvButton(async () => ({ name: `vote-${chamber}-${n}-${v.roll}-members`, rows: d.members, cols: [
+          ["congress", () => n], ["chamber", () => chamberName()], ["roll_call", () => v.roll], ["date", () => v.date],
+          ["member", m => m.name], ["voteview_id", m => m.id], ["state", m => m.state], ["district", m => m.district],
+          ...(partiesHidden() ? [] : [["party", m => m.party]]), ["position", m => m.position_detail || m.position]] }))));
         box.replaceChildren(...kids);
       } catch (e) { box.textContent = "Couldn't load this vote just now."; }
     });
@@ -215,6 +228,13 @@ addEventListener("DOMContentLoaded", () => {
       $("vote-status").textContent = `${d.total.toLocaleString()} ${chamber === "senate" ? "Senate" : "House"} roll calls` +
         (q ? ` matching “${q}”` : "") + `, oldest first; showing ${voteOffset.toLocaleString()}.`;
       $("more").hidden = voteOffset >= d.total;
+      if (!more) $("vote-csv").replaceChildren(csvButton(async () => ({ name: `congress-${n}-${chamber}-votes${q ? "-" + q : ""}`,
+        rows: await fetchAll((offset, limit) => `${API}/v1/history/congresses/${n}/votes?` +
+          new URLSearchParams({ chamber, offset, limit, ...(q ? { q } : {}) }), "votes", 500),
+        cols: [["congress", () => n], ["chamber", () => chamberName()], ["session", v => v.session], ["roll_call", v => v.roll],
+          ["date", v => v.date], ["bill", v => v.bill], ["question", v => v.question], ["description", v => v.description],
+          ["result", v => v.result], ["yea", v => v.yea], ["nay", v => v.nay], ["voteview", v => v.voteview_url]] })),
+        el("span", { class: "meta" }, `Every matching roll call (up to ${CSV_MAX.toLocaleString()}).`));
     } catch (e) {
       $("vote-status").textContent = "The votes couldn't be loaded just now. Please try again in a minute.";
     }

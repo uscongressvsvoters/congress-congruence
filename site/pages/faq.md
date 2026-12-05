@@ -152,3 +152,16 @@ on the site was wrong, we fix it and record the fix in the [corrections log](cor
 
 Yes. Every vote links to its official record, every survey to its published data, and all the code that
 builds this site is [public]({{source_url}}).
+
+## Can I download the data? {#download}
+
+Yes. Every list on the site has a **Download CSV** button that saves what the list shows as a
+spreadsheet file: votes, how each member voted, survey questions, a member's record, state tables, the
+compare page, By the numbers and the historical record. Where a list is longer than the page shows (all
+votes, search results, a member's record), the file has every matching row, up to a few thousand. The file
+is made in your browser; nothing is sent or recorded.
+
+Two sources' figures aren't in the files: the Yale Climate Opinion Maps and AP VoteCast allow their
+figures to be shown on this site but not offered for download. Their rows are still included (the
+question, the vote and how members voted), with a note where the figures would be. Each file names its
+sources and their credit lines; please cite them, and this site, if you use it.

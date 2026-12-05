@@ -324,7 +324,8 @@ depending on the size of the area.
 **What we use:** the 2025 estimates for four policies, each shown only beside a closely related vote in
 Congress, as a **related** vote: shown, but never counted in any score, because the policy asked about
 and the bill voted on aren't the same. The figures appear on each member's page beside how they voted,
-never combined with other sources, and we don't offer YPCCC's data for download. We show them with
+never combined with other sources, and we don't offer YPCCC's data for download: its figures are left
+out of the site's CSV files. We show them with
 YPCCC's written permission of December 1, 2026. Questions with no closely related vote, such as a
 carbon tax, aren't used.
 
@@ -373,7 +374,8 @@ of the votes were in 2023 and 2025, not the year of the survey, so every compari
 the vote.
 Each state's figure is estimated the same way as for the other surveys here
 ([how](methods.html#estimates-votecast)). We show them with AP-NORC's written permission of December 5, 2026,
-on their own, never combined with other sources, and we don't offer VoteCast's data for download.
+on their own, never combined with other sources, and we don't offer VoteCast's data for download: its
+figures are left out of the site's CSV files.
 
 Left out: aid to Ukraine (the Senate only voted on it bundled with aid to Israel and Taiwan), and
 questions on abortion, marijuana, gender-affirming care for minors and asylum, which had no Senate

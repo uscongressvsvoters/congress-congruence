@@ -640,7 +640,7 @@ the Census. For the others, Sources says how they found people and links to thei
     districts), method partial-pooling-v1.1. `area_table: false`: figures beside senators and on state
     pages, no 50-state table on a question's page (keeps clear of the terms' no-competing-database and
     no-redistribution clauses). No who-answered table yet. The loader reads the ZIP in place and never
-    downloads (terms 4E).
+    downloads (terms 4E). Its figures are left out of the site's CSV downloads (DECISIONS 25).
 - **NORC Civic Health & Elections Project (2026 midterm).** Offered in the same reply. 50-state survey
   of registered voters fielded the week before the Nov 3, 2026 election (85,000+ planned; reported as
   110,000+), state-level, public use dataset at https://civichealth.norc.org/ . Attribution she gave:
@@ -700,7 +700,7 @@ the Census. For the others, Sources says how they found people and links to thei
     cards; once below each table on state and compare pages (legend and citations with it). The
     interactive member panel had no credit until Dec 5, 2026 (gap found while adding AP VoteCast);
     `area_table = false` keeps per-area figures off the all-members question page (no table of their
-    estimates). Estimates: support = Support / (Support + Oppose); range = YPCCC's stated margin (7
+    estimates) and, with it, keeps the figures out of CSV downloads (DECISIONS 25). Estimates: support = Support / (Support + Oppose); range = YPCCC's stated margin (7
     points states, 9 districts, from the workbook's README), as 95%, converted to 90%. Respondents 0.
   - **The workbook** (YCOM_2025_publicdata.xlsx, last updated May 2026) stays out of the repository:
     `data/raw/yale/` on the server. Tests use an invented workbook.

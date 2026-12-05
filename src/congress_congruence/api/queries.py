@@ -153,7 +153,7 @@ select r.roll_call_id, r.chamber, r.congress, r.session, r.roll_number, r.vote_d
   from core.member_vote v join core.roll_call r using (roll_call_id)
  where v.bioguide_id = %(id)s
  order by r.vote_date desc, r.chamber, r.roll_number desc
- limit %(limit)s
+ limit %(limit)s offset %(offset)s
 """
 
 FRESHNESS = """
@@ -634,8 +634,8 @@ select mv.bioguide_id, coalesce(s.organization, s.survey) as organization,
 # Statewide estimates for one state, for every question compared with a vote.
 STATE_OPINION = """
 select si.survey, si.variable, si.question, coalesce(s.organization, s.survey) as organization,
-       s.title, s.fielded, s.kind, s.asked, s.credit, oe.support, oe.support_low, oe.support_high, oe.majority,
-       oe.respondents, oe.area_note, oe.source_url
+       s.title, s.fielded, s.kind, s.asked, s.credit, s.area_table, oe.support, oe.support_low, oe.support_high,
+       oe.majority, oe.respondents, oe.area_note, oe.source_url
   from core.opinion_estimate oe
   join core.survey_item si on si.survey = oe.survey and si.variable = oe.variable
   join core.survey s on s.survey = si.survey

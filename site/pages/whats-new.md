@@ -16,6 +16,13 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 5, 2026**
 
+- **Download any list as a spreadsheet.** Every list now has a **Download CSV** button: all votes and
+  search results (every matching row, not only those shown), how each member voted on a vote, survey
+  questions and how members voted on each, a member's votes and comparisons, state tables, the compare
+  page, By the numbers and the historical record. Files are made in your browser; nothing is sent or
+  recorded. Yale and AP VoteCast figures stay on the site only, as they asked, so those rows come
+  without the figures ([FAQ](faq.html#download)).
+
 - **AP VoteCast 2024, beside senators.** What registered voters in each state said in AP VoteCast, the
   2024 election survey of 139,938 voters, now appears beside their senators' votes on three questions:
   canceling student loan debt, continuing aid to Israel, and tariffs on imported goods. Each is a

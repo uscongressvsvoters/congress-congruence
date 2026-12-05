@@ -168,3 +168,27 @@ def test_load_credit_and_senator_page_figures(conn, monkeypatch, tmp_path):
     assert detail["source"]["area_table"] is False
     assert detail["votes"][0]["member_votes"][0]["area"]["on_member_page"] is True
     assert state["opinion"][0]["source"]["credit"]["url"].startswith("https://apnorc.org/")
+    # Downloads leave this source's figures out: every page's data says so (area_table false).
+    assert item["area_table"] is False and mine["surveys"][0]["area_table"] is False
+    assert state["opinion"][0]["source"]["area_table"] is False
+
+
+def test_member_votes_page_through_for_downloads(conn, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from congress_congruence.api import app as api
+    with conn.cursor() as cur:
+        for n in range(1, 4):
+            cur.execute("""insert into core.roll_call (roll_call_id, chamber, congress, session, roll_number, vote_date,
+                           question, result, yea_total, nay_total, source)
+                           values (%s, 'senate', 119, 1, %s, %s, 'On Passage', 'Passed', 60, 40, 'senate')""",
+                        (f"s-119-1-{n}", n, f"2025-02-0{n}"))
+            cur.execute("insert into core.member_vote (roll_call_id, bioguide_id, position, raw_position) "
+                        "values (%s, 'S000001', 'yea', 'Yea')", (f"s-119-1-{n}",))
+    conn.commit()
+    monkeypatch.setenv("API_DATABASE_URL", os.environ["TEST_DATABASE_URL"])
+    with TestClient(api.app) as client:
+        first = client.get("/v1/members/S000001/votes?limit=2").json()["votes"]
+        rest = client.get("/v1/members/S000001/votes?limit=2&offset=2").json()["votes"]
+    ids = [v["roll_call_id"] for v in first + rest]
+    assert len(ids) == 4 and len(set(ids)) == 4                 # the tariff vote and three more, no repeats
