@@ -16,6 +16,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 5, 2026**
 
+- **Choose how many to show at a time.** All votes, Search, Compare, the historical record and member
+  pages now have a "Show 10 / 25 / 50 / 100 at a time" choice. Your browser remembers it for every
+  list on the site; nothing is sent to us ([Privacy](privacy.html#browser)).
+
 - **Download any list as a spreadsheet.** Every list now has a **Download CSV** button: all votes and
   search results (every matching row, not only those shown), how each member voted on a vote, survey
   questions and how members voted on each, a member's votes and comparisons, state tables, the compare

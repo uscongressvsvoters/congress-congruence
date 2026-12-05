@@ -34,8 +34,9 @@ site remembers the last three members you opened, in your browser's own storage 
 included in search requests only so the answer can show their votes; they aren't stored on our side.
 The **forget** button on the Search and All votes pages clears the list, as does clearing your browser's site data.
 
-If you turn on **Hide party labels**, or choose how many recent votes a member's page shows, your
-browser remembers that choice the same way, on your device only. Nothing about it is sent to us.
+If you turn on **Hide party labels**, choose how many recent votes a member's page shows, or choose
+how many items a list shows at a time, your browser remembers that choice the same way, on your device
+only. Nothing about it is sent to us.
 
 To open quickly and work without a signal, your browser also keeps copies of pages and figures you've
 already viewed on this site (the most recent few hundred), and if you add the site to your home screen

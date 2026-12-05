@@ -233,6 +233,26 @@
       whoVoted(v.roll_call_id));
   }
 
+  // ---------------------------------------------------------------- How many to show at a time
+  // The reader's choice for paged lists (All votes, Search, Compare, the historical record, member
+  // pages), kept only in this browser like the other display settings. 100 is the most the API sends.
+  const PAGE_KEY = "cc-page-size", PAGE_SIZES = [10, 25, 50, 100];
+  function pageSize(fallback) {
+    try { const n = parseInt(localStorage.getItem(PAGE_KEY), 10); return PAGE_SIZES.includes(n) ? n : fallback; }
+    catch { return fallback; }
+  }
+  // "Show [25] at a time": onChange(n) redraws the list.
+  function pageSizeControl(current, onChange) {
+    const sel = el("select", { "aria-label": "How many to show at a time" },
+      PAGE_SIZES.map(n => { const o = el("option", { value: n }, String(n)); if (n === current) o.selected = true; return o; }));
+    sel.addEventListener("change", () => {
+      const n = Number(sel.value);
+      try { localStorage.setItem(PAGE_KEY, String(n)); } catch { /* not kept; still applies now */ }
+      onChange(n);
+    });
+    return el("label", { class: "page-size" }, "Show ", sel, " at a time");
+  }
+
   // ---------------------------------------------------------------- CSV downloads
   // A list as a CSV file, built here in the browser: nothing is sent to the server or stored. cols is
   // [[header, row => value], ...]. A cell that a spreadsheet would read as a formula is prefixed with '.
@@ -280,7 +300,11 @@
   const NOT_FOR_DOWNLOAD = "Not in downloads at the source's request; shown on the site";
   const csvFigure = (src, v) => src && src.area_table === false ? "" : v;
   const csvFigureNote = src => src && src.area_table === false ? NOT_FOR_DOWNLOAD : "";
-  const csvCredit = src => src?.credit?.line || "";
+  // What to cite: the source's own credit line, else its organization and survey title.
+  const csvCredit = src => src?.credit?.line || [src?.organization, src?.title].filter(Boolean).join(", ");
+  // A member's position in files: Yea, Nay, Present, Not voting (the pages say "didn't vote" in sentences).
+  const CSV_POS = { yea: "Yea", nay: "Nay", present: "Present", not_voting: "Not voting" };
+  const csvPos = p => CSV_POS[p] || p;
   // Common vote columns.
   const VOTE_COLS = [
     ["vote_id", v => v.roll_call_id], ["chamber", v => chamberName(v.chamber)], ["date", v => v.date],
@@ -310,7 +334,7 @@
     ["page", ({ q }) => new URL(detailHref(q), location.href).href]];
 
   window.CC = { API: "/api", el, date, pct, plural, chamberName, POS, slug, myMembers, forgetMembers,
-                csvButton, saveCsv, fetchAll, partyCols, questionRows, QUESTION_COLS, csvFigure, csvFigureNote, csvCredit, VOTE_COLS, CSV_MAX,
+                csvButton, saveCsv, fetchAll, partyCols, csvPos, pageSize, pageSizeControl, questionRows, QUESTION_COLS, csvFigure, csvFigureNote, csvCredit, VOTE_COLS, CSV_MAX,
                 yourMembersLine, recentNote, spreadLine, voteSummary, questionCard, groupQuestions, questionGroupCard, detailHref,
                 partiesHidden, ordinal, memberHref, partySplit, whoVoted, voteCard, KIND, creditLink, creditNote, creditsOf };
 })();

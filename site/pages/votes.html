@@ -69,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
   const $ = id => document.getElementById(id);
   const form = $("filters"), out = $("out");
   const FIELDS = ["q", "chamber", "congress", "kind", "outcome", "topic", "sort"];
-  const PAGE = 25;
+  let PAGE = window.CC.pageSize(25);
   const params = new URLSearchParams(location.search);
 
   // Fill the form from the address, so a filtered list can be bookmarked or shared.
@@ -146,7 +146,8 @@ addEventListener("DOMContentLoaded", () => {
           ["topic", v => v.policy_area], ["subjects", v => v.subjects], ...partyCols(rows),
           ["survey_questions", v => (v.surveyed || []).map(s => `${s.question} (${s.survey}${s.match === "related" ? ", related" : ""})`)]] };
       }),
-      el("span", { class: "meta" }, `Every matching vote (up to ${CSV_MAX.toLocaleString()}), not only those shown.`));
+      el("span", { class: "meta" }, `Every matching vote (up to ${CSV_MAX.toLocaleString()}), not only those shown.`),
+      window.CC.pageSizeControl(PAGE, n => { PAGE = n; run(); }));
   }
 
   function showMine() {

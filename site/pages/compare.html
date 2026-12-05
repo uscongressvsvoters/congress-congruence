@@ -64,13 +64,13 @@ main_class: compare-page
 <script>
 addEventListener("DOMContentLoaded", () => {
   const { API, el, date, pct, plural, chamberName, POS, ordinal, memberHref, partiesHidden, whoVoted, creditLink, creditNote, creditsOf,
-          csvButton, fetchAll, VOTE_COLS, CSV_MAX } = window.CC;
+          csvButton, fetchAll, VOTE_COLS, CSV_MAX, csvPos } = window.CC;
   const $ = id => document.getElementById(id);
   const out = $("out");
   const params = new URLSearchParams(location.search);
   const chosen = { a: params.get("a"), b: params.get("b") };
   const BIO = /^[A-Z]\d{6}$/;
-  const PAGE = 25;
+  let PAGE = window.CC.pageSize(25);
 
   async function get(path) {
     const res = await fetch(API + path);
@@ -228,11 +228,12 @@ addEventListener("DOMContentLoaded", () => {
     button();
     const csv = el("div", { class: "csv-row" }, csvButton(async () => ({
       name: `split-votes-${a.bioguide_id}-${b.bioguide_id}`,
-      cols: [...VOTE_COLS, [a.name, v => POS[v.position_a] || v.position_a], [b.name, v => POS[v.position_b] || v.position_b]],
+      cols: [...VOTE_COLS, [a.name, v => csvPos(v.position_a)], [b.name, v => csvPos(v.position_b)]],
       rows: await fetchAll((offset, limit) => `${API}/v1/compare?a=${a.bioguide_id}&b=${b.bioguide_id}&limit=${limit}&offset=${offset}`, "splits"),
     })), el("span", { class: "meta" }, `Every vote where they split (up to ${CSV_MAX.toLocaleString()}).`));
     sec.append(el("details", { class: "more" }, el("summary", {}, `Show the ${plural(t.splits_total, "vote", "votes")} where they split, newest first`),
       csv, list, more));
+    csv.append(window.CC.pageSizeControl(PAGE, n => { PAGE = n; render(); }));
     return sec;
   }
 
@@ -255,6 +256,7 @@ addEventListener("DOMContentLoaded", () => {
     const items = [...(oa?.items || []).map(i => ["a", i]), ...(ob?.items || []).map(i => ["b", i])];
     if (!items.length) { sec.append(el("p", { class: "empty" }, "Neither member voted on a bill a survey asked about.")); return sec; }
     const orgOf = new Map([...(oa?.surveys || []), ...(ob?.surveys || [])].map(s => [s.name, s.organization]));
+    const orgTitle = new Map([...(oa?.surveys || []), ...(ob?.surveys || [])].map(s => [s.name, s.title]));
     const rows = new Map();
     for (const [side, i] of items) {
       const key = `${i.survey}|${i.item}|${i.vote.roll_call_id}`;
@@ -297,7 +299,7 @@ addEventListener("DOMContentLoaded", () => {
     const side = (i, k) => {
       if (!i) return "";
       const fig = v => i.area_table === false ? "" : v;
-      return { position: POS[i.position] || i.position, area: i.constituents.area_label, support_pct: fig(i.constituents.support_pct),
+      return { position: window.CC.csvPos(i.position), area: i.constituents.area_label, support_pct: fig(i.constituents.support_pct),
                low_pct: i.kind === "ballot" ? "" : fig(i.constituents.range_pct[0]), high_pct: i.kind === "ballot" ? "" : fig(i.constituents.range_pct[1]),
                compared: i.match === "related" ? "related vote, not counted" : VERDICT[i.agreement] || i.agreement }[k];
     };
@@ -307,7 +309,7 @@ addEventListener("DOMContentLoaded", () => {
       ...[["a", a], ["b", b]].flatMap(([k, m]) => ["position", "area", "support_pct", "low_pct", "high_pct", "compared"]
         .map(f => [`${m.name} ${f}`, r => side(r[k], f)])),
       ["figures_note", r => (r.a || r.b).area_table === false ? "Not in downloads at the source's request; shown on the site" : ""],
-      ["credit", r => (r.a || r.b).credit?.line || ""]];
+      ["credit", r => (r.a || r.b).credit?.line || [r.org, orgTitle.get((r.a || r.b).survey)].filter(Boolean).join(", ")]];
     sec.append(el("div", { class: "csv-row" }, csvButton(async () =>
       ({ name: `surveyed-${a.bioguide_id}-${b.bioguide_id}`, cols: csvCols, rows: [...rows.values()] })),
       el("span", { class: "meta" }, "Every row, from every source.")));

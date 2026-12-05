@@ -158,7 +158,8 @@ builds this site is [public]({{source_url}}).
 Yes. Every list on the site has a **Download CSV** button that saves what the list shows as a
 spreadsheet file: votes, how each member voted, survey questions, a member's record, state tables, the
 compare page, By the numbers and the historical record. Where a list is longer than the page shows (all
-votes, search results, a member's record), the file has every matching row, up to a few thousand. The file
+votes, search results, a member's record), the file has every matching row, up to a few thousand, not only
+the 10, 25, 50 or 100 you chose to see at a time. The file
 is made in your browser; nothing is sent or recorded.
 
 Two sources' figures aren't in the files: the Yale Climate Opinion Maps and AP VoteCast allow their

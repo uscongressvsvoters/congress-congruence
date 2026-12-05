@@ -64,7 +64,7 @@ main_class: surveyed-page
 <script>
 addEventListener("DOMContentLoaded", () => {
   const { API, el, date, pct, plural, chamberName, POS, myMembers, csvButton, questionRows, QUESTION_COLS,
-          csvFigure, csvFigureNote, csvCredit, partiesHidden } = window.CC;
+          csvFigure, csvFigureNote, csvCredit, csvPos, partiesHidden } = window.CC;
   const view = document.getElementById("view");
   const params = new URLSearchParams(location.search);
   const survey = params.get("survey"), item = params.get("item");
@@ -293,11 +293,12 @@ addEventListener("DOMContentLoaded", () => {
     }
     const count = el("p", { class: "count-note" });
     // The members shown (after the filter and search), in the order shown.
-    const csvCols = [["survey", () => q.survey], ["item", () => q.item], ["question", () => q.question],
+    const csvCols = [["source", () => q.source.organization], ["survey", () => q.survey], ["item", () => q.item],
+      ["question", () => q.question], ["fielded", () => q.source.fielded], ["asked", () => q.source.asked],
       ["vote_id", () => v.roll_call_id], ["vote_date", () => v.date], ["match", () => v.match],
       ["support_side", () => v.support_side], ["member", m => m.name], ["bioguide_id", m => m.bioguide_id],
       ["state", m => m.state], ["seat", m => m.seat], ...(partiesHidden() ? [] : [["party", m => m.party]]),
-      ["position", m => POS[m.position] || m.position],
+      ["position", m => csvPos(m.position)],
       [ballot ? "yes_pct" : "support_pct", m => csvFigure(q.source, m.area?.support_pct)],
       ...(ballot ? [["measure", m => m.area?.area_note]]
                  : [["low_pct", m => csvFigure(q.source, m.area?.low_pct)], ["high_pct", m => csvFigure(q.source, m.area?.high_pct)],

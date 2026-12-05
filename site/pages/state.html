@@ -48,7 +48,7 @@ main_class: state-page
 <script>
 addEventListener("DOMContentLoaded", () => {
   const { API, el, date, pct, plural, POS, memberHref, partiesHidden, detailHref, creditLink, creditNote,
-          csvButton, csvFigure, csvFigureNote, csvCredit } = window.CC;
+          csvButton, csvFigure, csvFigureNote, csvCredit, csvPos } = window.CC;
   const view = document.getElementById("view");
   const STATES = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",
     DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",
@@ -147,14 +147,14 @@ addEventListener("DOMContentLoaded", () => {
       // One survey's questions for this state, with how the senators voted. Sources whose figures
       // can't be downloaded (Yale, AP VoteCast) keep their rows, without the figures.
       const opinionCsv = qs => {
-        const cols = [["survey", o => o.survey], ["item", o => o.item], ["question", o => o.question], ["state", () => code],
+        const cols = [["source", o => o.source.organization], ["survey", o => o.survey], ["item", o => o.item], ["question", o => o.question], ["state", () => code],
           ["asked", o => o.source.asked], [qs[0].kind === "ballot" ? "yes_pct" : "support_pct", o => csvFigure(o.source, o.support_pct)],
           ["low_pct", o => o.kind === "ballot" ? "" : csvFigure(o.source, o.range_pct[0])],
           ["high_pct", o => o.kind === "ballot" ? "" : csvFigure(o.source, o.range_pct[1])],
           ["majority", o => csvFigure(o.source, MAJ[o.majority] || o.majority)],
           ["respondents", o => csvFigure(o.source, o.respondents || "")],
           ["senate_vote_date", o => o.senate_votes[0]?.date], ["senate_vote_id", o => o.senate_votes[0]?.roll_call_id],
-          ["senators", o => o.senate_votes.map(s => `${s.name}: ${POS[s.position] || s.position}${s.match === "related" ? " (related, not counted)" : ""}`)],
+          ["senators", o => o.senate_votes.map(s => `${s.name}: ${csvPos(s.position)}${s.match === "related" ? " (related, not counted)" : ""}`)],
           ["figures_note", o => csvFigureNote(o.source)], ["credit", o => csvCredit(o.source)]];
         return el("div", { class: "csv-row" }, csvButton(async () => ({ name: `${code}-${qs[0].survey}`, cols, rows: qs })));
       };

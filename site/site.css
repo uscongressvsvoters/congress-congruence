@@ -267,4 +267,6 @@ a.tag { white-space: normal; max-width: 100%; margin: 2px 4px 2px 0; border-radi
 .csv-button:disabled { opacity: 0.6; cursor: default; }
 .csv-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 6px 0 10px; }
 .csv-row .meta { font-size: 0.8rem; }
+.page-size { font-size: 0.8rem; color: var(--ink-soft); margin-left: auto; }
+.page-size select { font: inherit; font-size: 0.8rem; margin: 0 4px; }
 

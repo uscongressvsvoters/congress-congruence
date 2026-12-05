@@ -197,6 +197,8 @@
       border-radius: 999px; padding: 3px 12px; cursor: pointer; }
     button.csv:hover { border-color: var(--mark); }
     button.csv:disabled { opacity: 0.6; cursor: default; }
+    .page-size { margin-left: auto; }
+    .page-size select { font: inherit; font-size: 0.8rem; margin: 0 4px; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 3px; }
 
     .source { margin: 16px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
@@ -384,6 +386,7 @@
     return b;
   }
   const VOTES_CSV_MAX = 20000;
+  const PAGE_KEY = "cc-page-size", PAGE_SIZES = [10, 25, 50, 100];     // shared with the site's cards.js
 
   // "Sep 15, 2026 · H.Con.Res. 93: Directing the President… · Voted Nay"
   function voteSummary(v) {
@@ -471,7 +474,14 @@
     attributeChangedCallback(_name, oldV, newV) { if (this.isConnected && oldV !== newV) this.load(); }
 
     get apiBase() { return (this.getAttribute("api-base") || "/api").replace(/\/$/, ""); }
-    get listSize() { return Math.min(100, Math.max(1, parseInt(this.getAttribute("votes") || "10", 10) || 10)); }
+    // How many votes to list at a time: the embedding page's votes="" if set, else the reader's
+    // choice on this site (cards.js pageSize, kept in this browser), else 10.
+    get listSize() {
+      let chosen = null;
+      try { chosen = parseInt(localStorage.getItem(PAGE_KEY), 10); } catch { /* none */ }
+      const n = this.getAttribute("votes") || (PAGE_SIZES.includes(chosen) ? chosen : 10);
+      return Math.min(100, Math.max(1, parseInt(n, 10) || 10));
+    }
 
     async get(path) {
       const res = await fetch(this.apiBase + path, { headers: { Accept: "application/json" } });
@@ -719,7 +729,19 @@
           this.opinion?.items?.length
             ? "Votes marked \u201cSurveyed\u201d also appear in the comparison above; on the rest, constituents weren\u2019t asked."
             : "Constituents\u2019 views aren\u2019t available for these votes."));
-        parts.push(this.votesCsv());
+        const votesBar = this.votesCsv();
+        if (!this.getAttribute("votes")) {
+          const sel = h("select", { "aria-label": "How many votes to show at a time" },
+            PAGE_SIZES.map(n => { const o = h("option", { value: n }, String(n)); if (n === this.listSize) o.selected = true; return o; }));
+          sel.addEventListener("change", () => {
+            try { localStorage.setItem(PAGE_KEY, sel.value); } catch { /* applies now only */ }
+            this.showing = Math.min(votes.length, Math.max(this.showing, this.listSize));
+            this.render();
+            this.root.querySelector(".page-size select")?.focus();
+          });
+          votesBar.append(h("label", { class: "page-size" }, "Show ", sel, " at a time"));
+        }
+        parts.push(votesBar);
         parts.push(h("ol", { class: "votes" }, votes.slice(0, this.showing).map(v => this.voteRow(v))));
         if (this.showing < votes.length) {
           const btn = h("button", { class: "more", type: "button" }, "Show more votes");
@@ -988,7 +1010,9 @@
           ["member", () => m.name], ["bioguide_id", () => m.bioguide_id], ["source", i => orgOfItem(i)], ["survey", i => i.survey],
           ["item", i => i.item], ["question", i => i.question], ["asked", i => i.asked], ["vote_id", i => i.vote.roll_call_id],
           ["vote_date", i => i.vote.date], ["congress", i => i.vote.congress], ["vote_question", i => i.vote.question],
-          ["result", i => i.vote.result], ["position", i => i.position], ["support_side", i => i.support_side], ["match", i => i.match],
+          ["result", i => i.vote.result],
+          ["position", i => ({ yea: "Yea", nay: "Nay", present: "Present", not_voting: "Not voting" })[i.position] || i.position],
+          ["support_side", i => i.support_side], ["match", i => i.match],
           ["area", i => i.constituents.area_label], [ "support_pct", i => fig(i, i.constituents.support_pct)],
           ["low_pct", i => i.kind === "ballot" ? "" : fig(i, i.constituents.range_pct[0])],
           ["high_pct", i => i.kind === "ballot" ? "" : fig(i, i.constituents.range_pct[1])],
@@ -996,7 +1020,8 @@
           ["compared", i => i.match === "related" ? "Related vote, not counted" : VERD[i.agreement] || i.agreement],
           ...(partiesHidden() ? [] : [["party", i => i.party?.name], ["party_majority_sided_with", i => i.party?.sided_with || ""]]),
           ["note", i => i.note],
-          ["figures_note", i => i.area_table === false ? NOTE : ""], ["credit", i => i.credit?.line || ""],
+          ["figures_note", i => i.area_table === false ? NOTE : ""],
+          ["credit", i => i.credit?.line || [orgOfItem(i), surveys.get(i.survey)?.title].filter(Boolean).join(", ")],
           ["official_record", i => i.vote.official_url]] })), "Every comparison, from every source.");
 
       return h("section", { class: "opinion" },

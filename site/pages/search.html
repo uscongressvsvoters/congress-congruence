@@ -128,7 +128,8 @@ addEventListener("DOMContentLoaded", () => {
 
   // "Show more": fetches the next page of one list and adds it above the button.
   // add(button-box, items) puts the new items on the page.
-  const PAGE = 40, MEMBERS_SHOWN = 20;
+  let PAGE = window.CC.pageSize(40);
+  const MEMBERS_SHOWN = 20;
   function moreButton(part, shown, total, label, add) {
     if (total <= shown) return null;
     const note = el("span", { class: "meta" });
@@ -275,7 +276,8 @@ addEventListener("DOMContentLoaded", () => {
                       ["questions", "Survey questions", r.questions_total || 0, questionsGroup(r.questions, r.questions_total)],
                       ["votes", "Votes", r.votes_total || 0, votesGroup(r.votes, r.votes_total)]].filter(g => g[3]);
       const parts = groups.map(g => g[3]);
-      out.replaceChildren(...(parts.length ? [showOnly(groups), ...parts] : [el("p", { class: "empty" },
+      const size = el("div", { class: "csv-row" }, window.CC.pageSizeControl(PAGE, n => { PAGE = n; run(); }));
+      out.replaceChildren(...(parts.length ? [showOnly(groups), size, ...parts] : [el("p", { class: "empty" },
         `Nothing matches “${query}”. Try fewer words, a word ending with *, or a member's last name.`)]));
       document.title = `${query} · Search · US Congress vs Voters`;
     } catch (e) {
