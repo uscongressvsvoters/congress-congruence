@@ -139,7 +139,8 @@
   }
 
   // Contact page feedback form. contact.html?member=C001098&name=Ted%20Cruz&from=<page> pre-fills
-  // what it's about (the member panel's "Report an error" link does this).
+  // what it's about (the member panel's "Report an error" link does this); kind=data&rows=<n>&from=<page>
+  // starts a request for a larger download than the buttons give (cards.js csvPair).
   const form = $("feedback-form");
   if (form) {
     form.hidden = false;
@@ -147,7 +148,16 @@
     const p = new URLSearchParams(location.search);
     const context = { member: p.get("member") || "", member_name: p.get("name") || "",
                       page: p.get("from") || document.referrer || "" };
-    if (context.member) {
+    if (p.get("kind") === "data") {
+      const rows = parseInt(p.get("rows"), 10);
+      form.kind.value = "data";
+      const about = $("feedback-about");
+      about.textContent = "About: a larger download. The link to the list you were on, with its filters, is sent with your message.";
+      about.hidden = false;
+      if (!form.message.value) form.message.value =
+        `I'd like ${rows > 0 ? `all ${rows.toLocaleString()} rows` : "every row"} of this list as a CSV file.\n\n` +
+        (context.page ? `The list: ${context.page}\n\n` : "") + "What I'll use it for (optional): ";
+    } else if (context.member) {
       form.kind.value = "error";
       const about = $("feedback-about");
       about.textContent = `About: ${context.member_name || context.member}` +

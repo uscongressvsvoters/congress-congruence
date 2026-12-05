@@ -785,7 +785,13 @@
       }, total > VOTES_CSV_MAX ? `Download the newest ${VOTES_CSV_MAX.toLocaleString()} of ${total.toLocaleString()} (CSV)`
                                : `Download all ${total.toLocaleString()} (CSV)`);
       allBtn.hidden = total <= shown.length;
-      return h("div", { class: "csv-row" }, shownBtn, allBtn);
+      // Over the cap: why, and a request form with this page's address filled in (as on the site's lists).
+      const base = this.getAttribute("site-base") || SCRIPT_BASE;
+      const over = total > VOTES_CSV_MAX ? h("span", {},
+        h("a", { href: `${base}faq.html#download-limit` }, `Why only ${VOTES_CSV_MAX.toLocaleString()}?`), " · ",
+        h("a", { href: `${base}contact.html?${new URLSearchParams({ kind: "data", rows: total, from: location.href })}#feedback` },
+          `Ask for all ${total.toLocaleString()}`)) : null;
+      return h("div", { class: "csv-row" }, shownBtn, allBtn, over);
     }
 
     goToSection(id) {

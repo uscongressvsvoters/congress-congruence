@@ -36,6 +36,15 @@ def test_a_good_message_is_emailed_to_the_inbox():
     assert "203.0.113.5" not in msg.as_string()                       # the sender's address isn't passed on
 
 
+def test_a_data_request_keeps_the_whole_list_address():
+    page = "https://uscongressvsvoters.org/votes.html?chamber=house&congress=118&kind=passage&q=" + "farm+" * 60
+    (msg,) = sent_messages({**GOOD, "kind": "data", "member": "", "member_name": "", "page": page,
+                            "message": "I'd like all 52,268 rows of this list as a CSV file."})
+    assert msg["Subject"] == "[Site feedback] Data request"
+    body = msg.get_content()
+    assert "Type: Data request" in body and page in body                # filters intact, even past 300 characters
+
+
 def test_reply_address_becomes_reply_to_and_gets_a_copy():
     msg, copy = sent_messages({**GOOD, "reply_to": "pat@example.com"})
     assert msg["Reply-To"] == "pat@example.com"

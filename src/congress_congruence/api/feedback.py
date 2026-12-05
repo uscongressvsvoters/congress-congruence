@@ -41,7 +41,8 @@ from datetime import datetime, timezone
 from email.message import EmailMessage
 from email.utils import formataddr
 
-KINDS = {"error": "Error report", "question": "Question", "suggestion": "Suggestion", "other": "Message"}
+KINDS = {"error": "Error report", "question": "Question", "suggestion": "Suggestion",
+         "data": "Data request", "other": "Message"}
 MIN_SECONDS_OPEN = 3
 PER_HOUR = 5
 GLOBAL_PER_HOUR = 60
@@ -124,7 +125,8 @@ def check(data: dict) -> dict:
     reply_to = (data.get("reply_to") or "").strip()
     if reply_to and not EMAIL_RE.match(reply_to):
         raise Rejected(400, "That email address doesn't look right. Leave it blank to stay anonymous.")
-    page = one_line(data.get("page") or "", 300)
+    # The page the visitor came from, with its filters (a data request needs them to rebuild the list).
+    page = one_line(data.get("page") or "", 1000)
     member = (data.get("member") or "").strip().upper()
     member = member if BIOGUIDE_RE.match(member) else ""
     member_name = one_line(data.get("member_name") or "", 100) if member else ""

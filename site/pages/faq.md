@@ -167,3 +167,19 @@ Two sources' figures aren't in the files: the Yale Climate Opinion Maps and AP V
 figures to be shown on this site but not offered for download. Their rows are still included (the
 question, the vote and how members voted), with a note where the figures would be. Each file names its
 sources and their credit lines; please cite them, and this site, if you use it.
+
+## Why can I download only 5,000 rows at a time? {#download-limit}
+
+The limit is 5,000 rows a file (20,000 for one member's own votes). Each file is made in your browser,
+which asks this site's server for the rows a hundred or so at a time. Five
+thousand rows take a few seconds; the whole record (over 100,000 votes since 1789, and millions of
+individual members' votes) would take many minutes, slow the site for everyone else, and make files too
+big for most spreadsheets. This is a volunteer project on one small server, so we keep each download
+modest.
+
+To get more, narrow the list first (for example to one Congress, one chamber or one type of vote) and
+download each part. Or ask us: the **Ask for all** link beside the download button opens the
+[contact form](contact.html#data-request) with the list's page and filters filled in, and we'll make the
+file by hand. For every member's vote on every roll call since 1789, [Voteview](https://voteview.com/data)
+publishes the complete data.
+

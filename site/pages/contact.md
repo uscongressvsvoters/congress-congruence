@@ -16,6 +16,7 @@ one of the addresses below. We read everything.</p>
       <option value="error">Something looks wrong</option>
       <option value="question">A question</option>
       <option value="suggestion">A suggestion</option>
+      <option value="data">A larger download (more rows than the button gives)</option>
       <option value="other">Something else</option>
     </select>
   </label>
@@ -48,6 +49,13 @@ one of the addresses below. We read everything.</p>
 
 If a vote, a survey figure or a member's details look wrong, please tell us which page, which member
 or vote, and what you expected to see. Corrections are made as quickly as we can confirm them.
+
+## Ask for a larger download {#data-request}
+
+The download buttons give up to 5,000 rows at a time ([why](faq.html#download-limit)). For more, use
+the **Ask for all** link beside the button: it opens the form above with the page and its filters filled
+in. Add anything else that would help (for example, which columns you need), and your email so we can
+send the file. Larger files are made by hand, so it may take a few days.
 
 ## Suggest a survey source {#suggest-a-source}
 

@@ -288,8 +288,14 @@
   function csvPair(opts) {
     const shownBtn = csvButton(async () => { const rows = opts.shown(); return { name: opts.name, rows, cols: opts.cols(rows) }; });
     const allBtn = csvButton(async () => { const rows = await opts.all(); return { name: `${opts.name}-all`, rows, cols: opts.cols(rows) }; });
-    const box = el("div", { class: "csv-row" }, shownBtn, allBtn);
+    // Over the cap: why, and a request form with this list's address (and so its filters) filled in.
+    const over = el("span", { class: "meta csv-over" }, el("a", { href: "faq.html#download-limit" }, `Why only ${CSV_MAX.toLocaleString()}?`),
+      " · ", el("a", { class: "ask" }, "Ask for all"));
+    const box = el("div", { class: "csv-row" }, shownBtn, allBtn, over);
     box.update = (shown, total) => {
+      over.hidden = total <= CSV_MAX || total <= shown;
+      over.querySelector(".ask").href = `contact.html?${new URLSearchParams({ kind: "data", rows: total, from: location.href })}#feedback`;
+      over.querySelector(".ask").textContent = `Ask for all ${total.toLocaleString()}`;
       shownBtn.textContent = `Download the ${shown.toLocaleString()} shown (CSV)`;
       allBtn.hidden = total <= shown;
       allBtn.textContent = total > CSV_MAX
