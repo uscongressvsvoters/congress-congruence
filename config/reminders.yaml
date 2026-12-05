@@ -21,11 +21,10 @@ items:
     details: |
       The permission request went to info@apnorc.org on November 10, 2026. A follow-up went on
       December 4, 2026 from contact@uscongressvsvoters.org to info@apnorc.org, copying Jennifer Benz,
-      AP-NORC director (benz-jennifer@norc.org): new repository address, the Yale credits as an
-      example, and the three questions again. If there's still no reply by this date, consider a short
-      note to Jennifer Benz directly, or leave VoteCast on hold (the site doesn't depend on it).
-      When they answer, ask Claude to record their terms in docs/DATA_SOURCES.md before any VoteCast
-      file is used. Set done: true here once you have an answer.
+      AP-NORC director (benz-jenny@norc.org): new repository address, the Yale credits as an
+      example, and the three questions again. Answered Dec 5, 2026: permission given
+      (docs/DATA_SOURCES.md, section 8).
+    done: true
 
   - id: yale-follow-up
     title: Follow up with Yale if there's no reply about the Climate Opinion Maps

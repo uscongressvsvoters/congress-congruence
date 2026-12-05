@@ -47,7 +47,7 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
 16. **Historical votes:** 1973 onward load into the main site; 1789-1972 may get a separate historical
     section.
 17. **AP VoteCast is on hold:** permission was requested (Nov 2026) because its terms bar AI tools from
-    processing the data.
+    processing the data. (Superseded by decision 24: permission given Dec 5, 2026.)
 18. **Members' stock trading** overlaid on votes is a possible addition, not core.
 
 ## 19 November 2026
@@ -96,3 +96,10 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
     show, so it's a view of the record, within decision 4. The "Voting trends over time" idea's
     chamber-wide part (how often each chamber's votes split along party lines) is aggregate analysis and
     was dropped. Maintainer's choice, Dec 4, 2026.
+
+## 5 December 2026
+
+24. **AP VoteCast is no longer on hold** (replaces decision 17). AP-NORC (Jennifer Benz, Dec 5, 2026)
+    confirmed the use described in the Nov 10 request, including AI-assisted preparation, is covered by
+    their terms, with their attribution. Starting with the 2024 file; earlier years only after asking.
+    Every survey-to-vote match is approved by the maintainer before it goes live.

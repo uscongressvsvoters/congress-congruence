@@ -423,16 +423,20 @@ about a **specific proposal Congress voted on**, has **enough people in each sta
 what that area wanted, comes from an **independent** organization, and **publishes its data** so anyone
 can check it. This list is updated as things change; last reviewed November 16, 2026.
 
-### Waiting for permission
+### Permission given, being added
 
-- **AP VoteCast** (AP-NORC Center for Public Affairs Research): a survey of over 100,000 voters at each
-  federal election, with results for every state and questions on major issues, some about specific
-  proposals.
-  Its terms allow non-commercial use but need clarifying for a site like this one, so we asked AP-NORC
-  for written permission on November 10, 2026, and won't use the data until they reply.
+- **AP VoteCast** (AP-NORC Center for Public Affairs Research): a survey of about 140,000 voters at the
+  2024 general election, with results for every state and questions on major issues, some about
+  specific proposals Congress has voted on. AP-NORC confirmed on December 5, 2026 that this site's use
+  is covered by their terms. Each question is added once its match to a vote has been checked, with
+  the credit: AP VoteCast conducted by NORC at the University of Chicago. 2024 General Election.
+  [apnorc.org](https://apnorc.org/projects/ap-votecast-2024-general-election/)
 
 ### Being looked into
 
+- **NORC Civic Health & Elections Project** (NORC at the University of Chicago): a survey of registered
+  voters in all 50 states the week before the 2026 midterm election, with a public dataset. We're
+  checking whether any of its questions ask about proposals Congress has voted on.
 - **Other statewide university polls** (for example Marist, Quinnipiac, Siena and Marquette Law
   School): these publish detailed results and occasionally ask about a specific bill. Each covers one
   state at a time and asks such questions only now and then, so they're added one question at a time,

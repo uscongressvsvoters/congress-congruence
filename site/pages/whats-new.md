@@ -8,11 +8,17 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated December 4, 2026.*
+*Last updated December 5, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
+
+**December 5, 2026**
+
+- **AP VoteCast: permission given.** AP-NORC confirmed this site may use its 2024 VoteCast survey of
+  about 140,000 voters. Its questions about proposals Congress voted on will be shown beside each
+  state's senators once each match is checked ([Sources](sources.html#not-used)).
 
 **December 4, 2026**
 
