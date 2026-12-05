@@ -112,3 +112,6 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
     figures** (support, range, sample size, majority, member tallies and spreads), with a note, because
     their permissions don't cover downloads (decision 22; docs/DATA_SOURCES.md, section 8). Formula-like
     cells are prefixed with ' so spreadsheets don't run them. Maintainer's choice, Dec 5, 2026.
+    A one-click download of every vote since 1789 (or every member's position on every vote) was
+    considered and declined: the volume isn't worth it while nobody has asked. A request for the full
+    archive is handled as a one-off report by the maintainer. Dec 5, 2026.
