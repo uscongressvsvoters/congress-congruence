@@ -80,8 +80,8 @@ See `docs/SITE_PLAN.md`: header, footer and reference pages, leading with the vo
 
 ## Next candidates (agreed order)
 1. Done: state ballot-measure results, 2024 (docs/DATA_SOURCES.md 5a). Add 2026 once states certify.
-2. Done: Nationscape 2019-2021 loaded Nov 10 (18 items, 20 votes; docs/DATA_SOURCES.md 5b). AP VoteCast: permission requested Nov 10, 2026; on hold until AP-NORC replies
-   (its terms bar AI tools from processing the data).
+2. Done: Nationscape 2019-2021 loaded Nov 10 (18 items, 20 votes; docs/DATA_SOURCES.md 5b). AP VoteCast: permission given Dec 5, 2026 (DECISIONS 24);
+   2024 file being added, matches awaiting the maintainer's approval.
 Also open: NOTIFY_URL;
 an "About this data" page; separate production server; stock-trading overlay.
 Earlier Congresses: built (ingest/backfill.py, seat history on the panel); load with the deploy steps.

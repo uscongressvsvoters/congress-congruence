@@ -617,14 +617,16 @@ the Census. For the others, Sources says how they found people and links to thei
   tool if so), and what credit line to use. Followed up Dec 4, 2026.
   - **Permission given Dec 5, 2026** by Jennifer Benz, Director, AP-NORC Center (benz-jenny@norc.org),
     replying to that email: "Yes, your use case is covered by our Terms. We have no concerns. You can
-    use the public use data file for this purpose." Read as covering the use described, including
-    preparing the data with an AI coding assistant; the thank-you reply asks her to say if not.
+    use the public use data file for this purpose." The maintainer reads this as covering everything
+    the Nov 10 request described, including preparing the data with an AI coding assistant (clause
+    4C) and the public use files of other election years under the same use. Settled: don't ask
+    AP-NORC to confirm again.
   - **Attribution, as she gave it** (2024 file): "AP VoteCast conducted by NORC at the University of
     Chicago. 2024 General Election." linked to
     https://apnorc.org/projects/ap-votecast-2024-general-election/ . Shown wherever its figures are.
   - **Scope:** the 2024 General Election public use file (139,938 registered voters, all 50 states;
-    https://apnorc.org/wp-content/uploads/2025/03/AP_VOTECAST_2024_GENERAL.zip). The 2018, 2020 and
-    2022 files are asked about in the thank-you reply before any is used. As proposed: questions about
+    https://apnorc.org/wp-content/uploads/2025/03/AP_VOTECAST_2024_GENERAL.zip) first. The 2018, 2020
+    and 2022 files may follow under the same use, each credited with its own year. As proposed: questions about
     specific proposals Congress voted on, state estimates beside each state's senators, shown on their
     own and never combined, the data files not redistributed. Every match approved by the maintainer.
 - **NORC Civic Health & Elections Project (2026 midterm).** Offered in the same reply. 50-state survey

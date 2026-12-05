@@ -101,5 +101,6 @@ in `DATA_SOURCES.md`; current status is in `../PROJECT_NOTES.md`.
 
 24. **AP VoteCast is no longer on hold** (replaces decision 17). AP-NORC (Jennifer Benz, Dec 5, 2026)
     confirmed the use described in the Nov 10 request, including AI-assisted preparation, is covered by
-    their terms, with their attribution. Starting with the 2024 file; earlier years only after asking.
+    their terms, with their attribution. The maintainer takes the reply as settling the AI question and
+    earlier years too, and won't ask again. Starting with the 2024 file; 2018-2022 may follow.
     Every survey-to-vote match is approved by the maintainer before it goes live.
