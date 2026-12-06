@@ -125,6 +125,9 @@ def check(data: dict) -> dict:
     reply_to = (data.get("reply_to") or "").strip()
     if reply_to and not EMAIL_RE.match(reply_to):
         raise Rejected(400, "That email address doesn't look right. Leave it blank to stay anonymous.")
+    if kind == "data" and not reply_to:
+        # A larger download is sent back by email, so the request needs an address to send it to.
+        raise Rejected(400, "Please give your email, so we can send you the file.")
     # The page the visitor came from, with its filters (a data request needs them to rebuild the list).
     page = one_line(data.get("page") or "", 1000)
     member = (data.get("member") or "").strip().upper()

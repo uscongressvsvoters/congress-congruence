@@ -164,11 +164,23 @@
         (context.page ? ` (sent with a link to the page you were on)` : "");
       about.hidden = false;
     }
+    // A larger download is sent back by email, so for that one the address is required.
+    const need = $("reply-need");
+    const syncReply = () => {
+      const data = form.kind.value === "data";
+      form.reply_to.required = data;
+      need.textContent = data ? "(needed, so we can send you the file)" : "(optional)";
+    };
+    form.kind.addEventListener("change", syncReply);
+    syncReply();
     const status = form.querySelector(".form-status"), button = form.querySelector("button");
     form.addEventListener("submit", async e => {
       e.preventDefault();
       status.className = "form-status";
       if (form.message.value.trim().length < 5) { status.textContent = "Please write a little more."; status.classList.add("bad"); form.message.focus(); return; }
+      if (form.kind.value === "data" && !form.reply_to.value.trim()) {
+        status.textContent = "Please give your email, so we can send you the file."; status.classList.add("bad"); form.reply_to.focus(); return;
+      }
       button.disabled = true; status.textContent = "Sending…";
       try {
         const res = await fetch(`${API}/v1/feedback`, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -177,7 +189,7 @@
         const out = await res.json().catch(() => ({}));
         if (!res.ok || !out.ok) throw new Error(out.message || "Your message couldn't be sent just now. Please use email instead.");
         const replying = form.reply_to.value.trim();
-        form.reset();
+        form.reset(); syncReply();
         status.textContent = "Thank you. Your message was sent to our inbox." +
           (out.copy_sent === true ? ` A copy is on its way to ${replying}; reply to it if you'd like to add anything. ` +
              "If it isn't in your inbox in a few minutes, check your spam or junk folder."

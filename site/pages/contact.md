@@ -23,7 +23,7 @@ one of the addresses below. We read everything.</p>
   <label>Your message
     <textarea name="message" rows="6" maxlength="4000" required></textarea>
   </label>
-  <label>Your email, if you'd like a reply and a copy <span class="optional">(optional)</span>
+  <label>Your email, if you'd like a reply and a copy <span class="optional" id="reply-need">(optional)</span>
     <input name="reply_to" type="email" autocomplete="email" maxlength="254">
   </label>
   <p class="note">If you give your email, we'll send you a copy of your message; reply to it to add
@@ -54,8 +54,8 @@ or vote, and what you expected to see. Corrections are made as quickly as we can
 
 The download buttons give up to 5,000 rows at a time ([why](faq.html#download-limit)). For more, use
 the **Ask for all** link beside the button: it opens the form above with the page and its filters filled
-in. Add anything else that would help (for example, which columns you need), and your email so we can
-send the file. Larger files are made by hand, so it may take a few days.
+in. Add anything else that would help (for example, which columns you need). Your email is needed for
+this one, so we can send you the file. Larger files are made by hand, so it may take a few days.
 
 ## Suggest a survey source {#suggest-a-source}
 

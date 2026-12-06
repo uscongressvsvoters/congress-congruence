@@ -38,8 +38,8 @@ def test_a_good_message_is_emailed_to_the_inbox():
 
 def test_a_data_request_keeps_the_whole_list_address():
     page = "https://uscongressvsvoters.org/votes.html?chamber=house&congress=118&kind=passage&q=" + "farm+" * 60
-    (msg,) = sent_messages({**GOOD, "kind": "data", "member": "", "member_name": "", "page": page,
-                            "message": "I'd like all 52,268 rows of this list as a CSV file."})
+    msg, _copy = sent_messages({**GOOD, "kind": "data", "member": "", "member_name": "", "page": page,
+                                "reply_to": "pat@example.com", "message": "I'd like all 52,268 rows of this list as a CSV file."})
     assert msg["Subject"] == "[Site feedback] Data request"
     body = msg.get_content()
     assert "Type: Data request" in body and page in body                # filters intact, even past 300 characters
@@ -86,6 +86,7 @@ def test_copies_are_limited_per_address_and_never_block_the_message():
     ({"message": "x" * (fb.MAX_MESSAGE + 1)}, 400),
     ({"reply_to": "not an address"}, 400),
     ({"reply_to": "a@b.com\nBcc: everyone@example.com"}, 400),   # header injection
+    ({"kind": "data", "reply_to": ""}, 400),             # a larger download needs an address to send it to
 ])
 def test_rejections(change, status):
     with pytest.raises(fb.Rejected) as e:
