@@ -28,7 +28,7 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   recorded. Yale and AP VoteCast figures stay on the site only, as they asked, so those rows come
   without the figures ([FAQ](faq.html#download)). Lists longer than 5,000 rows link to
   [why that's the limit](faq.html#download-limit) and to the contact form, filled in with the list you
-  were on, to ask for the whole thing.
+  were on, to ask for the whole thing (your email is needed for that one, so we can send the file).
 
 - **AP VoteCast 2024, beside senators.** What registered voters in each state said in AP VoteCast, the
   2024 election survey of 139,938 voters, now appears beside their senators' votes on three questions:
