@@ -9,7 +9,45 @@ browser ──HTTPS──> nginx ──/───────> /var/www/congress
 ```
 
 Run everything as `john` from `~/congress-congruence`, with the project's Python
-active (`source .venv/bin/activate`).
+active (`source .venv/bin/activate`), inside the `work` tmux session (next section).
+
+## Connecting: one tmux session from any machine
+
+The maintainer works on the server from three machines, switching at any time. A tmux session lives
+on the server, so it carries on whichever machine is connected, or none: a publish or a load keeps
+running if a laptop sleeps or the connection drops, and the next machine picks it up as it was.
+
+Once, on the server: `sudo apt install -y tmux` (ends with "Setting up tmux" or "already the newest
+version").
+
+Every time, from any machine:
+
+```bash
+ssh john@162.214.171.209
+tmux new -A -s work                      # joins the "work" session, or starts it
+```
+
+In a new session, once: `cd ~/congress-congruence && source .venv/bin/activate`; the session keeps it
+after that.
+
+| To | Press |
+|---|---|
+| Leave, with everything still running (detach) | **Ctrl+b**, then **d** |
+| Scroll back | **Ctrl+b**, then **[**; arrows or Page Up; **q** to stop |
+| See whether the session exists | `tmux ls` (from a normal prompt) |
+
+A dropped connection or a machine going to sleep is the same as detaching: nothing is lost. If the
+session itself is ever gone (after the server restarts), `tmux new -A -s work` starts a fresh one.
+
+On each machine, once, so short idle spells don't drop the connection: add a keep-alive to the SSH
+settings. Windows Command Prompt (if `type "%USERPROFILE%\.ssh\config"` shows lines starting with
+`Host`, this still applies to every server):
+
+```
+(echo Host *& echo     ServerAliveInterval 60) >> "%USERPROFILE%\.ssh\config"
+```
+
+Mac or Linux: add `Host *` and `    ServerAliveInterval 60` to `~/.ssh/config`.
 
 ## 0. DNS (once)
 

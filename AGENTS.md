@@ -57,6 +57,9 @@ work alike, the data sources, and how readers move between the sites.
   push straight to `main` once all tests pass; no branch or pull request is needed. Anyone else
   suggests changes through issues and pull requests (CONTRIBUTING.md), reviewed by the maintainer.
 - Give the person running the server complete, copy-pasteable commands (`python -m ...`, with the
-  project's venv active: `source .venv/bin/activate`).
+  project's venv active: `source .venv/bin/activate`). The maintainer works in a tmux session on the
+  server (`tmux new -A -s work`, deploy/README.md "Connecting"), switching between machines, so long
+  jobs survive a dropped connection; start command lists with that line when the reader may be on a
+  fresh connection.
 - This repository is public. Never commit secrets, private email addresses or anything from the
   server's `.env`.
