@@ -15,7 +15,10 @@ and the next run that can should note the gap.
   No 1,690,080), read from page 46 of the Secretary of State's statewide Abstract of Votes Cast
   (certified Nov 27, 2026), which the maintainer downloaded: the scanned PDF was read with OCR and
   checked by eye against the page image and its printed percentages.
-- **Still pending:** as below, less Colorado. South Dakota and Ohio documents are being fetched by hand.
+- **Also added (Ohio):** Issue 3 (Yes 2,984,489, No 1,586,148), from the Total row of the "Issue Summary"
+  workbook ("November 3, 2026 General Official Canvass") on data.ohiosos.gov, downloaded by the maintainer.
+  The portal blocks automated access with a security check, so later runs can't read it.
+- **Still pending:** as below, less Colorado and Ohio. South Dakota's canvass is being fetched by hand.
 
 ## 2026-12-10, test run, second pass (new copy of the scheduled task, run by hand)
 
