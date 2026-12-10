@@ -8,6 +8,21 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-10, test run (scheduled task, new copy, run by hand)
+
+- **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
+  reset to origin/main (e0274d1) succeeded; `git push --dry-run origin main` succeeded ("Everything
+  up-to-date"). No open pull requests.
+- **Added:** nothing. No new certified counts could be read from an official document.
+- **Still pending:** same as the weekly run below (Arizona, California, Colorado 81 and 84, Nevada,
+  North Carolina, Ohio, Oklahoma, South Dakota, West Virginia). New leads: Ohio's elections page links
+  "View Official Results" for the November 3, 2026 general election at
+  data.ohiosos.gov/portal/past-election-results?election=2026; the Colorado abstract and South Dakota
+  canvass PDFs (both certified) still need reading by a person. California's certification is due by
+  Dec 11.
+- **Couldn't read:** data.ohiosos.gov and results.okelections.us (permission request not answered in
+  time); the Nevada election-information page (redirected to the nvsos.gov home page).
+
 ## 2026-12-10, weekly run (scheduled task)
 
 - **Repository:** worked. Origin was already github.com/uscongressvsvoters/congress-congruence; fetch,
