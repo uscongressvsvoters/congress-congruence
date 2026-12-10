@@ -8,6 +8,15 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-10, by hand (Colorado, from the maintainer's download)
+
+- **Repository:** worked (the maintainer's chat session has push access).
+- **Added to main:** Colorado Amendment 81 (Yes 1,189,668, No 1,473,804) and Amendment 84 (Yes 976,321,
+  No 1,690,080), read from page 46 of the Secretary of State's statewide Abstract of Votes Cast
+  (certified Nov 27, 2026), which the maintainer downloaded: the scanned PDF was read with OCR and
+  checked by eye against the page image and its printed percentages.
+- **Still pending:** as below, less Colorado. South Dakota and Ohio documents are being fetched by hand.
+
 ## 2026-12-10, test run, second pass (new copy of the scheduled task, run by hand)
 
 - **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and

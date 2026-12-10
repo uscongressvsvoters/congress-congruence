@@ -21,6 +21,11 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   each state's senators (and Alaska's representative) voted on the SAVE America Act (related votes,
   shown and not counted). The figures link to each state's official results document. Other states
   follow as they certify ([Upcoming changes](upcoming.html#ballot-2026)).
+- **2026 ballot measures: Colorado.** Certified results for Colorado Amendment 84 (an ID number on mail
+  ballots), beside how Colorado's senators voted on the SAVE America Act, and Amendment 81 (local
+  police working with federal immigration authorities), beside the Senate's January 2025 vote on the
+  Laken Riley Act. Both are related votes, shown and not counted, and link to the Secretary of State's
+  certified statewide abstract.
 
 **December 5, 2026**
 

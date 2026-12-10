@@ -92,8 +92,9 @@ items:
          url: "https://ballotpedia.org/Arizona_Proposition_144,_Voter_Identification_and_Citizenship_Voting_Requirements_Amendment_%282026%29"}
       - {state: CA, measure: "California Proposition 39 (also citizenship checks and voter-list rules)", pending: true,
          url: "https://ballotpedia.org/California_Proposition_39,_Voter_Identification,_Citizenship_Verification,_and_Registered_Voter_List_Administration_Initiative_%282026%29"}
-      - {state: CO, measure: "Colorado Amendment 84 (an ID number on mail ballots)", pending: true,
-         url: "https://ballotpedia.org/Colorado_Amendment_84,_Require_Voter_Identification_Number_for_Mail-In_Ballots_Initiative_%282026%29"}
+      # CO: Secretary of State, statewide Abstract of Votes Cast, certified Nov 27, 2026 (page 46).
+      - {state: CO, measure: "Colorado Amendment 84 (an ID number on mail ballots)", yes_votes: 976321, no_votes: 1690080,
+         url: "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf"}
       - {state: NV, measure: "Nevada Question 7 (second approval; first approved in 2024)", pending: true,
          url: "https://ballotpedia.org/Nevada_Question_7,_Require_Voter_Identification_Initiative_%282026%29"}
       - {state: NC, measure: "North Carolina Require Voter Identification Amendment", pending: true,
@@ -116,5 +117,6 @@ items:
         questions: [Passage of the Bill]
         note: The Senate's January 2025 passage of the Laken Riley Act.
     results:
-      - {state: CO, measure: "Colorado Amendment 81", pending: true,
-         url: "https://leg.colorado.gov/ballots/law-enforcement-communication-with-federal-immigration-authorities-2"}
+      # CO: Secretary of State, statewide Abstract of Votes Cast, certified Nov 27, 2026 (page 46).
+      - {state: CO, measure: "Colorado Amendment 81", yes_votes: 1189668, no_votes: 1473804,
+         url: "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf"}
