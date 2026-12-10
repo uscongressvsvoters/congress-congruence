@@ -8,11 +8,19 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated December 5, 2026.*
+*Last updated December 10, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
+
+**December 10, 2026**
+
+- **2026 ballot measures: Alaska and Kansas.** Certified results for Alaska Ballot Measure 3 and the
+  Kansas Citizenship Voting Requirement Amendment, which say only U.S. citizens may vote, beside how
+  each state's senators (and Alaska's representative) voted on the SAVE America Act (related votes,
+  shown and not counted). The figures link to each state's official results document. Other states
+  follow as they certify ([Upcoming changes](upcoming.html#ballot-2026)).
 
 **December 5, 2026**
 
