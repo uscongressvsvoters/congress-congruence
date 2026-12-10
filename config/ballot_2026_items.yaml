@@ -73,9 +73,9 @@ items:
       # KS: Secretary of State, 2026 General Election Official Vote Totals (State Board of Canvassers, Dec 1).
       - {state: KS, measure: "Kansas Citizenship Voting Requirement Amendment", yes_votes: 685147, no_votes: 391957,
          url: "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf"}
-      # SD: State Board of Canvassers, 2026 General Election State Canvass and Certificate (certified Nov 10), Total row; the PDF is posted on this page.
+      # SD: State Board of Canvassers, 2026 General Election State Canvass and Certificate (certified Nov 10), Total row; listed on the 2026 Election History page.
       - {state: SD, measure: "South Dakota Constitutional Amendment J", yes_votes: 183766, no_votes: 114928,
-         url: "https://sdsos.gov/elections-voting/upcoming-elections/general-information/2026%20Election%20Information/default.aspx"}
+         url: "https://sdsos.gov/elections-voting/upcoming-elections/general-information/2026%20Election%20Assets/General/2026GeneralElectionStateCanvassandCertificate.pdf"}
       - {state: WV, measure: "West Virginia Citizenship Voting Requirement Amendment", pending: true,
          url: "https://ballotpedia.org/West_Virginia_Citizenship_Voting_Requirement_Amendment_%282026%29"}
 
