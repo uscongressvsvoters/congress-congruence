@@ -21,14 +21,14 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
   each state's senators (and Alaska's representative) voted on the SAVE America Act (related votes,
   shown and not counted). The figures link to each state's official results document. Other states
   follow as they certify ([Upcoming changes](upcoming.html#ballot-2026)).
-- **2026 ballot measures: Colorado, Ohio and South Dakota.** Certified results for Colorado Amendment 84 (an ID number on mail
-  ballots), beside how Colorado's senators voted on the SAVE America Act, and Amendment 81 (local
-  police working with federal immigration authorities), beside the Senate's January 2025 vote on the
-  Laken Riley Act. Both are related votes, shown and not counted, and link to the Secretary of State's
-  certified statewide abstract. Also Ohio Issue 3 (photo ID to vote), beside how Ohio's senators
-  voted on the SAVE America Act (related votes, shown and not counted), linked to the Secretary of
-  State's official canvass; and South Dakota Constitutional Amendment J, beside the same Senate vote,
-  linked to the state's certified canvass.
+- **2026 ballot measures: Colorado, Ohio and South Dakota.** Certified results for three more states,
+  each beside related congressional votes (shown and not counted) and linked to the state's official
+  results document. South Dakota Constitutional Amendment J (only U.S. citizens may vote) sits with
+  Alaska and Kansas, beside how the state's senators and representative voted on the SAVE America Act.
+  Colorado Amendment 84 (an ID number on mail ballots) and Ohio Issue 3 (photo ID to vote) sit beside
+  the March 2026 Senate vote on requiring photo ID to vote. Colorado Amendment 81 (local police working
+  with federal immigration authorities) sits beside the Senate's January 2025 vote on the Laken Riley
+  Act.
 
 **December 5, 2026**
 
