@@ -13,6 +13,8 @@
 # skips pending results, so states can be added one at a time. Where a state publishes its certified
 # measure results as an official proclamation (Arkansas: the Governor's, from the Secretary of State's
 # certified tabulation), `url` points to that proclamation, so readers find the exact figures there.
+# The same goes for a state's own official results document (Alaska's Election Summary Report marked
+# OFFICIAL RESULTS, Kansas's Official Vote Totals): `url` points to the document the counts come from.
 #
 # Left out: 2026 measures with no matching floor vote in the 119th Congress (abortion in Idaho,
 # Missouri, Nevada and Virginia; marijuana; redistricting; ranked-choice voting; others). Outcomes as
@@ -62,13 +64,15 @@ items:
       senate: *save_senate
       house: *save_house
     results:
-      - {state: AK, measure: "Alaska Ballot Measure 3 (a state law, not a constitutional amendment)", pending: true,
-         url: "https://ballotpedia.org/Alaska_Citizenship_Voting_Requirement_Initiative_%282026%29"}
+      # AK: Division of Elections Election Summary Report, "OFFICIAL RESULTS", 11/23/2026 (certified Nov 23).
+      - {state: AK, measure: "Alaska Ballot Measure 3 (a state law, not a constitutional amendment)", yes_votes: 143636, no_votes: 94900,
+         url: "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf"}
       # AR: the Governor's proclamation of Nov 24, 2026, from the Secretary of State's certified tabulation.
       - {state: AR, measure: "Arkansas Issue 1", yes_votes: 598428, no_votes: 268196,
          url: "https://governor.arkansas.gov/news_post/governor-sanders-declares-results-of-the-november-3rd-ballot-measures/"}
-      - {state: KS, measure: "Kansas Citizenship Voting Requirement Amendment", pending: true,
-         url: "https://ballotpedia.org/Kansas_Citizenship_Voting_Requirement_Amendment_%282026%29"}
+      # KS: Secretary of State, 2026 General Election Official Vote Totals (State Board of Canvassers, Dec 1).
+      - {state: KS, measure: "Kansas Citizenship Voting Requirement Amendment", yes_votes: 685147, no_votes: 391957,
+         url: "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf"}
       - {state: SD, measure: "South Dakota Constitutional Amendment J", pending: true,
          url: "https://ballotpedia.org/South_Dakota_Constitutional_Amendment_J,_Citizenship_Voting_Requirement_Amendment_%282026%29"}
       - {state: WV, measure: "West Virginia Citizenship Voting Requirement Amendment", pending: true,
