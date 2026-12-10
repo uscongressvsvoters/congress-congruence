@@ -8,6 +8,33 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-10, weekly run (scheduled task)
+
+- **Repository:** worked. Origin was already github.com/uscongressvsvoters/congress-congruence; fetch,
+  reset to origin/main (899dd4d) and `git push --dry-run` succeeded. No open pull requests.
+- **Added:** nothing. No new certified counts could be read from an official document.
+- **Still pending:**
+  - Arizona Proposition 144: state canvass Nov 23; the statewide canvass document still wasn't found
+    (azsos.gov lists county canvasses only).
+  - California Proposition 39: Secretary of State's certification not yet published (due by Dec 11).
+  - Colorado Amendments 81 and 84: certified Nov 27 (Secretary of State press release
+    PR20261127GeneralCertified). Its statewide abstract
+    (coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf) has no
+    machine-readable text, so the counts couldn't be read; a person can read them from that PDF.
+  - Nevada Question 7: no official canvass found; silverstateelection.nv.gov couldn't be fetched.
+  - North Carolina voter ID amendment: certified Nov 24; the State Board's canvass report has no
+    statewide total for the amendment.
+  - Ohio Issue 3: certified Dec 4 (Secretary of State press release of that date, which lists Issue 3
+    but gives no counts); the official statewide results file wasn't found.
+  - Oklahoma State Question 846: counts are only on results.okelections.us (not read this run).
+  - South Dakota Amendment J: the 2026 General Election State Canvass and Certificate is posted on
+    sdsos.gov (2026GeneralElectionStateCanvassandCertificate.pdf), but it is a scanned PDF with no
+    machine-readable text; the results site still shows "Unofficial Results".
+  - West Virginia amendment: no certification announcement found on sos.wv.gov/news.
+- **Couldn't read:** the Colorado abstract and South Dakota canvass PDFs (scanned, no text);
+  silverstateelection.nv.gov; Ballotpedia pages for Ohio Issue 3, Arizona Proposition 144 and Oklahoma
+  SQ 846 (client error); the other Ballotpedia pages loaded but showed no results yet.
+
 ## 2026-12-10, by hand (Claude, in the maintainer's chat session)
 
 - **Repository:** worked (this session has push access).
