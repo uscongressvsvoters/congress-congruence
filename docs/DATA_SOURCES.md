@@ -405,6 +405,8 @@ Special handling:
   Governor's proclamation, based on the Secretary of State's certified tabulation (Ark. Code Ann.
   § 7-9-119(d)(1)(A)). For Arkansas Issue 1 (2026) the counts come from that proclamation (signed
   Nov 24, 2026) and its `url` points there, not to Ballotpedia, so the link shows the exact figures.
+  Each run of the weekly certification check (and any results added by hand) is recorded in
+  docs/ballot_task_log.md.
 
 ## 5b. Constituent opinion: Democracy Fund + UCLA Nationscape
 
