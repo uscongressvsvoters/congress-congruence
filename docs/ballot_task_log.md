@@ -23,8 +23,9 @@ and the next run that can should note the gap.
 - **Couldn't read:** data.ohiosos.gov and results.okelections.us (permission request not answered in
   time); the Nevada election-information page (redirected to the nvsos.gov home page).
 
-## 2026-12-10, test run, first pass (new copy of the scheduled task, run by hand; this pass
-labelled itself a weekly run by mistake, and there was no weekly run on Dec 10)
+## 2026-12-10, test run, first pass (new copy of the scheduled task, run by hand)
+
+- **Note:** this pass first headed its entry "weekly run" by mistake; there was no weekly run on Dec 10.
 
 - **Repository:** worked. Origin was already github.com/uscongressvsvoters/congress-congruence; fetch,
   reset to origin/main (899dd4d) and `git push --dry-run` succeeded. No open pull requests.
