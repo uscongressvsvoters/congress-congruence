@@ -19,6 +19,16 @@ topics:
       Senate's votes on Iran war powers and name the latest ones. If this is a war powers vote, update
       the count, then load unh and tpp and publish. Votes on other measures that mention Iran don't count.
 
+  - id: iran-war-powers-house
+    title: Iran war powers (House)
+    chamber: house
+    words: [iran]
+    check: >-
+      The Vermont Iran questions (config/unh_items.yaml, March 2026) are compared with the House's
+      December 10, 2026 war powers vote (H.Con.Res. 126). If this is a new House war powers vote on
+      Iran, decide whether it's a closer match or worth a mention in their notes. Votes on other
+      measures that mention Iran don't count.
+
   - id: venezuela-war-powers
     title: Venezuela war powers
     words: [venezuela]
@@ -31,5 +41,5 @@ topics:
     title: Any war powers resolution
     words: [war powers]
     check: >-
-      A war powers measure about a country no topic above covers. Check whether any survey asked
+      A war powers measure. If no topic above covers its country, check whether any survey asked
       about it.

@@ -28,6 +28,7 @@
 #     after Maduro's capture, the Senate's 52-47 vote to take up a new one, Jan 8, 2026
 #   Iran: every Iran question uses the Senate's June 23, 2026 war powers vote (50-48), the one that passed
 #     (decided Nov 16, 2026), as the Texas Politics Project questions do
+#   Iran, Vermont only: also the House's Dec 10, 2026 war powers resolution, H.Con.Res. 126 (213-208)
 #   SAVE America Act: Senate vote to add it to the immigration funding bill, June 4, 2026, 48-50 (needed 60)
 
 organization: UNH Survey Center
@@ -107,6 +108,24 @@ votes:
       succeeded, and later resolutions failed 49-50 on September 24 and 48-51 on
       November 19. Voting Yes was the side that
       supports requiring Congress's approval.
+  iran_house: &iran_house
+    date: 2026-12-10
+    expect: "213-208"
+    find: hostilities with iran
+    support_side: nay
+    note: >-
+      The House agreed to this concurrent resolution, H.Con.Res. 126, directing the President to
+      remove U.S. forces from hostilities with Iran, 213-208 on December 10, 2026. Voting No was the
+      side that supports continuing the military action.
+  iran_house_yea: &iran_house_yea
+    date: 2026-12-10
+    expect: "213-208"
+    find: hostilities with iran
+    support_side: yea
+    note: >-
+      The House agreed to this concurrent resolution, H.Con.Res. 126, directing the President to
+      remove U.S. forces from hostilities with Iran, 213-208 on December 10, 2026. Voting Yes was the
+      side that supports requiring Congress's approval.
   venezuela_jan_senate: &venezuela_jan_senate
     date: 2026-01-08
     expect: "52-47"
@@ -520,6 +539,7 @@ polls:
 
   - survey: States of Opinion Poll, Mar 2026 (VT)
     state: VT
+    at_large: true
     congress: 119
     respondents: 846
     moe: 3.4
@@ -542,9 +562,9 @@ polls:
         url: https://scholars.unh.edu/cgi/viewcontent.cgi?article=1938&context=survey_center_polls
         match: related
         note: >-
-          Related, not the same: the poll asked about the attack on Iran; the Senate voted on a war powers
-          resolution to end U.S. hostilities against Iran unless Congress authorizes them.
-        votes: {senate: *iran_senate}
+          Related, not the same: the poll asked about the attack on Iran; the Senate and the House voted on war
+          powers resolutions to end U.S. hostilities against Iran unless Congress authorizes them.
+        votes: {senate: *iran_senate, house: *iran_house}
       UNH2603_ASKCONGRESS:
         question: The President should have asked Congress for approval before attacking Iran
         wording: >-
@@ -556,8 +576,9 @@ polls:
         match: related
         note: >-
           Related, not the same: the poll asked whether the President should have sought Congress's approval for
-          the attack; the Senate voted on a war powers resolution requiring that approval for continued hostilities.
-        votes: {senate: *iran_senate_yea}
+          the attack; the Senate and the House voted on war powers resolutions requiring that approval for
+          continued hostilities.
+        votes: {senate: *iran_senate_yea, house: *iran_house_yea}
 
   - survey: States of Opinion Poll, Mar 2026 (ME)
     state: ME

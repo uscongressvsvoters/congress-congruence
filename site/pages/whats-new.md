@@ -8,11 +8,19 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated December 10, 2026.*
+*Last updated December 11, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
+
+**December 11, 2026**
+
+- **Vermont: the House's Iran war powers vote.** The two Iran questions from the March 2026 UNH poll of
+  Vermont (support for the attack, and whether the President should have asked Congress first) now also
+  show how Vermont's representative voted on the House's December 10 war powers resolution, H.Con.Res.
+  126, which passed 213-208. Like the Senate's vote beside them, it's a related vote, shown and not
+  counted. Polls of other states give statewide results only, so they stay with their senators.
 
 **December 10, 2026**
 
