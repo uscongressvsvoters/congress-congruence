@@ -91,8 +91,9 @@ items:
     results:
       - {state: AZ, measure: "Arizona Proposition 144 (also citizenship and other election rules)", pending: true,
          url: "https://ballotpedia.org/Arizona_Proposition_144,_Voter_Identification_and_Citizenship_Voting_Requirements_Amendment_%282026%29"}
-      - {state: CA, measure: "California Proposition 39 (also citizenship checks and voter-list rules)", pending: true,
-         url: "https://ballotpedia.org/California_Proposition_39,_Voter_Identification,_Citizenship_Verification,_and_Registered_Voter_List_Administration_Initiative_%282026%29"}
+      # CA: Secretary of State, Statement of Vote (certified by the Secretary of State), "Official Declaration of the Vote Results on State Ballot Measures"; same totals on the Statement of Vote's state ballot measures page.
+      - {state: CA, measure: "California Proposition 39 (also citizenship checks and voter-list rules)", yes_votes: 5176727, no_votes: 7943414,
+         url: "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/92-official-dec-vote-results-bm.pdf"}
       # CO: Secretary of State, statewide Abstract of Votes Cast, certified Nov 27, 2026 (page 46).
       - {state: CO, measure: "Colorado Amendment 84 (an ID number on mail ballots)", yes_votes: 976321, no_votes: 1690080,
          url: "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf"}

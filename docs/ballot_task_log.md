@@ -8,6 +8,15 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-14, by hand (California)
+
+- **Added to main:** California Proposition 39 (Yes 5,176,727, No 7,943,414), from the Secretary of
+  State's "Official Declaration of the Vote Results on State Ballot Measures" (92-official-dec-vote-results-bm.pdf);
+  the Statement of Vote's state ballot measures page (80-state-ballot-measures.pdf) gives the same State
+  Totals, and its certificate (19-sov-certificate.pdf) is signed by the Secretary of State. Read from the
+  maintainer's chat session, where these PDFs could be opened.
+- **Still pending:** Arizona, Nevada, North Carolina, Oklahoma and West Virginia (see below).
+
 ## 2026-12-14, weekly run (scheduled task)
 
 - **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
