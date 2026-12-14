@@ -8,6 +8,34 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-14, weekly run (scheduled task)
+
+- **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
+  reset to origin/main (9f100f6) succeeded; `git push --dry-run origin main` succeeded ("Everything
+  up-to-date"). No open pull requests (older branches ballot-2026-certified-2026-11-30 and -12-01 exist
+  on origin with no open PR).
+- **Added:** nothing. No new certified counts could be read from an official document.
+- **Still pending:**
+  - California Proposition 39: the Secretary of State has posted the Statement of Vote for the Nov 3
+    general election (page headed "Final Official Election Results"; "Official Statement of Vote").
+    The counts are in its PDFs, which couldn't be read this run: 92-official-dec-vote-results-bm.pdf
+    ("Official Declaration of the Vote Results for the State Ballot Measures"), 80-state-ballot-measures.pdf,
+    06-sov-summary.pdf and 19-sov-certificate.pdf, all under
+    elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/. A person can read the Prop 39 totals
+    from the Declaration of the Vote.
+  - Arizona Proposition 144: certified Nov 23; still no statewide canvass document found on azsos.gov.
+  - Nevada Question 7: no 2026 Supreme Court canvass or Secretary of State canvass document found
+    (the articles found were about 2024).
+  - North Carolina voter ID amendment: certified Nov 24; no statewide total found in an official
+    document; Ballotpedia shows no results yet.
+  - Oklahoma State Question 846: the Election Board's August 25 page is headed OFFICIAL RESULTS but has
+    no counts; they are on results.okelections.us/OKER/?elecDate=20260825 (not read).
+  - West Virginia amendment: no certification announcement on sos.wv.gov/news (newest item Dec 10);
+    Ballotpedia shows no results yet.
+- **Couldn't read:** the California Statement of Vote PDFs listed above and Ballotpedia's Arizona
+  Prop 144 and California Prop 39 pages (permission request not answered in time); results.okelections.us
+  (not attempted).
+
 ## 2026-12-10, by hand (Colorado, from the maintainer's download)
 
 - **Repository:** worked (the maintainer's chat session has push access).
