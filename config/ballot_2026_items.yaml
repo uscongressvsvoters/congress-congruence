@@ -104,8 +104,9 @@ items:
       # OH: Secretary of State Data Portal, "Issue Summary" workbook, "November 3, 2026 General Official Canvass", Total row (certified Dec 4).
       - {state: OH, measure: "Ohio Issue 3", yes_votes: 2984489, no_votes: 1586148,
          url: "https://data.ohiosos.gov/portal/past-election-results?election=2026"}
-      - {state: OK, measure: "Oklahoma State Question 846 (August 25, 2026)", pending: true,
-         url: "https://ballotpedia.org/Oklahoma_State_Question_846,_Voter_Identification_Requirement_Amendment_%28August_2026%29"}
+      # OK: State Election Board, "Official Results" for Aug 25, 2026, Race Level Results CSV (statewide row, 1984 of 1984 precincts).
+      - {state: OK, measure: "Oklahoma State Question 846 (August 25, 2026)", yes_votes: 292599, no_votes: 243159,
+         url: "https://results.okelections.us/OKER/?elecDate=20260825"}
 
   BM26_ICE:
     question: Require local police to share information with and cooperate with federal immigration authorities

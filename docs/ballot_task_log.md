@@ -15,7 +15,10 @@ and the next run that can should note the gap.
   the Statement of Vote's state ballot measures page (80-state-ballot-measures.pdf) gives the same State
   Totals, and its certificate (19-sov-certificate.pdf) is signed by the Secretary of State. Read from the
   maintainer's chat session, where these PDFs could be opened.
-- **Still pending:** Arizona, Nevada, North Carolina, Oklahoma and West Virginia (see below).
+- **Also added (Oklahoma):** State Question 846 (Yes 292,599, No 243,159), from the statewide row of the
+  State Election Board's Race Level Results CSV for Aug 25, 2026 (page headed "Official Results"; 1984 of
+  1984 precincts), downloaded by the maintainer.
+- **Still pending:** Arizona, Nevada, North Carolina and West Virginia (see below).
 
 ## 2026-12-14, weekly run (scheduled task)
 

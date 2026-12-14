@@ -16,10 +16,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 14, 2026**
 
-- **2026 ballot measures: California.** Certified results for California Proposition 39 (photo ID to
-  vote, with citizenship checks and voter-list rules), beside the March 2026 Senate vote on requiring
-  photo ID to vote (a related vote, shown and not counted), linked to the Secretary of State's official
-  Declaration of the Vote.
+- **2026 ballot measures: California and Oklahoma.** Certified results for California Proposition 39
+  (photo ID to vote, with citizenship checks and voter-list rules) and Oklahoma State Question 846 (voter
+  ID, decided August 25, 2026), beside the March 2026 Senate vote on requiring photo ID to vote (a
+  related vote, shown and not counted), each linked to the state's official results.
 
 **December 11, 2026**
 
