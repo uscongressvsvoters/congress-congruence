@@ -8,11 +8,17 @@ description: Everything added to US Congress vs Voters, newest first - new surve
 <a href="upcoming.html">Upcoming changes</a>. Every change that corrected a figure is in the
 <a href="corrections.html">corrections log</a>.</p>
 
-*Last updated December 14, 2026.*
+*Last updated December 21, 2026.*
 
 Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xml).
 
 ## Recently added {#recent}
+
+**December 21, 2026**
+
+- **2026 ballot measures: North Carolina.** Certified results for North Carolina's Require Voter
+  Identification Amendment, beside the March 2026 Senate vote on requiring photo ID to vote (a related
+  vote, shown and not counted), linked to the State Board of Elections' statewide canvass of November 24.
 
 **December 14, 2026**
 

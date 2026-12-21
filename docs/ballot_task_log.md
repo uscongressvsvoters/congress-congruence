@@ -8,6 +8,14 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-21, by hand (North Carolina)
+
+- **Merged to main:** pull request #2 (North Carolina, Yes 2,474,601, No 1,676,595). The maintainer accepted
+  the State Board's Nov 24 composite abstract as the certified canvass: it is the statewide canvass from the
+  Board's certification meeting documents, and the Board's certificate of the same date covers the
+  amendment. Page 18 was checked again: each Total Votes figure equals its four parts.
+- **Still pending:** Arizona, Nevada and West Virginia.
+
 ## 2026-12-21, weekly run (scheduled task)
 
 - **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
