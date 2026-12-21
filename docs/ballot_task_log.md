@@ -8,6 +8,35 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-21, weekly run (scheduled task)
+
+- **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
+  reset to origin/main (4af94b8) succeeded; `git push --dry-run origin main` succeeded ("Everything
+  up-to-date"). No open pull requests at the start of the run.
+- **Added to main:** nothing.
+- **In a pull request (#2, source check needed):** North Carolina Require Voter Identification Amendment
+  (Yes 2,474,601, No 1,676,595), from page 18 of the State Board of Elections' "General Election Results
+  by Contest" abstract, dated Nov 24, 2026 (State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf,
+  in the State Board's Nov 24 canvass folder). Unlike the by-county abstract, it gives statewide totals.
+  It is borderline because the abstract doesn't say "certified" or "official"; the Board's certification
+  of the same date covers the amendment but gives no counts.
+- **Still pending:**
+  - Arizona Proposition 144: certified; the statewide canvass was signed Nov 23 and is now linked from
+    azsos.gov/elections/election-information/2026-election-info, but couldn't be read this run:
+    apps.azsos.gov/election/2026/canvass/2026-GE-Canvass-Signed.pdf. The same page links the approved
+    and disapproved ballot measure proclamations (2026-Proclamations-Approved-Ballot-Measures.pdf and
+    2026-Proclamation-Disapproved-Ballot-Measures.pdf, same folder). A person can read the totals there.
+  - Nevada Question 7: no canvass document, counts or certification date found; the Secretary of State's
+    pages couldn't be read.
+  - West Virginia amendment: news reports say the Secretary of State signed the proclamations certifying
+    the results on Dec 16. No official document with the counts was found; the sos.wv.gov news list
+    showed nothing newer than Dec 10.
+- **Couldn't read:** the three Arizona PDFs above, er.ncsbe.gov (first address), sos.wv.gov/news,
+  sos.wv.gov/elections/Pages/HistElecResults.aspx, results.enr.clarityelections.com/WV, Nevada's
+  ElectionSummary.aspx and Ballotpedia's Proposition 144 page (permission request not answered in time);
+  nvsos.gov and silverstateelection.nv.gov (automated access blocked by a security check); Arizona's
+  app.enhancedvoting.com results page and a second er.ncsbe.gov address (loaded without results).
+
 ## 2026-12-14, by hand (California)
 
 - **Added to main:** California Proposition 39 (Yes 5,176,727, No 7,943,414), from the Secretary of
