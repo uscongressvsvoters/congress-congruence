@@ -73,6 +73,7 @@ items:
     title: Review DMARC reports and tighten the .org email policy
     due: 2026-12-10
     lead_days: [0]
+    done: true          # p=quarantine set Dec 25, 2026 after clean reports (Dec 3, 5); live record checked
     details: |
       What it's for: DMARC tells other mail servers what to do with email that claims to come from
       @uscongressvsvoters.org but fails the checks proving it came from your mail service (Titan). It

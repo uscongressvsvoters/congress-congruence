@@ -51,9 +51,11 @@ accounts). Catch-all: any other @.org address goes to
 contact@. `feedback@` is send-only: the server uses it to email feedback-form messages to contact@
 (its password is in the server's .env; nothing from the form is stored). .com/.online mail should forward to .org, and
 those two domains get SPF `v=spf1 -all` + DMARC `p=reject`.
-.org DMARC (`_dmarc`) set 2026-11-08 to `p=none`; since 2026-11-19 reports go to `dmarc@` (the live record says `dmark@`, a typo fixed with the Dec 10 change; delivered to contact@ by the
-catch-all), so the private admin mailbox isn't in public DNS; switch to `p=quarantine` once
-a week or two of reports show only Titan sending. Addresses appear on the Contact page via
+.org DMARC (`_dmarc`) set 2026-11-08 to `p=none`; since 2026-11-19 reports go to `dmarc@` (delivered to contact@ by the
+catch-all), so the private admin mailbox isn't in public DNS. Since 2026-12-25 it's `p=quarantine`
+(`v=DMARC1; p=quarantine; rua=mailto:dmarc@uscongressvsvoters.org; adkim=r; aspf=r`), after reports
+showed only Titan sending, all passing; this also fixed the earlier `dmark@` typo. If site mail starts
+landing in spam, set `p=none` again. Addresses appear on the Contact page via
 `data-email` (no full address in the page source). `site/static/.well-known/security.txt` has an
 **Expires** date (2027-11-01): renew it yearly.
 
@@ -70,7 +72,7 @@ See `docs/SITE_PLAN.md`: header, footer and reference pages, leading with the vo
   working for him push straight to main, others use pull requests; SEC-11); GitHub Actions disabled; secret scanning and push protection on; commit emails
   use the GitHub private address. Public site on uscongressvsvoters.org (deploy/nginx-prod.conf),
   www/.com/.online redirect to it; dev site unchanged.
-- Still open: DMARC on .org from `p=none` to `p=quarantine` once reports are clean; renew
+- Still open: renew
   security.txt Expires yearly (now 2027-11-01); Senate webmaster access request sent Nov 10, 2026,
   awaiting a reply; consider a separate production server. (Done since: Public Sans is
   self-hosted, Nov 17.)
