@@ -8,6 +8,29 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-28, weekly run (scheduled task)
+
+- **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
+  reset to origin/main (8ce3df9) succeeded; `git push --dry-run origin main` succeeded ("Everything
+  up-to-date"). No open pull requests at the start of the run.
+- **Added:** nothing. No new certified counts could be read from an official document.
+- **Still pending:**
+  - Arizona Proposition 144: certified; azsos.gov/elections/election-information/2026-election-info
+    (read this run) lists the "November 3, 2026 General Election Canvass" (signed November 23, 2026)
+    at apps.azsos.gov/election/2026/canvass/2026-GE-Canvass-Signed.pdf, with the approved and
+    disapproved ballot measure proclamations in the same folder. None of the three PDFs could be read.
+    A person can read the Prop 144 totals there.
+  - Nevada Question 7: no canvass document, counts or certification date found; the Secretary of
+    State's pages returned a security-check page.
+  - West Virginia amendment: news reports (Dominion Post, WSAZ/WTAP, Dec 16) say the Secretary of State
+    signed proclamations certifying the results, including the amendment's approval, on Dec 16. They give
+    no counts. No official document with the counts was found.
+- **Couldn't read:** the three Arizona canvass PDFs above (permission request not answered in time);
+  sos.wv.gov/elections/Pages/HistElecResults.aspx (same); nvsos.gov voter ID and 2026 results pages
+  (automated access blocked by a security check); gsmglobalnews.com (server error). Ballotpedia's
+  Nevada Question 7 and West Virginia pages were read only as old stored copies with no 2026 results.
+  apps.sos.wv.gov/elections/results/ covers 2008 to 2017 only.
+
 ## 2026-12-21, by hand (North Carolina)
 
 - **Merged to main:** pull request #2 (North Carolina, Yes 2,474,601, No 1,676,595). The maintainer accepted
