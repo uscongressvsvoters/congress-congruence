@@ -63,6 +63,7 @@ items:
   - id: ballot-2026-certified
     title: Finish loading the 2026 ballot measures
     due: 2026-12-15
+    done: true          # every 2026 measure certified and in main by Dec 29, 2026; weekly check deleted
     details: |
       Most states certify by late November; California by December 11. The weekly check opens a pull
       request as states certify. Once all are in: merge it, then on the server
