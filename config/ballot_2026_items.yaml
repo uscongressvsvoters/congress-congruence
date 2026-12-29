@@ -97,8 +97,9 @@ items:
       # CO: Secretary of State, statewide Abstract of Votes Cast, certified Nov 27, 2026 (page 46).
       - {state: CO, measure: "Colorado Amendment 84 (an ID number on mail ballots)", yes_votes: 976321, no_votes: 1690080,
          url: "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf"}
-      - {state: NV, measure: "Nevada Question 7 (second approval; first approved in 2024)", pending: true,
-         url: "https://ballotpedia.org/Nevada_Question_7,_Require_Voter_Identification_Initiative_%282026%29"}
+      # NV: Secretary of State results site, 2026 General Election marked "Official results" (last updated Dec 17, 2026), Statewide Ballot Question No. 7, 17 of 17 counties.
+      - {state: NV, measure: "Nevada Question 7 (second approval; first approved in 2024)", yes_votes: 667463, no_votes: 406720,
+         url: "https://silverstateelection.nv.gov/"}
       # NC: State Board of Elections, "General Election Results by Contest" composite abstract, Nov 24, 2026 (canvass meeting documents), page 18, Total Votes column.
       - {state: NC, measure: "North Carolina Require Voter Identification Amendment", yes_votes: 2474601, no_votes: 1676595,
          url: "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf"}

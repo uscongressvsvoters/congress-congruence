@@ -8,6 +8,15 @@ and what was committed. The scheduled tasks list in Claude also keeps each run's
 A run that can't reach the repository can't add its entry here; it notifies the maintainer instead,
 and the next run that can should note the gap.
 
+## 2026-12-29, by hand (Nevada)
+
+- **Added to main:** Nevada Question 7 (Yes 667,463, No 406,720), from the Secretary of State's results site
+  (silverstateelection.nv.gov), 2026 General Election marked "Official results", last updated Dec 17, 2026,
+  17 of 17 counties; read from the maintainer's screenshots. The site blocks automated access, so later
+  runs can't read it.
+- **Still pending:** Arizona (the maintainer's download of the signed canvass arrived cut short) and
+  West Virginia.
+
 ## 2026-12-28, weekly run (scheduled task)
 
 - **Repository:** worked. Origin is https://github.com/uscongressvsvoters/congress-congruence; fetch and
