@@ -76,8 +76,9 @@ items:
       # SD: State Board of Canvassers, 2026 General Election State Canvass and Certificate (certified Nov 10), Total row; listed on the 2026 Election History page.
       - {state: SD, measure: "South Dakota Constitutional Amendment J", yes_votes: 183766, no_votes: 114928,
          url: "https://sdsos.gov/elections-voting/upcoming-elections/general-information/2026%20Election%20Assets/General/2026GeneralElectionStateCanvassandCertificate.pdf"}
-      - {state: WV, measure: "West Virginia Citizenship Voting Requirement Amendment", pending: true,
-         url: "https://ballotpedia.org/West_Virginia_Citizenship_Voting_Requirement_Amendment_%282026%29"}
+      # WV: Secretary of State's "2026 General Election Results" (Clarity), marked "Official Results", declared results 55 of 55 counties, last updated Dec 14, 2026; certified by proclamation Dec 16.
+      - {state: WV, measure: "West Virginia Citizenship Voting Requirement Amendment", yes_votes: 342330, no_votes: 88064,
+         url: "https://results.enr.clarityelections.com/WV/127496/web.345435/#/summary?category=C_4"}
 
   BM26_VOTER_ID:
     question: Require voters to show identification

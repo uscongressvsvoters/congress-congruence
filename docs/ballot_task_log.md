@@ -18,7 +18,11 @@ and the next run that can should note the gap.
   the State of Arizona Official Canvass, certified by the Secretary of State on Nov 23, 2026 (page 18),
   downloaded by the maintainer; scanned, read by eye from the page image and checked against the
   county columns.
-- **Still pending:** West Virginia.
+- **Also added (West Virginia):** Citizenship Voting Requirement Amendment (For 342,330, Against 88,064),
+  from the "2026 General Election Results" linked from sos.wv.gov (results.enr.clarityelections.com, election
+  127496), marked "Official Results", declared results 55 of 55 counties, last updated Dec 14, 2026; the
+  Secretary of State certified the results by proclamation on Dec 16. Read in the built-in browser.
+- **Still pending:** none. Every 2026 measure is certified; the weekly scheduled task can be deleted.
 
 ## 2026-12-28, weekly run (scheduled task)
 

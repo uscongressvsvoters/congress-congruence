@@ -19,7 +19,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 - **2026 ballot measures: Arizona and Nevada.** Certified results for Arizona Proposition 144 (voter
   ID, with citizenship and other election rules) and Nevada Question 7 (photo ID to vote, second
   approval), beside the March 2026 Senate vote on requiring photo ID to vote (a related vote, shown and
-  not counted), each linked to the Secretary of State's official canvass or results.
+  not counted), each linked to the Secretary of State's official canvass or results. And West Virginia's
+  Citizenship Voting Requirement Amendment, with Alaska, Kansas and South Dakota beside how each state's
+  senators voted on the SAVE America Act. With this, every 2026 measure on the site has its certified
+  result.
 
 **December 21, 2026**
 
