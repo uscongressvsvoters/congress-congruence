@@ -89,8 +89,9 @@ items:
     votes:
       senate: *photo_id_senate
     results:
-      - {state: AZ, measure: "Arizona Proposition 144 (also citizenship and other election rules)", pending: true,
-         url: "https://ballotpedia.org/Arizona_Proposition_144,_Voter_Identification_and_Citizenship_Voting_Requirements_Amendment_%282026%29"}
+      # AZ: Secretary of State, State of Arizona Official Canvass, certified Nov 23, 2026, page 16, TOTAL column.
+      - {state: AZ, measure: "Arizona Proposition 144 (also citizenship and other election rules)", yes_votes: 1162297, no_votes: 1327018,
+         url: "https://apps.azsos.gov/election/2026/canvass/2026-GE-Canvass-Signed.pdf"}
       # CA: Secretary of State, Statement of Vote (certified by the Secretary of State), "Official Declaration of the Vote Results on State Ballot Measures"; same totals on the Statement of Vote's state ballot measures page.
       - {state: CA, measure: "California Proposition 39 (also citizenship checks and voter-list rules)", yes_votes: 5176727, no_votes: 7943414,
          url: "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/92-official-dec-vote-results-bm.pdf"}

@@ -16,9 +16,10 @@ Follow these and every correction in a feed reader: [updates feed (RSS)](feed.xm
 
 **December 29, 2026**
 
-- **2026 ballot measures: Nevada.** Certified results for Nevada Question 7 (photo ID to vote, second
+- **2026 ballot measures: Arizona and Nevada.** Certified results for Arizona Proposition 144 (voter
+  ID, with citizenship and other election rules) and Nevada Question 7 (photo ID to vote, second
   approval), beside the March 2026 Senate vote on requiring photo ID to vote (a related vote, shown and
-  not counted), linked to the Secretary of State's official results.
+  not counted), each linked to the Secretary of State's official canvass or results.
 
 **December 21, 2026**
 

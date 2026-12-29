@@ -14,8 +14,11 @@ and the next run that can should note the gap.
   (silverstateelection.nv.gov), 2026 General Election marked "Official results", last updated Dec 17, 2026,
   17 of 17 counties; read from the maintainer's screenshots. The site blocks automated access, so later
   runs can't read it.
-- **Still pending:** Arizona (the maintainer's download of the signed canvass arrived cut short) and
-  West Virginia.
+- **Also added (Arizona):** Proposition 144 (Yes 1,162,297, No 1,327,018), from page 16, TOTAL column, of
+  the State of Arizona Official Canvass, certified by the Secretary of State on Nov 23, 2026 (page 18),
+  downloaded by the maintainer; scanned, read by eye from the page image and checked against the
+  county columns.
+- **Still pending:** West Virginia.
 
 ## 2026-12-28, weekly run (scheduled task)
 
