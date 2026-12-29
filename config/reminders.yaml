@@ -101,11 +101,14 @@ items:
     details: |
       The 120th Congress begins January 3, 2027. Check that the members job picked up new members
       (logs/members.log), that the first House and Senate votes of the new Congress appear on
-      All votes, and that departed members show under former members.
+      All votes, and that departed members show under former members. Also look at
+      logs/zip-districts.log: until the Census Bureau publishes the 120th Congress's ZIP code file it
+      says so and the 119th's lines stay in use, which needs no action.
 
   - id: zip-districts-120
     title: Check the 120th Congress's ZIP code districts loaded
     due: 2026-12-28
+    done: true          # checked Dec 29, 2026: file not published yet, job retries weekly; rechecked with new-congress-2027
     lead_days: [0]
     details: |
       Several states redrew their districts for the 2026 elections. The weekly zip-districts job loads
